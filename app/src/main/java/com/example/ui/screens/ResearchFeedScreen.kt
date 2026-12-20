@@ -157,7 +157,7 @@ fun ResearchFeedScreen(
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = tr("Trending open problems across AI/CS, Civil, Mechanical, Robotics, Energy, Aerospace, Biomedical & Climate. Upvote and debate solutions."),
+                            text = tr("Open problems across AI/CS, Civil, Mechanical, Robotics, Energy, Aerospace, Biomedical & Climate. Upvote and debate solutions."),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFFCBD5E1)
                         )
@@ -178,7 +178,7 @@ fun ResearchFeedScreen(
         // Curated Open Problems Shelf (1-tap launch into live Firestore discussion)
         item {
             SectionHeader(
-                title = trf("Trending Engineering Frontiers (%1\$s Fields)", PortfolioAndResourceCatalog.frontierTemplates.size),
+                title = trf("Engineering Frontiers (%1\$s Fields)", PortfolioAndResourceCatalog.frontierTemplates.size),
                 subtitle = "CS/AI, Civil, Mechanical, Aerospace, Energy, Biomedical & Climate — launch any into live discussion"
             )
         }

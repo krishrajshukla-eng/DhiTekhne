@@ -4,6 +4,10 @@ All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this fi
 
 ## [Unreleased]
 
+## [2.0.6] - 2026-12-21
+
+- **Galat daave hataye (web + app + README)**: "AI Sathi" naam README se hata kar Wanda kiya; "App Check (reCAPTCHA) on release builds" aur app ke "App Check: Active" daave hataye — App Check abhi enforced nahi hai, release provider register nahi hai; "5,000+ concurrent users" capacity daava hataya (load test nahi hua, sirf target setting hai); personal UPI ID README se hatayi (payment sirf Plans page se); offline daava saaf kiya (website poora offline app nahi hai); "Trending" naam Research se hataya; notebook ka NumPy/Pandas offline daava halke evaluator ki sachhai se badla; LIVE bindu ki chamak band.
+
 ## [2.0.5] - 2026-12-21
 
 - **Startup sudhaar (bahari review ke baad)**: web ki badi file todi — `docs/index.html` ~931 KB se ~153 KB, style `docs/app.css` aur mukhya code `docs/app.js` me (Firebase module script abhi index me hai, CSP `unsafe-inline` isiliye abhi hai — saaf likha hai). Android `MainActivity.kt` ~162 KB se ~100 KB — Plans, Help aur Welcome `ui/screens/PlansHelpWelcomeScreens.kt` me. Prerender ab app.js ko JSDOM ke liye inline karta hai.

@@ -104,7 +104,7 @@ private val ECOSYSTEM_LAYERS = listOf(
             "Interactive 80%–140% Density Zoom Scaling",
             "Bundled Offline Curriculum, GATE CS/DA, LeetCode/HackerRank & Python Notebooks"
         ),
-        scaleGuarantee = "Zero backend read cost for static study catalogs across 5,000+ simultaneous learners."
+        scaleGuarantee = "Static study catalogs app ke andar hain, isliye unke liye backend read nahi lagta. Load test nahi hua — capacity ka daava nahi hai."
     ),
     ArchitectureLayer(
         layerName = "2. Bot Protection & Zero-Trust Identity Layer",
@@ -112,10 +112,10 @@ private val ECOSYSTEM_LAYERS = listOf(
         accent = TrackDaAccent,
         components = listOf(
             "Interactive 'I'm not a robot' Challenge + Human Timing Guard on Sign-In",
-            "Firebase App Check (reCAPTCHA) — blocks unauthorized scripts only after enforcement is enabled in Firebase console",
+            "Firebase App Check — abhi enforced nahi, release provider register nahi hai",
             "Google Sign-In via Credential Manager + Verified Owner Gate (krishrajshukla@gmail.com)"
         ),
-        scaleGuarantee = "Blocks automated credential stuffing and unauthorized scraping before Firestore/AI execution."
+        scaleGuarantee = "App Check enforced nahi hai, isliye ye abhi kuch block nahi karta. Asal suraksha Firestore rules se hai."
     ),
     ArchitectureLayer(
         layerName = "3. Cloud Data, Activity Tree & Bounded Sync Layer",
@@ -126,7 +126,7 @@ private val ECOSYSTEM_LAYERS = listOf(
             "Deduplicated User Activity Telemetry (8s write throttle per user action)",
             "Atomic Write Batches for Upvotes, Comments, Quiz Scores & Roadmap Plans"
         ),
-        scaleGuarantee = "Horizontal auto-scaling designed for 5,000+ concurrent active users without unbounded reads."
+        scaleGuarantee = "Bounded queries (limit) istemal hote hain. Concurrent-user capacity load test se jaanchi nahi gayi hai."
     ),
     ArchitectureLayer(
         layerName = "4. Resilient AI Compute & Fallback Layer",
@@ -137,7 +137,7 @@ private val ECOSYSTEM_LAYERS = listOf(
             "Primary Model (gemini-4-hydrogen) + Automatic Failover (gemini-3.5-flash-lite)",
             "Streaming Token Responses with Strict Timeout & Cancellation Guards"
         ),
-        scaleGuarantee = "Graceful fallback maintains uptime during regional load spikes."
+        scaleGuarantee = "Online AI na mile to offline jawab milta hai. Uptime ki guarantee nahi hai."
     )
 )
 
@@ -161,7 +161,7 @@ fun OwnerDashboardScreen(
     onSwitchToUserMode: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var ownerSubTab by remember { mutableIntStateOf(0) } // 0 = Activity Tree, 1 = Architecture & Health, 2 = 5000+ Scale Settings
+    var ownerSubTab by remember { mutableIntStateOf(0) } // 0 = Activity Tree, 1 = Architecture & Health, 2 = Scale Settings
     val expandedUsers = remember { mutableStateMapOf<String, Boolean>() }
 
     // Local editable copy of scaleConfig synced when cloud updates
@@ -259,7 +259,7 @@ fun OwnerDashboardScreen(
                     shape = SegmentedButtonDefaults.itemShape(2, 3),
                     modifier = Modifier.testTag("owner_tab_scale")
                 ) {
-                    Text(tr("5000+ Scale"))
+                    Text(tr("Scale Settings"))
                 }
             }
         }
@@ -506,7 +506,7 @@ fun OwnerDashboardScreen(
                                     icon = Icons.Rounded.Shield
                                 )
                                 AccentPill(
-                                    text = "App Check: Active",
+                                    text = "App Check: Enforced nahi",
                                     accentColor = TrackDsAccent,
                                     icon = Icons.Rounded.CloudDone
                                 )
@@ -585,7 +585,7 @@ fun OwnerDashboardScreen(
             }
 
             2 -> {
-                // 5000+ CONCURRENT USER SCALING & REFRESH SETTINGS
+                // SCALE SETTINGS & REFRESH SETTINGS
                 item {
                     Surface(
                         modifier = Modifier
@@ -597,7 +597,7 @@ fun OwnerDashboardScreen(
                     ) {
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                             AccentPill(
-                                text = "5,000+ USER SCALE CONFIGURATION",
+                                text = "SCALE SETTINGS (TARGET, LOAD TEST NAHI)",
                                 accentColor = TrackDsAccent,
                                 icon = Icons.Rounded.Speed
                             )
@@ -607,7 +607,7 @@ fun OwnerDashboardScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
 
-                            Text(tr("Target Concurrent Users Capacity"), style = MaterialTheme.typography.labelLarge)
+                            Text(tr("Target Concurrent Users (sirf setting, jaanchi capacity nahi)"), style = MaterialTheme.typography.labelLarge)
                             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 items(listOf(5000L, 10000L, 25000L, 50000L)) { cap ->
                                     FilterChip(
@@ -669,7 +669,7 @@ fun OwnerDashboardScreen(
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(tr("Offline Persistence Cache"), style = MaterialTheme.typography.titleSmall)
                                     Text(
-                                        tr("Serves local quizzes, catalogs & cached snapshots to protect cloud read quotas at 5,000+ load."),
+                                        tr("Local quizzes aur catalogs device par rehte hain, isse cloud reads kam hote hain."),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -697,7 +697,7 @@ fun OwnerDashboardScreen(
                             ) {
                                 Icon(Icons.Rounded.Tune, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text(tr("Save 5,000+ Scale Profile to Cloud"))
+                                Text(tr("Save Scale Settings to Cloud"))
                             }
                         }
                     }
