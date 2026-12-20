@@ -3423,7 +3423,7 @@
         <p><strong>No job guarantee:</strong> DhiTekhne seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Core learning free hai; Premium ₹199/month aur Pro ₹499/month hai. Premium payment manual UPI se hota hai — sign in karke transaction / UTR ID jama karte hi 72 ghante ka provisional access account par milta hai (web + app), aur owner ke bhugtan verify karke approve karne par poore 30 din usi account par sakriya hote hain. Naye grahak ko activation code nahi chahiye; purana code sirf legacy website unlock hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 2.0.3</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 2.0.4</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -7161,7 +7161,14 @@
         /* Site-action sawal (competitor tab kholna) hamesha local; baaki
            normal chat internet ho to online AI se, warna offline gyaan se. */
         var isSiteAction = /(competitor|comparison).{0,24}(table|tab)|show.{0,24}(competitor|comparison)s?|open.{0,24}(competitor|comparison)/i.test(text);
-        var local = wandaCasualAnswer(text) || (isSiteAction ? wandaLocalAnswer(text) : null);
+        /* Pakke core sawal (GATE taiyaari, Python kya hai/kis kaam aata hai)
+           hamesha local: online chhota model in par kabhi aam/generic aur
+           tooti bhasha wala jawab deta hai (2026-12-20 jaanch), jabki local
+           jawab teeno bhasha me seedha, sahi aur turant hai. Baaki normal
+           chat online AI se hi chalegi. */
+        var isCoreTopic = /(\bgate\b|गेट)/i.test(text) && /(taiyaari|prepare|preparation|study|padhai|shuru|start|plan|कैसे|तैयारी)/i.test(text)
+          || /(python|पायथन)/i.test(text) && /(used for|use of|what is|kya hai|kis kaam|kahan use|किस काम|क्या है|कहाँ उपयोग)/i.test(text);
+        var local = wandaCasualAnswer(text) || ((isSiteAction || isCoreTopic) ? wandaLocalAnswer(text) : null);
         if (local) {
           wandaDelay(260).then(function () {
             wandaTypingOff();
