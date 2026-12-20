@@ -117,7 +117,7 @@
     }
     .live-badge::before {
       content: ""; width: 6px; height: 6px; border-radius: 50%;
-      background: #fff; animation: live-blink 1.6s ease-in-out infinite;
+      background: #fff; /* LIVE bindu sthir hai — chamak band (WCAG) */
     }
     @keyframes live-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     @media (prefers-reduced-motion: reduce) {

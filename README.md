@@ -57,8 +57,8 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 
 ## Core Features
 
-### 1. Multi-Track Curriculum, Offline Quizzes & Interactive Python Notebooks
-- **3 Core Tracks**: Data Scientist, Data Engineer, and Data Analyst modules with concise lessons, formulas, micro-study tips, and offline-ready quizzes with instant explanations.
+### 1. Multi-Track Curriculum, Bundled Quizzes & Python Practice Cells
+- **3 Core Tracks**: Data Scientist, Data Engineer, and Data Analyst modules with concise lessons, formulas, micro-study tips, and bundled quizzes (app me pehle se maujood sawal; website par progress browser me save hota hai, poora offline app nahi hai) with instant explanations.
 - **Interactive Python Notebooks**: Edit notebook cells and try small Python expressions locally (a light built-in evaluator, not full Python/NumPy/Pandas), with an on-demand streaming AI Notebook Mentor.
 - **Personalized AI Study Roadmap & Progress Tracker**: Generates time-blocked weekly schedules tailored to your skill level and daily available minutes, synced to Cloud Firestore.
 
@@ -69,8 +69,8 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 - **50 coding challenges in the app** (curated platform problems plus DhiTekhne originals with hints, reference solutions and test rules) and **50 GATE CS & Data Science/AI (DA) questions** — offline practice drills covering Linear Algebra, Probability, Algorithms, DBMS, OS, Networks, TOC, ML and more, each with a detailed explanation. Together with 24 topic quiz questions the app has 124 practice questions, so the 100-question claim is real. Counts shown in the app are the real counts.
 - **Android + iOS Adaptive UI**: Native Material 3 Jetpack Compose APK for Android phones/tablets plus an iOS-friendly frosted bottom-tab Web Edition (works via Safari *Add to Home Screen* on iPhone/iPad and desktop browsers).
 
-### 3. AI Sathi Companion
-- Multi-turn streaming **AI Sathi** chatbot (online AI jab uplabdh ho, imaandaar offline jawab warna) accessible via a floating action button from any screen for DSA doubts, GATE derivations, career guidance, and daily motivation.
+### 3. Wanda — AI Helper
+- Multi-turn **Wanda** chatbot (online AI jab uplabdh ho, imaandaar offline jawab warna) accessible via a floating action button from any screen for DSA doubts, GATE derivations, career guidance, and daily motivation.
 
 ### 4. Career Hub, Dual Interview Lab & Social Legends
 - **Candidate & Recruiter AI Interview Evaluator**: Practice industrial sector interviews or conduct candidate evaluations as a recruiter—AI scores Technical, Problem Solving, and Communication skills and saves a `CAPABLE` / `DEVELOPING` / `NEEDS_PRACTICE` scorecard.
@@ -79,16 +79,16 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 - **LinkedIn Legends & Social Mentors**: Curated LinkedIn, Instagram, and YouTube educators plus Real-World Project Portfolios, GitHub Repositories, and Book recommendations.
 
 ### 5. All-Engineering Unsolved Research Frontier
-- Community feed featuring trending unsolved real-world problems across **CS/AI, Civil, Mechanical/Robotics, Electrical/Energy, Aerospace, Biomedical, Climate, and Data Systems** with atomic upvoting and peer discussions.
+- Community feed featuring open real-world problems (upvote kram hai, lokpriyata ka pakka daava nahi) across **CS/AI, Civil, Mechanical/Robotics, Electrical/Energy, Aerospace, Biomedical, Climate, and Data Systems** with atomic upvoting and peer discussions.
 
 ### 6. Legendary Motivation & Mind Peace Mode
 - **Hall of Scientific Legends**: Curated wisdom from Dr. A.P.J. Abdul Kalam, Swami Vivekananda, Aryabhata, Srinivasa Ramanujan, Sir C.V. Raman, Albert Einstein, Marie Curie, and Nikola Tesla.
 - **Mind Peace Mode**: Interactive animated **4-7-8 Breathing Timer**, soothing focus/good-vibes song suggestions (Raag Yaman flute, Lo-Fi beats, Rain & Piano, Alpha waves), and calm study affirmations.
 
 ### 7. Bot Protection, Adaptive Zoom & Verified Owner Console
-- **Bot protection**: a quick on-device math check before Google Sign-In (a speed bump against casual automation, not server-verified security), plus **Firebase App Check (reCAPTCHA)** on release builds. App Check only blocks unauthorized clients after enforcement is enabled in the Firebase console — see [PRIVACY.md](PRIVACY.md).
+- **Bot protection**: a quick on-device math check before Google Sign-In (a speed bump against casual automation, not server-verified security), Firebase App Check abhi enforced nahi hai aur release build me koi attestation provider register nahi hai — isliye App Check ko suraksha daava mat samjho; asal suraksha Firestore rules se hai — see [PRIVACY.md](PRIVACY.md).
 - **Responsive + Zoom Controls**: Adaptive `NavigationBar` (phones) / `NavigationRail` (tablets & Chromebooks) with **80%–140% UI Zoom In/Out**.
-- **Verified Owner Mode**: Visible exclusively to the verified owner account, featuring a **User Activity Tree**, **Live Health Monitor** with a **5-minute auto-refresh countdown**, complete **Architecture Map**, and **5,000+ Concurrent User Scaling Settings**.
+- **Verified Owner Mode**: Visible exclusively to the verified owner account, featuring a **User Activity Tree**, **Live Health Monitor** with a **5-minute auto-refresh countdown**, complete **Architecture Map**, and scale settings (target values only — koi load test nahi hua, isliye concurrent-user capacity ka daava nahi hai).
 
 ---
 
@@ -102,7 +102,7 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 ├─────────────────────────────────────────────────────────────────────────┤
 │ 2. SECURITY & BOT PROTECTION TIER                                       │
 │    • Interactive "I'm not a robot" Challenge + Interaction Timing Guard │
-│    • Firebase App Check (reCAPTCHA) + Google Credential Manager Auth    │
+│    • Google Credential Manager Auth (App Check abhi enforced nahi)       │
 │    • Zero-Trust Firestore Security Rules + Verified Owner Isolation     │
 ├─────────────────────────────────────────────────────────────────────────┤
 │ 3. CLOUD DATA & SCALABLE SYNC TIER (Cloud Firestore)                    │
@@ -112,7 +112,7 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 ├─────────────────────────────────────────────────────────────────────────┤
 │ 4. AI COMPUTE TIER (Firebase AI Logic — Zero Client API Keys)           │
 │    • Primary Model + Automatic Fallback Model with Timeout Guards       │
-│    • Streaming AI Sathi Chat, Code Review, Notebook Mentor & Interviews │
+│    • Wanda Chat, Code Review, Notebook Mentor & Interviews               │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -127,7 +127,7 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 | **Authentication** | Firebase Auth + Jetpack Credential Manager (Google Sign-In) |
 | **Cloud Database** | Cloud Firestore with Zero-Trust Security Rules |
 | **AI Engine** | Firebase AI Logic (`Firebase.ai`) + Structured JSON Schemas |
-| **App Security** | Math-check speed bump + Firebase App Check (reCAPTCHA), Firestore rules with server timestamps and field whitelists |
+| **App Security** | Math-check speed bump (App Check abhi enforced nahi), Firestore rules with server timestamps and field whitelists |
 | **Testing** | Firebase Rules Unit Testing (`firestore.test.js`) & JUnit |
 
 ---
@@ -135,9 +135,9 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 ## Getting Started
 
 ### Prerequisites
-- Android Studio (Ladybug or newer) with JDK 11+
+- Android Studio (recent stable) with JDK 17 (CI JDK 21 use karta hai)
 - Android SDK 36 (minimum SDK 24)
-- A Firebase project with **Google Sign-In**, **Cloud Firestore**, **Firebase AI Logic**, and **App Check** enabled
+- A Firebase project with **Google Sign-In**, **Cloud Firestore**, and **Firebase AI Logic** (App Check abhi enforced nahi hai)
 
 ### Clone & Build
 
@@ -168,15 +168,14 @@ disabled until the values below are provided.
    firebase deploy --only firestore:rules
    ```
 
-5. Website login: fill `apiKey`/`appId` in `docs/firebase-config.js`
-   (the only two empty values; web config is public, security is in the
-   Firestore rules). Console steps are in
+5. Website login: `docs/firebase-config.js` me web config bhara hua hai
+   (web config public hota hai, suraksha Firestore rules me hai). Apne
+   fork ke liye apna config lagao. Console steps:
    [FIREBASE-SETUP.md](FIREBASE-SETUP.md).
 
 ### Release Signing & Publishing
-Once the updated workflow is in place, debug APKs will **not** be published
-anymore: pushes and pull requests will only run tests, lint, and a debug
-build as a CI artifact, and a signed release will be published manually:
+Pushes and pull requests only run tests, lint, and a debug build as a CI
+artifact. A signed release is published manually:
 
 1. Create a release keystore locally (once) and keep it and its passwords
    somewhere safe. Never commit the keystore or share the passwords.
@@ -191,11 +190,9 @@ build as a CI artifact, and a signed release will be published manually:
 3. Run the **DhiTekhne Android CI** workflow manually
    (Actions tab > Run workflow), enter the release tag (for example
    `v1.6.1`), and it builds the signed release APK and publishes it to that
-   GitHub Release. Note: the APK file-name rename to `DhiTekhne-Android.apk`
-   takes effect only after the updated workflow is pushed and a new release
-   is published; until then, always download from the APK asset on the
-   [latest release page](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest),
-   not from a direct file link.
+   GitHub Release. APK ka naam `DhiTekhne-Android.apk` hai; hamesha
+   [latest release page](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest)
+   ke APK asset se download karo.
 
 Note: users who installed an older debug-signed APK must uninstall it once
 before installing the first signed release, because the signing key changes.
@@ -214,30 +211,25 @@ firebase emulators:exec --only firestore "node --test firestore.test.js"
 
 ## Support & UPI Payments
 
-If **DhiTekhne** helped you prepare for Data Science, GATE, LeetCode/HackerRank, or technical interviews, you can support ongoing development, cloud hosting, and free educational content via **UPI**:
-
-| Payment Method | UPI ID | Supported Apps |
-| :--- | :--- | :--- |
-| **Primary UPI** | `8178456486@upi` | Google Pay, PhonePe, Paytm, BHIM, Amazon Pay |
-| **SBI UPI** | `krishrajshukla@sbi` | Google Pay, PhonePe, Paytm, BHIM, YONO SBI |
-
-### Quick Pay Links (Mobile UPI Apps)
-- **Pay via Primary UPI (`8178456486@upi`)**: `upi://pay?pa=8178456486@upi&pn=Krish%20Raj%20Shukla&cu=INR&tn=Support%20DhiTekhne%20Open%20Source`
-- **Pay via SBI UPI (`krishrajshukla@sbi`)**: `upi://pay?pa=krishrajshukla@sbi&pn=Krish%20Raj%20Shukla&cu=INR&tn=Support%20DhiTekhne%20Open%20Source`
-
-> Copy either UPI ID above into **Google Pay, PhonePe, Paytm, or BHIM** to contribute any amount. Every contribution directly supports open-source education and research tools. Thank you!
+Personal UPI ID yahan public nahi rakhi gayi hai (spam/fraud se bachne ke
+liye). Premium/Pro lena ho to website ya app ke **Plans** section se payment
+page kholo — wahi sahi rakam ka QR dikhta hai. Payment manual UPI hai:
+transaction ID jama karne par 72 ghante provisional access milta hai, owner
+jaanch ke baad poora mahina. Card/Netbanking abhi sirf demo hai, asal paisa
+nahi kat-ta.
 
 ---
 
 ## Owner setup: enable App Check enforcement
 
-App Check code is in the app (reCAPTCHA provider on release builds), but it
-only *blocks* unauthorized clients after the project owner enforces it:
+App Check abhi enforced nahi hai aur release build me attestation provider
+register nahi hai. Pehle sahi provider (Play Store ke baad Play Integrity)
+register karo, verified requests dekho, phir hi enforce karo:
 
 1. Open the [Firebase console](https://console.firebase.google.com/) and
    select the DhiTekhne project.
-2. Go to **Build → App Check**, register the Android app with the
-   **reCAPTCHA** provider if it is not registered yet.
+2. Go to **Build → App Check**, register the Android app with Play Integrity
+   (Play Store listing ke baad) — galat provider se token invalid aata hai.
 3. Open the **APIs** tab, select **Cloud Firestore**, and click
    **Enforce**. Do the same for any other Firebase API the app uses.
 4. Wait a few minutes, then confirm the released app still loads data and

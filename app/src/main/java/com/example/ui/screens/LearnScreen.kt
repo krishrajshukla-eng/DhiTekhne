@@ -230,7 +230,7 @@ fun LearnScreen(
         item {
             SectionHeader(
                 title = "Interactive Python Notebooks",
-                subtitle = "Edit & execute NumPy, Pandas, PySpark & SaaS metric cells offline + AI mentor"
+                subtitle = "Chhote Python expressions ke liye halka built-in evaluator (poora Python/NumPy/Pandas nahi) + AI mentor"
             )
         }
 
