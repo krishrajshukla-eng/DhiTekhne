@@ -1,0 +1,38 @@
+// DhiTekhne web static jaanch — bina browser ke, sirf file padhkar.
+// Chalao: node scripts/check-web.mjs
+// Maksad: badi file todne ke baad bhi buniyadi cheezein judi rahein —
+// app.js/app.css link, canonical ek hi primary domain, CSP maujood,
+// duplicate id nahi, aur daave (91 AI tool guide) sachhe shabdo me.
+import fs from "node:fs";
+import path from "node:path";
+
+const docs = path.resolve("docs");
+const html = fs.readFileSync(path.join(docs, "index.html"), "utf8");
+const js = fs.readFileSync(path.join(docs, "app.js"), "utf8");
+const css = fs.readFileSync(path.join(docs, "app.css"), "utf8");
+const failures = [];
+const check = (name, ok) => { if (!ok) failures.push(name); };
+
+check("app.css link hai", html.includes('<link rel="stylesheet" href="app.css" />'));
+check("app.js script hai", html.includes('<script src="app.js"></script>'));
+check("app.css khali nahi", css.length > 10000);
+check("app.js khali nahi", js.length > 100000);
+check("app.js me </script nahi (prerender inline surakshit)", !js.includes("</script"));
+check("canonical primary domain pages.dev", html.includes('<link rel="canonical" href="https://dhitekhne.pages.dev/" />'));
+check("CSP maujood", html.includes("Content-Security-Policy"));
+check("referrer policy maujood", html.includes('name="referrer"'));
+check("AI Helper directory sachhai", html.includes("91 chalne wale agent nahi"));
+check("email innerHTML me nahi jata", !html.includes('innerHTML = "<strong>Login ho gaya'));
+check("hackathon raasta 15 kadam", (html.match(/data-hack-step=/g) || []).length === 15);
+check("munafe ki sachhai", html.includes("jeet pakki kabhi nahi"));
+check("photo sirf data:image se", js.includes('photo.indexOf("data:image/") === 0'));
+
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
+check("duplicate id nahi: " + [...new Set(dup)].join(","), dup.length === 0);
+
+if (failures.length) {
+  console.error("Web jaanch FAIL:", failures);
+  process.exit(1);
+}
+console.log("Web jaanch OK —", ids.length, "id, index", html.length, "app.js", js.length, "app.css", css.length);

@@ -4,6 +4,15 @@ All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this fi
 
 ## [Unreleased]
 
+## [2.0.5] - 2026-12-21
+
+- **Startup sudhaar (bahari review ke baad)**: web ki badi file todi — `docs/index.html` ~931 KB se ~153 KB, style `docs/app.css` aur mukhya code `docs/app.js` me (Firebase module script abhi index me hai, CSP `unsafe-inline` isiliye abhi hai — saaf likha hai). Android `MainActivity.kt` ~162 KB se ~100 KB — Plans, Help aur Welcome `ui/screens/PlansHelpWelcomeScreens.kt` me. Prerender ab app.js ko JSDOM ke liye inline karta hai.
+- **Suraksha**: login email `textContent` se dikhta hai (`innerHTML` nahi), profile photo sirf `data:image/` ho tabhi lagti hai, referrer policy jodi.
+- **Sachha daava**: AI Helper saaf kehta hai ki ye 91 AI tools ki guide/directory hai, 91 chalne wale agent nahi (web + app).
+- **Test**: `AiHelperCatalogTest` (91 ginati, alag naam, https link, free/paid) aur `scripts/check-web.mjs` static web jaanch.
+- **Hackathon Raasta (web + app)**: Skill se Engineering tak 5 charan — jaanch, seekhne ka raasta, asal kaam (chalta demo), pragati, portfolio saboot. 15 kadam tick karo, pragati asal tick/total se gini jati hai aur save rehti hai; nakli aankda nahi. Saath me munafe ki sachhai: inaam (official niyam jaancho, jeet pakki nahi), graahak se product, portfolio se kaam, kharch ginna, tax/niyam — aamdani ki guarantee kabhi nahi.
+- **Pehchan saaf**: primary website ek hi — https://dhitekhne.pages.dev (README/canonical/share); GitHub Pages mirror hai. Package identity par faisla aur baki startup kadam `docs/startup/Startup-Readiness.md` me saaf likhe hain — abhi "production-ready" daava nahi hai.
+
 ## [2.0.2] - 2026-12-19
 
 - **Official login page (web)**: Sign in ab alag saaf login page (`login.html`) kholta hai — ek hi Google button, email login/register, password dikhao/chhupao, saaf captcha (tick + sum, naya sum), teen bhasha (English/Hinglish/भाषा). Pehle modal me do Google button aur lamba form tha.

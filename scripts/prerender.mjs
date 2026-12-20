@@ -10,6 +10,16 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(src, out, { recursive: true });
 
 let html = fs.readFileSync(path.join(src, "index.html"), "utf8");
+// Web code ab docs/app.js + docs/app.css me hai. JSDOM bahari file nahi
+// chalata, isliye prerender ke liye app.js yahin inline karte hain —
+// live site par file alag hi rehti hai (dist me copy ho jati hai).
+const appJs = fs.readFileSync(path.join(src, "app.js"), "utf8");
+if (!html.includes('<script src="app.js"></script>')) {
+  console.error("Prerender check failed: app.js script tag nahi mila");
+  process.exit(1);
+}
+html = html.replace('<script src="app.js"></script>',
+  "<script>\n" + appJs.replace(/<\/script/g, "<\\/script") + "\n</" + "script>");
 const errors = [];
 const vc = new VirtualConsole();
 vc.on("jsdomError", (e) => errors.push(String(e.message || e)));

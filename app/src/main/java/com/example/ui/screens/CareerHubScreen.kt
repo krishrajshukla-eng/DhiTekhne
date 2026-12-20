@@ -34,6 +34,7 @@ import androidx.compose.material.icons.rounded.Psychology
 import androidx.compose.material.icons.rounded.RocketLaunch
 import androidx.compose.material.icons.rounded.WorkOutline
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -59,6 +60,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.catalog.AiHelperCatalog
+import com.example.data.catalog.HackathonPathCatalog
 import com.example.data.firebase.dhiTekhneFirestore
 import com.example.data.catalog.CareerAndWellnessCatalog
 import androidx.compose.runtime.LaunchedEffect
@@ -470,6 +472,8 @@ fun CareerHubScreen(
                         subtitle = "Taiyaari, team, problem, demo — aur khabar official source se"
                     )
                 }
+                item { HackathonPathSection() }
+                item { HackathonProfitSection() }
                 items(HACKATHON_GUIDE, key = { it.first }) { (title, body) ->
                     GuideCard(title = title, body = body)
                 }
@@ -488,7 +492,7 @@ fun CareerHubScreen(
                 item {
                     SectionHeader(
                         title = "AI Helper — kaunsa agent kis kaam ke liye",
-                        subtitle = trf("%1\$s AI agents ka brief, keemat official link par jaanchna", AiHelperCatalog.agents.size)
+                        subtitle = trf("%1\$s AI tools ki guide (directory), keemat official link par jaanchna", AiHelperCatalog.agents.size)
                     )
                 }
                 item { AiHelperSection(openUrl = openUrl) }
@@ -1190,5 +1194,76 @@ private fun NewsSubmitSection() {
             modifier = Modifier.fillMaxWidth().testTag("news_submit_button")
         ) { Text(tr("Jaanch ke liye bhejo")) }
         if (status.isNotBlank()) Text(tr(status), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+/**
+ * Skill se Engineering tak — Hackathon Raasta.
+ * Tick SharedPreferences me save hote hain; pragati asal tick/total hai.
+ */
+@Composable
+private fun HackathonPathSection() {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("hackathon_path", android.content.Context.MODE_PRIVATE) }
+    var done by remember {
+        mutableStateOf(
+            HackathonPathCatalog.allStepIds.filter { prefs.getBoolean(it, false) }.toSet()
+        )
+    }
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(tr("Skill se Engineering tak — Hackathon Raasta"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(
+                tr("Jaanch se portfolio saboot tak, ek-ek kadam tick karo. Pragati tumhare asal tick se gini jati hai — koi nakli aankda nahi."),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Text(
+                trf("Pragati: %1\$s/%2\$s kadam poore", done.size, HackathonPathCatalog.totalSteps),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold
+            )
+            HackathonPathCatalog.stages.forEach { stage ->
+                Text(tr(stage.title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                stage.steps.forEach { step ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(
+                            checked = step.id in done,
+                            onCheckedChange = { checked ->
+                                done = if (checked) done + step.id else done - step.id
+                                prefs.edit().putBoolean(step.id, checked).apply()
+                            }
+                        )
+                        Text(tr(step.title), style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+            OutlinedButton(onClick = {
+                done = emptySet()
+                prefs.edit().clear().apply()
+            }) { Text(tr("Raasta phir se shuru karo")) }
+        }
+    }
+}
+
+@Composable
+private fun HackathonProfitSection() {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(tr("Paisa kahan se aa sakta hai — sachhai ke saath"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            HackathonPathCatalog.profitNotes.forEach { note ->
+                Text("• " + tr(note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
     }
 }

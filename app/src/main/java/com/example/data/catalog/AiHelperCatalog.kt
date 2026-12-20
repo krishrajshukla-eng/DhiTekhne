@@ -9,7 +9,7 @@ data class AiAgent(
     val officialUrl: String
 )
 
-/** 91 AI agents ka brief. Keemat samay ke saath badalti hai, official link par jaanchna. */
+/** 91 AI tools ki guide (directory) — chalne wale agent nahi. Keemat samay ke saath badalti hai, official link par jaanchna. */
 object AiHelperCatalog {
     val agents: List<AiAgent> = listOf(
     AiAgent("ChatGPT", "Coding", "Code samjhna, bug dhoondhna, script likhna", "Jab code ka matlab ya galti samajhni ho", "Free tier + Paid", "https://chatgpt.com"),
