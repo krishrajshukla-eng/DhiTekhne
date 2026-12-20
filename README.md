@@ -2,7 +2,7 @@
 
 # DhiTekhne — AI-Powered Data Science, Engineering & Career Ecosystem
 
-[![Open Live Web App & Download Portal](https://img.shields.io/badge/Open%20Web%20App%20%2B%20Download%20Portal-Launch%20Now-00B4D8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://krishrajshukla-eng.github.io/DhiTekhne/)
+[![Open Live Web App & Download Portal](https://img.shields.io/badge/Open%20Web%20App%20%2B%20Download%20Portal-Launch%20Now-00B4D8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://dhitekhne.pages.dev/)
 [![Download Android APK](https://img.shields.io/badge/Download%20Android%20App-Latest%20Release%20(6MB)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest)
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Mirror-0EA5E9?logo=github&logoColor=white)](https://krishrajshukla-eng.github.io/DhiTekhne/)
@@ -22,10 +22,10 @@ Anyone, anywhere, anytime can open **DhiTekhne** directly in a browser or downlo
 
 | Access Option | Direct Link | Works On |
 | :--- | :--- | :--- |
-| **Instant Web App + App Download Portal** *(No setup required)* | **[Launch DhiTekhne Web & Download Hub](https://krishrajshukla-eng.github.io/DhiTekhne/)** | Android, iPhone, Windows, Mac, Linux |
+| **Instant Web App + App Download Portal** *(No setup required)* | **[Launch DhiTekhne Web & Download Hub](https://dhitekhne.pages.dev/)** (primary website; GitHub Pages mirror bhi hai) | Android, iPhone, Windows, Mac, Linux |
 | **Download Android App (.apk)** | **[Latest release page kholo aur wahan APK asset par tap karo (about 6 MB)](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest)** | Android 7.0+ Phones & Tablets |
 | **All Releases** | **[GitHub Releases](https://github.com/krishrajshukla-eng/DhiTekhne/releases)** | Android 7.0+ Phones & Tablets |
-| **Web App Source (single file, MIT)** | **[docs/index.html](docs/index.html)** | Any static host or GitHub Pages |
+| **Web App Source (MIT)** | **[docs/index.html](docs/index.html)** + `docs/app.js` + `docs/app.css` | Any static host or GitHub Pages |
 
 ### Install the Android app
 
@@ -37,7 +37,7 @@ Anyone, anywhere, anytime can open **DhiTekhne** directly in a browser or downlo
 
 Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/krishrajshukla-eng)**.
 
-> **Self-contained open-source web workspace (`docs/index.html`)**: a single MIT-licensed file with the Field Explorer (5 engineering problems), Coding Learning Library (15 resources), 100-problem DSA Practice tracker (saved in your browser), Pathway Builder, People & Perspective, Startup Opportunity Research starter, working Plans (Free/Premium/Pro via manual UPI activation), and **Wanda** — an AI helper with on-device DhiTekhne knowledge, optional online AI (free community endpoints or your own Gemini/Groq/OpenRouter key), and a **Competitors** tab.
+> **Open-source web workspace (`docs/`)**: MIT-licensed `index.html` + `app.js` + `app.css` with the Field Explorer (5 engineering problems), Coding Learning Library (15 resources), 100-problem DSA Practice tracker (saved in your browser), Pathway Builder, People & Perspective, Startup Opportunity Research starter, working Plans (Free/Premium/Pro via manual UPI activation), and **Wanda** — an AI helper with on-device DhiTekhne knowledge, optional online AI (free community endpoints or your own Gemini/Groq/OpenRouter key), and a **Competitors** tab.
 
 ---
 
