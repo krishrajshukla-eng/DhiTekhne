@@ -3423,7 +3423,7 @@
         <p><strong>No job guarantee:</strong> DhiTekhne seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Core learning free hai; Premium ₹199/month aur Pro ₹499/month hai. Premium payment manual UPI se hota hai — sign in karke transaction / UTR ID jama karte hi 72 ghante ka provisional access account par milta hai (web + app), aur owner ke bhugtan verify karke approve karne par poore 30 din usi account par sakriya hote hain. Naye grahak ko activation code nahi chahiye; purana code sirf legacy website unlock hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 2.0.2</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 2.0.3</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -7056,6 +7056,7 @@
         if (!panel) return;
         panel.hidden = false;
         if (launcher) launcher.setAttribute("aria-expanded", "true");
+        wandaRefreshWelcome();
         wandaScroll();
         var input = $("#wanda-input");
         if (input) setTimeout(function () { input.focus(); }, 40);
@@ -7072,13 +7073,26 @@
         }
       }
 
-      function wandaWelcome() {
-        var l = wandaLang();
-        var msg = l === "english" ? "<p>Hello, I'm <strong>Wanda</strong>, your DhiTekhne helper. Ask me anything — studies, career, or just a chat.</p>"
+      function wandaWelcomeHtml(l) {
+        return l === "english" ? "<p>Hello, I'm <strong>Wanda</strong>, your DhiTekhne helper. Ask me anything — studies, career, or just a chat.</p>"
           : l === "hindi" ? "<p>नमस्ते, मैं <strong>Wanda</strong> हूँ, आपकी DhiTekhne साथी। कुछ भी पूछिए — पढ़ाई, career, या बस बातचीत।</p>"
           : "<p>Hello, main <strong>Wanda</strong> hu, tumhari DhiTekhne sathi. Kuch bhi poochho — padhai, career, ya bas baatcheet.</p>";
-        wandaAddMessage("bot", msg);
+      }
+
+      function wandaWelcome() {
+        var div = wandaAddMessage("bot", wandaWelcomeHtml(wandaLang()));
+        if (div) div.id = "wanda-welcome-msg";
         wandaSetSuggestions(wandaDefaultSuggestions());
+      }
+
+      /* Swagat sandesh page load par purani saved bhasha me ban jata hai;
+         bhasha badle (Welcome gate ya selector) aur user ne abhi kuch
+         na bheja ho to wahi sandesh nayi bhasha me dobara dikhao. */
+      function wandaRefreshWelcome() {
+        var box = $("#wanda-messages");
+        var wm = document.getElementById("wanda-welcome-msg");
+        if (!box || !wm || box.querySelector(".wanda-msg.user")) return;
+        wm.innerHTML = wandaWelcomeHtml(wandaLang());
       }
 
       function wandaReset() {
@@ -8306,6 +8320,7 @@
         if (ag) ag.textContent = greetingsNow[lang] || greetingsNow.hinglish;
         if (window.__dfWelcomeRefresh) window.__dfWelcomeRefresh();
         if (document.getElementById("wanda-suggestions")) wandaSetSuggestions(wandaDefaultSuggestions());
+        wandaRefreshWelcome();
         if (window.__dfAvatarRender) window.__dfAvatarRender();
       };
 
