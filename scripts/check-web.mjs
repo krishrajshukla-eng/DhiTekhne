@@ -23,6 +23,8 @@ check("CSP maujood", html.includes("Content-Security-Policy"));
 check("referrer policy maujood", html.includes('name="referrer"'));
 check("AI Helper directory sachhai", html.includes("91 chalne wale agent nahi"));
 check("email innerHTML me nahi jata", !html.includes('innerHTML = "<strong>Login ho gaya'));
+check("hackathon raasta 15 kadam", (html.match(/data-hack-step=/g) || []).length === 15);
+check("munafe ki sachhai", html.includes("jeet pakki kabhi nahi"));
 check("photo sirf data:image se", js.includes('photo.indexOf("data:image/") === 0'));
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);

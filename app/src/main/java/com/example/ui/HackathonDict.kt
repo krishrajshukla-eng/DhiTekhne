@@ -5,7 +5,7 @@ internal object HackathonDict {
     val english: Map<String, String> = mapOf(
         "Skill se Engineering tak — Hackathon Raasta" to "From Skill to Engineering — the Hackathon Path",
         "Jaanch se portfolio saboot tak, ek-ek kadam tick karo. Pragati tumhare asal tick se gini jati hai — koi nakli aankda nahi." to "Tick each step from assessment to portfolio proof. Progress is counted from your real ticks — no fake numbers.",
-        "Pragati: %1$s/%2$s kadam poore" to "Progress: %1$s/%2$s steps done",
+        "Pragati: %1\$s/%2\$s kadam poore" to "Progress: %1\$s/%2\$s steps done",
         "Raasta phir se shuru karo" to "Restart the path",
         "1. Jaanch — main kahan khada hu" to "1. Assessment — where do I stand",
         "2. Seekhne ka raasta" to "2. Learning path",
@@ -37,7 +37,7 @@ internal object HackathonDict {
     val hindi: Map<String, String> = mapOf(
         "Skill se Engineering tak — Hackathon Raasta" to "कुशलता से अभियांत्रिकी तक — हैकाथॉन रास्ता",
         "Jaanch se portfolio saboot tak, ek-ek kadam tick karo. Pragati tumhare asal tick se gini jati hai — koi nakli aankda nahi." to "जाँच से पोर्टफोलियो सबूत तक, एक-एक कदम टिक कीजिए। प्रगति आपके असल टिक से गिनी जाती है — कोई नकली आँकड़ा नहीं।",
-        "Pragati: %1$s/%2$s kadam poore" to "प्रगति: %1$s/%2$s कदम पूरे",
+        "Pragati: %1\$s/%2\$s kadam poore" to "प्रगति: %1\$s/%2\$s कदम पूरे",
         "Raasta phir se shuru karo" to "रास्ता फिर से शुरू कीजिए",
         "1. Jaanch — main kahan khada hu" to "1. जाँच — मैं कहाँ खड़ा हूँ",
         "2. Seekhne ka raasta" to "2. सीखने का रास्ता",
