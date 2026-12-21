@@ -1,8 +1,15 @@
 # Changelog
 
-All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this file. Purani entries me purana naam itihaas ke roop me rakha hai.
+All notable changes to **DhiTekhne** are documented in this file. Purani entries me purana naam itihaas ke roop me rakha hai.
 
 ## [Unreleased]
+
+## [2.0.7] - 2026-12-21
+
+- **Review ke top kaam**: README me 90-second khud-jaanch demo, "LeetCode/GFG se alag kyun" ka sachha jawab aur traction ki imaandaar sthiti (asal student aankda abhi nahi, isliye koi ginati nahi likhi). Share image ko screenshot nahi kaha gaya.
+- **Asal jaanch**: `scripts/http-e2e.mjs` har `npm test` me docs/ ko asal HTTP server par chalakar page/login/asset jaanchta hai; `tests/e2e/dhitekhne.spec.mjs` Playwright browser E2E hai (welcome captcha, online band karke Wanda jawab, DSA localStorage) — chalane ka tareeka file me likha hai.
+- **AI scorer band suraksha**: AI score 30 par "CAPABLE" verdict de to ab score ka band hi chalega (`InterviewVerdictPolicy`, 20 sample test). Number ki sachhai ka 20-jawab eval `docs/startup/Review-2026-12-21-Top-Kaam.md` me taiyaar hai, chalana baki hai.
+- **Wanda girne par bhi jawab**: online AI fail/der/kata jawab de to web Wanda pakka local jawab deti hai (`wandaSafeFallback`), khaali screen ya "online AI uplabdh nahi" nahi aata.
 
 ## [2.0.6] - 2026-12-21
 

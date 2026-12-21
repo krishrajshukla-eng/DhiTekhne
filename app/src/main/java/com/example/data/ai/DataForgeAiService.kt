@@ -435,12 +435,9 @@ class DhiTekhneAiService {
         }
 
         val json = JSONObject(jsonString)
-        val overall = json.optInt("overallScore", 65).coerceIn(0, 100)
-        val rawVerdict = json.optString("verdict", "")
-        val safeVerdict = when (rawVerdict) {
-            "CAPABLE", "DEVELOPING", "NEEDS_PRACTICE" -> rawVerdict
-            else -> if (overall >= 75) "CAPABLE" else if (overall >= 50) "DEVELOPING" else "NEEDS_PRACTICE"
-        }
+        val overall = InterviewVerdictPolicy.clampScore(json.optInt("overallScore", 65))
+        // AI ka verdict score ke band se ulta ho to score ka band hi chalega.
+        val safeVerdict = InterviewVerdictPolicy.safeVerdict(overall, json.optString("verdict", ""))
         val strengthsArr = json.optJSONArray("strengths")
         val strengths = buildList {
             if (strengthsArr != null) {

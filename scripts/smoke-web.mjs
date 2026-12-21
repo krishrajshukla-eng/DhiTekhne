@@ -44,6 +44,19 @@ check("progress browser me save hota hai (localStorage)", js.includes("localStor
 check("README offline seema saaf kehta hai",
   readme.includes("service worker") || security.includes("service worker"));
 
+// Review ke top kaam ki sachhai bani rahe.
+check("README demo khud-jaanch wala hai", readme.includes("90 second me khud jaancho"));
+check("README share image ko screenshot nahi kehta",
+  readme.includes("share/OG image hai, app ka screenshot nahi"));
+check("README alag-kyun ka sachha jawab hai",
+  readme.includes("LeetCode / GeeksforGeeks se alag kyun"));
+check("README nakli traction nahi likhta",
+  readme.includes("koi user ginati, rating ya testimonial **nahi**"));
+check("README me purana APK naam nahi", !readme.includes("DataForge-Android"));
+check("Wanda girne par pakka jawab wala raasta hai", js.includes("wandaSafeFallback"));
+check("browser E2E test maujood hai", exists("tests/e2e/dhitekhne.spec.mjs"));
+check("HTTP jaanch maujood hai", exists("scripts/http-e2e.mjs"));
+
 // Kagaz maujood.
 for (const f of ["CONTRIBUTING.md", "PRIVACY.md", "TERMS.md", "LICENSE", "package.json"]) {
   check(f + " maujood hai", exists(f));

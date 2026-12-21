@@ -41,6 +41,35 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 
 ---
 
+## Demo (90 second me khud jaancho)
+
+Koi taiyaar-shuda screenshot/video daava nahi hai — asal product khud kholkar dekho, yahi sabse pakka demo hai:
+
+1. **[dhitekhne.pages.dev](https://dhitekhne.pages.dev/)** kholo, bhasha chuno (English / Hinglish / भाषा), captcha paar karo.
+2. **Hackathon** section me "Hackathon Raasta" ke 5 charan dekho — skill jaanch se portfolio saboot tak, 15 kadam tick karke pragati asal ginati se badhti hai.
+3. Neeche **Wanda** kholo aur poochho: *"How do I prepare for GATE?"* — online AI band ho tab bhi Wanda apne DhiTekhne gyaan se jawab deti hai.
+4. **Practice** me ek DSA sawal tick karo, page band karke dobara kholo — progress browser me save rehta hai.
+5. Android app ke liye [latest release](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest) se **DhiTekhne-Android.apk** lo.
+
+![DhiTekhne share image](docs/og-image.png)
+
+*Upar wali tasveer share/OG image hai, app ka screenshot nahi. Asal phone screenshot aur 90-second demo video tabhi jode jayenge jab ve asal device par liye jayenge — nakli ya taiyaar ki hui tasveer ko screenshot kehkar nahi lagaya jayega.*
+
+## LeetCode / GeeksforGeeks se alag kyun? (sachha jawab)
+
+Sach ye hai: DhiTekhne unse bada nahi hai, aur unki jagah lene ka daava bhi nahi karta. DSA sawal ke liye hum official link dete hain, apna coding judge hone ka jhootha daava nahi karte. Alag baat ye hai:
+
+- **Ek raasta, bikhre sawal nahi:** skill jaanch → seekhne ka raasta → asal engineering kaam (Field Lab) → pragati → portfolio saboot. LeetCode/GFG sawal aur lekh me majboot hain; DhiTekhne student ko "aaj kya karu, agla kadam kya hai" ka ek juda hua raasta deta hai.
+- **Apni bhasha me:** poora product English, Hinglish aur भाषा (Devanagari Hindi) me chalta hai — Wanda ke jawab samet. Bharat ke un students ke liye jinhe angrezi-madhyam platform par shuruaat mushkil lagti hai.
+- **GATE + career + hackathon ek jagah:** GATE CS/DA abhyaas, career pathway, interview abhyaas aur hackathon taiyaari ek hi khaate me, web aur Android dono par.
+- **Imaandaar ginati:** 91 AI tool ki guide hai (91 chalne wale agent nahi), demo data demo likha hai, koi nakli testimonial, user ginati ya naukri ki guarantee nahi.
+
+## Asal user aur traction (imaandari se)
+
+Abhi tak asal student testing ka pakka aankda nahi hai, isliye yahan koi user ginati, rating ya testimonial **nahi** likha gaya hai. Agla kadam 20–30 asal students se feedback lena hai; jab wo hoga, asal ginati aur asal rating (un ki anumati se) yahin likhi jayegi. Tab tak "traction hai" kehna jhooth hoga.
+
+---
+
 ## Table of Contents
 
 - [Open Web App & Download Android APK](#open-web-app--download-android-apk)
