@@ -2,6 +2,7 @@ package com.example.data.firebase
 
 import android.content.Context
 import com.example.R
+import com.example.data.ai.InterviewVerdictPolicy
 import com.example.data.model.GeneratedRoadmapDraft
 import com.example.data.model.LearningTrack
 import com.example.data.model.QuizAttempt
@@ -1043,9 +1044,8 @@ class DhiTekhneRepository(
                 .collection("interview_reports").document()
             docPath = ref.path
             val safeMode = if (mode == "RECRUITER") "RECRUITER" else "CANDIDATE"
-            val safeVerdict = if (verdict in setOf("CAPABLE", "DEVELOPING", "NEEDS_PRACTICE")) {
-                verdict
-            } else "DEVELOPING"
+            // Save hote samay bhi band score se mel khaye — ulta verdict na bache.
+            val safeVerdict = InterviewVerdictPolicy.safeVerdict(overallScore, verdict)
             ref.set(
                 mapOf(
                     "userId" to uid,

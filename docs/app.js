@@ -3715,6 +3715,24 @@
         return deva < 10 && wandaDetectLang(r) === "hinglish";
       }
 
+      /* Online AI gir jaye, der kare ya kata jawab de — Wanda phir bhi
+         jawab degi. Pehle pakka local gyaan, phir site khoj, aur wo bhi
+         kisi wajah se fail ho to seedha kaam ka jawab. Khaali screen ya
+         "online AI uplabdh nahi" wala sandesh kabhi nahi. */
+      function wandaSafeFallback(text) {
+        try {
+          var fb = wandaLocalAnswer(text) || wandaSiteSearchAnswer(text);
+          if (fb && fb.html) return fb;
+        } catch (e) { /* neeche wala pakka jawab chalega */ }
+        return {
+          html: wandaPick(
+            "<p>I can help right here: ask me about <strong>GATE preparation</strong>, <strong>Python</strong>, <strong>DSA practice</strong>, a <strong>study plan</strong> for your weekly hours, or the <strong>Hackathon Raasta</strong>. For example: “How do I prepare for GATE?”</p>",
+            "<p>मैं यहीं मदद कर सकती हूँ: <strong>GATE की तैयारी</strong>, <strong>पायथन</strong>, <strong>DSA अभ्यास</strong>, आपके साप्ताहिक घंटों के हिसाब से <strong>अध्ययन योजना</strong>, या <strong>Hackathon Raasta</strong> के बारे में पूछिए। जैसे: “GATE की तैयारी कैसे करूँ?”</p>",
+            "<p>Main yahin madad kar sakti hu: <strong>GATE ki taiyaari</strong>, <strong>Python</strong>, <strong>DSA practice</strong>, apne hafte ke ghanto ke hisaab se <strong>study plan</strong>, ya <strong>Hackathon Raasta</strong> ke baare me poochhiye. Jaise: “GATE ki taiyaari kaise karu?”</p>"),
+          suggestions: wandaDefaultSuggestions()
+        };
+      }
+
       var wandaLastSendAt = 0;
       function wandaSend(text) {
         text = String(text || "").trim().slice(0, 1000);
@@ -3757,14 +3775,12 @@
             wandaTypingOff();
             var reply = wandaCleanReply((res && res.reply) || "");
             if (!wandaReplyAcceptable(reply)) {
-              var goodLocal = wandaLocalAnswer(text) || wandaSiteSearchAnswer(text);
-              if (goodLocal) {
-                wandaAddMessage("bot", goodLocal.html);
-                wandaSetSuggestions(goodLocal.suggestions && goodLocal.suggestions.length ? goodLocal.suggestions : wandaDefaultSuggestions());
-                wandaPushHistory("user", text);
-                wandaSetBusy(false);
-                return;
-              }
+              var goodLocal = wandaSafeFallback(text);
+              wandaAddMessage("bot", goodLocal.html);
+              wandaSetSuggestions(goodLocal.suggestions && goodLocal.suggestions.length ? goodLocal.suggestions : wandaDefaultSuggestions());
+              wandaPushHistory("user", text);
+              wandaSetBusy(false);
+              return;
             }
             var note = res && res.note ? '<span class="wanda-small">' + esc(res.note) + '</span>' : "";
             wandaAddMessage("bot", wandaFmt(reply) + note);
@@ -3774,8 +3790,8 @@
             wandaSetBusy(false);
           }).catch(function (err) {
             wandaTypingOff();
-            var fb = wandaLocalAnswer(text) || wandaSiteSearchAnswer(text);
-            wandaAddMessage("bot", fb.html);
+            var fb = wandaSafeFallback(text);
+            wandaAddMessage("bot", fb.html + wandaFallbackSpan());
             wandaSetSuggestions(fb.suggestions);
             wandaPushHistory("user", text);
             wandaSetBusy(false);
@@ -3785,8 +3801,7 @@
 
         wandaDelay(220).then(function () {
           wandaTypingOff();
-          var offLocal = wandaLocalAnswer(text);
-          var fb = offLocal || wandaSiteSearchAnswer(text);
+          var fb = wandaSafeFallback(text);
           wandaAddMessage("bot", fb.html);
           wandaSetSuggestions(fb.suggestions);
           wandaPushHistory("user", text);
