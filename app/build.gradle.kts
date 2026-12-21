@@ -16,8 +16,8 @@ android {
     applicationId = "com.aistudio.dataforge.qrxmvd"
     minSdk = 24
     targetSdk = 36
-    versionCode = 37
-    versionName = "2.0.7"
+    versionCode = 38
+    versionName = "2.0.8"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

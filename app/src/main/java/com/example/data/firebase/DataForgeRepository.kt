@@ -807,6 +807,17 @@ class DhiTekhneRepository(
                 val mine = db.collection("news_submissions").whereEqualTo("userId", uid).get().await().documents
                 mine.filter { it.getString("status") == "pending" }.forEach { it.reference.delete().await() }
             }
+            // Username dono record saath hatao (rules jode hue delete mangte hain).
+            runCatching {
+                val unameSnap = db.collection("user_usernames").document(uid).get().await()
+                val uname = unameSnap.getString("username")
+                if (!uname.isNullOrBlank()) {
+                    val batch = db.batch()
+                    batch.delete(db.collection("usernames").document(uname))
+                    batch.delete(db.collection("user_usernames").document(uid))
+                    batch.commit().await()
+                }
+            }
             userRef.delete().await()
             Result.success(Unit)
         } catch (e: CancellationException) {
@@ -825,7 +836,12 @@ class DhiTekhneRepository(
         var docPath = "app_visits"
         return try {
             val uid = requireUserId()
-            val ref = db.collection("app_visits").document()
+            // Roz ek hi visit doc (uid_YYYYMMDD, UTC) — rules bhi yahi mangte
+            // hain, isliye doosri baar likhna ruk jata hai aur ginati saaf rehti hai.
+            val day = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).apply {
+                timeZone = java.util.TimeZone.getTimeZone("UTC")
+            }.format(java.util.Date())
+            val ref = db.collection("app_visits").document(uid + "_" + day)
             docPath = ref.path
             ref.set(
                 mapOf(
@@ -875,7 +891,11 @@ class DhiTekhneRepository(
                 "AI_SATHI", "TOPIC", "NOTEBOOK", "INTERVIEW", "ROADMAP"
             )
             val safeSection = if (section in allowedSections) section else "LEARN"
-            val ref = db.collection("user_activities").document()
+            // Har section ka roz ek hi doc — spam seema rules se pakki hai.
+            val day = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).apply {
+                timeZone = java.util.TimeZone.getTimeZone("UTC")
+            }.format(java.util.Date())
+            val ref = db.collection("user_activities").document(uid + "_" + safeSection + "_" + day)
             docPath = ref.path
             ref.set(
                 mapOf(
@@ -1102,12 +1122,22 @@ class DhiTekhneRepository(
             val safePlan = if (plan == "PRO") "PRO" else "PREMIUM"
             val txn = PremiumPolicy.normalizeTransactionId(rawTransactionId)
             require(PremiumPolicy.isValidTransactionId(txn)) { "invalid-transaction-id" }
-            val requestRef = db.collection("premium_requests").document(txn)
+            // Request doc account se juda hai; ek transaction ID duniya bhar
+            // me ek hi baar registry se pakki hoti hai, aur ek samay par ek
+            // hi pending request ja sakti hai (spam seema).
+            val requestId = uid + "_" + txn
+            val requestRef = db.collection("premium_requests").document(requestId)
             docPath = requestRef.path
-            val existingRequest = runCatching { requestRef.get().await() }.getOrNull()
-            if (existingRequest == null || existingRequest.exists()) {
+            val registryRef = db.collection("premium_txn_ids").document(txn)
+            val pendingRef = db.collection("premium_pending").document(uid)
+            val registrySnap = runCatching { registryRef.get().await() }.getOrNull()
+            if (registrySnap == null || registrySnap.exists()) {
                 // Ya to ye ID pehle jama ho chuki hai, ya kisi aur ke naam par hai.
                 return Result.success("duplicate")
+            }
+            val pendingSnap = runCatching { pendingRef.get().await() }.getOrNull()
+            if (pendingSnap != null && pendingSnap.exists()) {
+                return Result.success("pending")
             }
             val entitlementRef = db.collection("premium_entitlements").document(uid)
             val entitlementSnap = entitlementRef.get().await()
@@ -1125,6 +1155,7 @@ class DhiTekhneRepository(
                 "plan" to safePlan,
                 "amount" to PremiumPolicy.amountFor(safePlan, coupon),
                 "transactionId" to txn,
+                "requestId" to requestId,
                 "status" to "pending",
                 "createdAt" to FieldValue.serverTimestamp()
             )
@@ -1136,6 +1167,23 @@ class DhiTekhneRepository(
                 requestData["listPrice"] = PremiumPolicy.amountFor(safePlan)
             }
             batch.set(requestRef, requestData)
+            batch.set(
+                pendingRef,
+                mapOf(
+                    "userId" to uid,
+                    "transactionId" to txn,
+                    "requestId" to requestId,
+                    "createdAt" to FieldValue.serverTimestamp()
+                )
+            )
+            batch.set(
+                registryRef,
+                mapOf(
+                    "userId" to uid,
+                    "requestId" to requestId,
+                    "createdAt" to FieldValue.serverTimestamp()
+                )
+            )
             if (eligible) {
                 val expires = com.google.firebase.Timestamp(
                     java.util.Date(nowMs + PremiumPolicy.PROVISIONAL_HOURS * 60L * 60L * 1000L)
@@ -1148,6 +1196,7 @@ class DhiTekhneRepository(
                             "plan" to safePlan,
                             "status" to "provisional",
                             "transactionId" to txn,
+                            "requestId" to requestId,
                             "updatedAt" to FieldValue.serverTimestamp(),
                             "expiresAt" to expires,
                             "provisionalGrantedAt" to FieldValue.serverTimestamp()
@@ -1162,6 +1211,7 @@ class DhiTekhneRepository(
                             "plan" to safePlan,
                             "status" to "provisional",
                             "transactionId" to txn,
+                            "requestId" to requestId,
                             "createdAt" to FieldValue.serverTimestamp(),
                             "updatedAt" to FieldValue.serverTimestamp(),
                             "expiresAt" to expires,

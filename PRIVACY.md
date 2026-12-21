@@ -14,11 +14,14 @@ Authentication), a profile is created in Cloud Firestore containing:
 
 - Your account ID, display name and email
 - Age and profile photo, only if you add them — kept in your own private
-  profile, shown to you, not published
+  profile, shown to you, not published. If the age you enter is under 18,
+  the app asks for a parent/guardian consent tick before saving it
 - Your chosen learning track, skill level and daily study minutes
 - Your progress: XP, real streak, completed topics, solved challenges,
   bookmarks, quiz attempts, roadmap items and interview reports
-- Premium requests you submit (plan, coupon, amount, UPI transaction ID)
+- Premium requests you submit (plan, coupon, amount, UPI transaction ID).
+  One pending request per account at a time; a transaction ID can be
+  submitted only once
 - Reviews and news you submit for owner approval
 
 Your password is handled only by Firebase Authentication. DhiTekhne never
@@ -35,8 +38,9 @@ questions you ask Wanda/AI.
 ## Analytics (owner counts)
 
 Two minimal events may be logged: a visit event (account ID, track, server
-time) and a section event (account ID, section name, server time, at most
-once per section per minute). They contain no name, email, device type or
+time, at most one per day) and a section event (account ID, section name,
+server time, at most one per section per day). The daily limit is enforced
+by the Firestore rules, not only by the app. They contain no name, email, device type or
 anything you typed. Questions you ask Wanda are never written to analytics.
 
 ## Public content

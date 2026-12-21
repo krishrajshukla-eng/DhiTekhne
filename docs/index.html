@@ -1392,7 +1392,7 @@
         <p><strong>No job guarantee:</strong> DhiTekhne seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Core learning free hai; Premium ₹199/month aur Pro ₹499/month hai. Premium payment manual UPI se hota hai — sign in karke transaction / UTR ID jama karte hi 72 ghante ka provisional access account par milta hai (web + app), aur owner ke bhugtan verify karke approve karne par poore 30 din usi account par sakriya hote hain. Naye grahak ko activation code nahi chahiye; purana code sirf legacy website unlock hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 2.0.7</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 2.0.8</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -1585,7 +1585,8 @@
         const displayName = (name || user.displayName || (user.email || "Learner").split("@")[0]).slice(0, 80);
         if (!snap.exists()) {
           await fsMod.setDoc(ref, {
-            userId: user.uid, displayName: displayName, email: (user.email || "").slice(0, 120), track: "DATA_SCIENTIST",
+            userId: user.uid, displayName: displayName, email: (user.email || "").slice(0, 120),
+            ...(username ? { username: username } : {}), track: "DATA_SCIENTIST",
             skillLevel: "BEGINNER", dailyMinutes: 45, xp: 0, streakDays: 0,
             completedTopicIds: [], solvedChallengeIds: solved.slice(0, 200),
             bookmarkedResourceIds: [], upvotedPostIds: [],
@@ -1593,14 +1594,16 @@
           });
         } else {
           const merged = Array.from(new Set([].concat(snap.data().solvedChallengeIds || [], solved))).slice(0, 200);
-          await fsMod.updateDoc(ref, { displayName: displayName, email: (user.email || "").slice(0, 120), solvedChallengeIds: merged, updatedAt: fsMod.serverTimestamp() });
+          await fsMod.updateDoc(ref, { displayName: displayName, email: (user.email || "").slice(0, 120), ...(username ? { username: username } : {}), solvedChallengeIds: merged, updatedAt: fsMod.serverTimestamp() });
         }
         try {
           const prof = JSON.parse(localStorage.getItem("df-profile") || "{}");
           prof.name = displayName; if (username) prof.username = username;
           localStorage.setItem("df-profile", JSON.stringify(prof));
         } catch (e) {}
-        await fsMod.addDoc(fsMod.collection(db, "user_activities"), {
+        // Roz ek hi activity doc (uid_section_YYYYMMDD, UTC) — rules bhi yahi mangte hain.
+        const daySuffix = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+        await fsMod.setDoc(fsMod.doc(db, "user_activities", user.uid + "_LEARN_" + daySuffix), {
           userId: user.uid, section: "LEARN", createdAt: fsMod.serverTimestamp()
         }).catch(() => {});
       }
@@ -1832,10 +1835,17 @@
         if (!user) return "signin";
         const txn = String(rawTxn || "").trim().toUpperCase().replace(/\s+/g, "");
         if (!/^[A-Z0-9-]{6,40}$/.test(txn)) throw new Error("invalid-transaction-id");
-        const requestRef = fsMod.doc(db, "premium_requests", txn);
-        let existingRequest = null;
-        try { existingRequest = await fsMod.getDoc(requestRef); } catch (e) { return "duplicate"; }
-        if (existingRequest.exists()) return "duplicate";
+        const requestId = user.uid + "_" + txn;
+        const requestRef = fsMod.doc(db, "premium_requests", requestId);
+        const registryRef = fsMod.doc(db, "premium_txn_ids", txn);
+        const pendingRef = fsMod.doc(db, "premium_pending", user.uid);
+        let registrySnap = null;
+        try { registrySnap = await fsMod.getDoc(registryRef); } catch (e) { return "duplicate"; }
+        if (registrySnap.exists()) return "duplicate";
+        try {
+          const pendingSnap = await fsMod.getDoc(pendingRef);
+          if (pendingSnap.exists()) return "pending";
+        } catch (e) { /* batch par rules pakki jaanch karenge */ }
         const entitlementRef = fsMod.doc(db, "premium_entitlements", user.uid);
         const entitlementSnap = await fsMod.getDoc(entitlementRef);
         const nowMs = Date.now();
@@ -1855,6 +1865,7 @@
           plan: plan,
           amount: listPrice - discount,
           transactionId: txn,
+          requestId: requestId,
           status: "pending",
           createdAt: fsMod.serverTimestamp()
         };
@@ -1866,6 +1877,8 @@
           requestData.listPrice = listPrice;
         }
         batch.set(requestRef, requestData);
+        batch.set(pendingRef, { userId: user.uid, transactionId: txn, requestId: requestId, createdAt: fsMod.serverTimestamp() });
+        batch.set(registryRef, { userId: user.uid, requestId: requestId, createdAt: fsMod.serverTimestamp() });
         if (eligible) {
           const expiresAt = fsMod.Timestamp.fromMillis(nowMs + 72 * 60 * 60 * 1000);
           if (existing) {
@@ -1874,6 +1887,7 @@
               plan: plan,
               status: "provisional",
               transactionId: txn,
+              requestId: requestId,
               updatedAt: fsMod.serverTimestamp(),
               expiresAt: expiresAt,
               provisionalGrantedAt: fsMod.serverTimestamp()
@@ -1885,6 +1899,7 @@
               plan: plan,
               status: "provisional",
               transactionId: txn,
+              requestId: requestId,
               createdAt: fsMod.serverTimestamp(),
               updatedAt: fsMod.serverTimestamp(),
               expiresAt: expiresAt,
@@ -1972,9 +1987,12 @@
             try {
               await fsMod.runTransaction(db, async (tx) => {
                 const uref = fsMod.doc(db, "usernames", username);
+                const mineRef = fsMod.doc(db, "user_usernames", cred.user.uid);
                 const usnap = await tx.get(uref);
-                if (usnap.exists()) throw new Error("username-taken");
+                const mineSnap = await tx.get(mineRef);
+                if (usnap.exists() || mineSnap.exists()) throw new Error("username-taken");
                 tx.set(uref, { uid: cred.user.uid, createdAt: fsMod.serverTimestamp() });
+                tx.set(mineRef, { username: username, createdAt: fsMod.serverTimestamp() });
               });
             } catch (err) {
               await authMod.deleteUser(cred.user).catch(() => {});

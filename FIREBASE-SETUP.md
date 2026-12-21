@@ -45,6 +45,13 @@ profile, activity, owner jaanch sab isme hai.
    **Publish** dabao.
 3. Rules purane rahe to username/profile save par "permission-denied"
    aayega — website ye bhi Hindi me batati hai.
+4. **Dhyaan do (v2.0.8):** naye app/web username, premium request aur
+   visit log naye niyamo ke hisaab se bhejte hain. Naya version dene ke
+   saath-saath nayi rules publish karna zaroori hai, warna username aur
+   premium request ruk sakte hain. Purane username wale account ka
+   `user_usernames` record pehli baar nahi hoga — aise account ko ek
+   username aur mil sakta hai; owner console me purane `usernames`
+   dekh kar chahe to record haath se bana sakta hai.
 
 ## 5. App Check — abhi enforce mat karo
 
