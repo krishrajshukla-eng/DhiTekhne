@@ -105,6 +105,7 @@ fun AuthScreen(
     var authMode by remember { mutableStateOf("register") }
     var regName by remember { mutableStateOf("") }
     var regAge by remember { mutableStateOf("") }
+    var regGuardianConsent by remember { mutableStateOf(false) }
     var regEmail by remember { mutableStateOf("") }
     // Password sirf is screen ki yaad me, hamesha chhupa (dots), koshish ke
     // baad saaf. Kabhi dikhaya, save ya log nahi hota — Firebase Auth hi
@@ -516,6 +517,13 @@ fun AuthScreen(
                     OutlinedTextField(value = regName, onValueChange = { regName = it }, label = { Text(tr("Full name")) }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("register_name_input"))
                     Spacer(modifier = Modifier.height(8.dp))
                     OutlinedTextField(value = regAge, onValueChange = { regAge = it.filter { ch -> ch.isDigit() }.take(3) }, label = { Text(tr("Umar (age)")) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth().testTag("register_age_input"))
+                    val regAgeNum = regAge.trim().toIntOrNull() ?: 0
+                    if (regAgeNum in 5..17) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Checkbox(checked = regGuardianConsent, onCheckedChange = { regGuardianConsent = it }, modifier = Modifier.testTag("register_guardian_consent"))
+                            Text(tr("Meri umar 18 se kam hai aur mere mata-pita/abhibhavak ne account banane ki anumati di hai."), style = MaterialTheme.typography.bodySmall, color = SlateTextSecondary)
+                        }
+                    }
                     Spacer(modifier = Modifier.height(8.dp))
                 }
                 OutlinedTextField(value = regEmail, onValueChange = { regEmail = it }, label = { Text(tr("Email")) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), singleLine = true, modifier = Modifier.fillMaxWidth().testTag("auth_email_input"))
@@ -534,6 +542,7 @@ fun AuthScreen(
                             !humanVerified -> errorMessage = "Please complete the human verification above first."
                             authMode == "register" && regName.trim().length < 2 -> errorMessage = "Please enter your full name."
                             authMode == "register" && age !in 5..120 -> errorMessage = "Sahi umar likho (5 se 120 ke beech)."
+                            authMode == "register" && age < 18 && !regGuardianConsent -> errorMessage = "18 se kam umar ke liye mata-pita/abhibhavak ki anumati ka tick zaroori hai."
                             !email.contains("@") || !email.contains(".") -> errorMessage = "Please enter a valid email address."
                             authMode == "register" && regPassword.length < 8 -> errorMessage = "Password kam se kam 8 akshar ka rakho."
                             authMode == "login" && regPassword.length < 6 -> errorMessage = "Password must be at least 6 characters."
@@ -550,7 +559,7 @@ fun AuthScreen(
                                         user?.updateProfile(profile)
                                         user?.sendEmailVerification()
                                         // Naam+umar personal profile ke liye rakho; password kabhi nahi.
-                                        if (user != null) savePendingPersonalProfile(context, user.uid, regName.trim(), age)
+                                        if (user != null) savePendingPersonalProfile(context, user.uid, regName.trim(), age, regGuardianConsent)
                                         regPassword = ""; regConfirm = ""
                                         isLoading = false
                                         onAuthSuccess()
@@ -699,10 +708,15 @@ private fun GoogleGMark() {
 }
 
 /** Naam+umar ka pending personal profile (password kabhi nahi). */
-fun savePendingPersonalProfile(context: android.content.Context, uid: String, name: String, age: Int) {
+fun savePendingPersonalProfile(context: android.content.Context, uid: String, name: String, age: Int, guardianConsent: Boolean = false) {
     context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
-        .edit().putString("name_$uid", name).putInt("age_$uid", age).apply()
+        .edit().putString("name_$uid", name).putInt("age_$uid", age)
+        .putBoolean("guardian_consent_$uid", guardianConsent).apply()
 }
+
+fun pendingGuardianConsent(context: android.content.Context, uid: String): Boolean =
+    context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
+        .getBoolean("guardian_consent_$uid", false)
 
 fun pendingPersonalProfile(context: android.content.Context, uid: String): Pair<String, Int>? {
     val prefs = context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
@@ -724,11 +738,13 @@ fun savePersonalProfile(
     context: android.content.Context,
     name: String,
     age: Int,
+    guardianConsent: Boolean = false,
     onDone: () -> Unit
 ) {
     val user = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser
     if (user == null) { onDone(); return }
-    savePendingPersonalProfile(context, user.uid, name, age)
+    val consent = guardianConsent || pendingGuardianConsent(context, user.uid)
+    savePendingPersonalProfile(context, user.uid, name, age, consent)
     val profile = com.google.firebase.auth.UserProfileChangeRequest.Builder()
         .setDisplayName(name).build()
     user.updateProfile(profile)
@@ -741,6 +757,7 @@ fun savePersonalProfile(
                     "displayName" to name,
                     "email" to (user.email ?: "").take(120),
                     "age" to age.toLong(),
+                    "guardianConsent" to consent,
                     "profileComplete" to true,
                     "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
                 )
@@ -752,6 +769,7 @@ fun savePersonalProfile(
                     "displayName" to name,
                     "email" to (user.email ?: "").take(120),
                     "age" to age.toLong(),
+                    "guardianConsent" to consent,
                     "profileComplete" to true,
                     "track" to "DATA_SCIENTIST",
                     "skillLevel" to "BEGINNER",
@@ -788,6 +806,7 @@ fun ProfileSetupScreen(initialName: String, onDone: () -> Unit) {
     val context = LocalContext.current
     var name by remember { mutableStateOf(initialName) }
     var ageText by remember { mutableStateOf("") }
+    var guardianConsent by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     Box(
@@ -805,6 +824,13 @@ fun ProfileSetupScreen(initialName: String, onDone: () -> Unit) {
             )
             OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text(tr("Full name")) }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("profile_name_input"))
             OutlinedTextField(value = ageText, onValueChange = { ageText = it.filter { ch -> ch.isDigit() }.take(3) }, label = { Text(tr("Umar (age)")) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth().testTag("profile_age_input"))
+            val ageNum = ageText.trim().toIntOrNull() ?: 0
+            if (ageNum in 5..17) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = guardianConsent, onCheckedChange = { guardianConsent = it }, modifier = Modifier.testTag("profile_guardian_consent"))
+                    Text(tr("Meri umar 18 se kam hai aur mere mata-pita/abhibhavak ne account banane ki anumati di hai."), style = MaterialTheme.typography.bodySmall, color = SlateTextSecondary)
+                }
+            }
             if (error != null) Text(tr(error!!), color = TrackResearchAccent, style = MaterialTheme.typography.bodySmall)
             Button(
                 onClick = {
@@ -812,9 +838,10 @@ fun ProfileSetupScreen(initialName: String, onDone: () -> Unit) {
                     when {
                         name.trim().length < 2 -> error = "Please enter your full name."
                         age !in 5..120 -> error = "Sahi umar likho (5 se 120 ke beech)."
+                        age < 18 && !guardianConsent -> error = "18 se kam umar ke liye mata-pita/abhibhavak ki anumati ka tick zaroori hai."
                         else -> {
                             saving = true; error = null
-                            savePersonalProfile(context, name.trim(), age) { saving = false; onDone() }
+                            savePersonalProfile(context, name.trim(), age, guardianConsent) { saving = false; onDone() }
                         }
                     }
                 },

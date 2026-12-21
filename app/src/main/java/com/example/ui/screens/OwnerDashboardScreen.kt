@@ -825,7 +825,8 @@ private fun OwnerKpiCard(
 
 private data class PremiumRequestUi(
     val id: String, val userId: String, val email: String, val plan: String,
-    val amount: Long, val status: String, val createdAtMs: Long, val couponCode: String = ""
+    val amount: Long, val status: String, val createdAtMs: Long, val couponCode: String = "",
+    val transactionId: String = ""
 )
 
 @Composable
@@ -848,7 +849,8 @@ private fun OwnerPremiumQueue() {
                             amount = d.getLong("amount") ?: 0L,
                             status = d.getString("status").orEmpty(),
                             createdAtMs = d.getTimestamp("createdAt")?.toDate()?.time ?: 0L,
-                            couponCode = d.getString("couponCode").orEmpty()
+                            couponCode = d.getString("couponCode").orEmpty(),
+                            transactionId = d.getString("transactionId").orEmpty().ifBlank { d.id }
                         )
                     }.sortedWith(compareBy({ if (it.status == "pending") 0 else 1 }, { -it.createdAtMs }))
             }.getOrElse {
@@ -885,7 +887,7 @@ private fun OwnerPremiumQueue() {
                         Text(tr(badge), style = MaterialTheme.typography.labelMedium, color = TrackDeAccent)
                         Text(item.plan + tr(" · ₹") + item.amount + if (item.couponCode.isNotBlank()) tr(" · coupon ") + item.couponCode else "", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                         Text(item.email, style = MaterialTheme.typography.bodySmall)
-                        Text(tr("Transaction / UTR ID: ") + item.id, style = MaterialTheme.typography.bodySmall)
+                        Text(tr("Transaction / UTR ID: ") + item.transactionId, style = MaterialTheme.typography.bodySmall)
                         if (item.createdAtMs > 0L) {
                             Text(
                                 SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(Date(item.createdAtMs)),
@@ -912,12 +914,16 @@ private fun OwnerPremiumQueue() {
                                                     "reviewedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
                                                 )
                                             )
+                                            // Jaanch ho gayi — pending slot khaali karo,
+                                            // tabhi grahak agli request bhej sakega.
+                                            batch.delete(db.collection("premium_pending").document(item.userId))
                                             val entitlementData = mutableMapOf<String, Any>(
                                                 "userId" to item.userId,
                                                 "email" to item.email,
                                                 "plan" to item.plan,
                                                 "status" to "active",
-                                                "transactionId" to item.id,
+                                                "transactionId" to item.transactionId,
+                                                "requestId" to item.id,
                                                 "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp(),
                                                 "expiresAt" to com.google.firebase.Timestamp(
                                                     Date(base + com.example.data.firebase.PremiumPolicy.PLAN_DAYS * 24L * 60L * 60L * 1000L)
@@ -949,8 +955,11 @@ private fun OwnerPremiumQueue() {
                                                     "reviewedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
                                                 )
                                             )
+                                            // Jaanch ho gayi — pending slot khaali karo,
+                                            // tabhi grahak agli request bhej sakega.
+                                            batch.delete(db.collection("premium_pending").document(item.userId))
                                             if (existing.exists() &&
-                                                existing.getString("transactionId") == item.id &&
+                                                existing.getString("transactionId") == item.transactionId &&
                                                 existing.getString("status") == "provisional"
                                             ) {
                                                 batch.update(

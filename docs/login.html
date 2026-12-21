@@ -280,13 +280,14 @@ async function ensureProfile(user, name, username) {
   if (!snap.exists()) {
     await fsMod.setDoc(ref, {
       userId: user.uid, displayName, email: (user.email || "").slice(0, 120),
+      ...(username ? { username: username } : {}),
       track: "DATA_SCIENTIST", skillLevel: "BEGINNER", dailyMinutes: 45,
       xp: 0, streakDays: 0, completedTopicIds: [], solvedChallengeIds: [],
       bookmarkedResourceIds: [], upvotedPostIds: [],
       createdAt: fsMod.serverTimestamp(), updatedAt: fsMod.serverTimestamp()
     });
   } else {
-    await fsMod.updateDoc(ref, { displayName, email: (user.email || "").slice(0, 120), updatedAt: fsMod.serverTimestamp() });
+    await fsMod.updateDoc(ref, { displayName, email: (user.email || "").slice(0, 120), ...(username ? { username: username } : {}), updatedAt: fsMod.serverTimestamp() });
   }
   try {
     const prof = JSON.parse(localStorage.getItem("df-profile") || "{}");
@@ -369,9 +370,12 @@ $("form").addEventListener("submit", async (e) => {
       try {
         await fsMod.runTransaction(db, async (tx) => {
           const uref = fsMod.doc(db, "usernames", username);
+          const mineRef = fsMod.doc(db, "user_usernames", cred.user.uid);
           const usnap = await tx.get(uref);
-          if (usnap.exists()) throw new Error("username-taken");
+          const mineSnap = await tx.get(mineRef);
+          if (usnap.exists() || mineSnap.exists()) throw new Error("username-taken");
           tx.set(uref, { uid: cred.user.uid, createdAt: fsMod.serverTimestamp() });
+          tx.set(mineRef, { username: username, createdAt: fsMod.serverTimestamp() });
         });
       } catch (err) {
         await authMod.deleteUser(cred.user).catch(() => {});

@@ -12,11 +12,20 @@
 Honest summary — no claim here goes beyond what the code does:
 
 1. **Firestore rules** (`firestore.rules`, versioned in this repo): default-deny
-   (`allow read, write: if false;` as the global safety net), per-user ownership
-   checks (`request.auth.uid` must match the document owner), field allowlists
-   and schema validation, and owner-only queues restricted to the verified
-   owner account (`email_verified == true`). Rules only protect the live
-   database after the owner publishes them in the Firebase console.
+   (no matching `allow` means no access), per-user ownership checks
+   (`request.auth.uid` must match the document owner), field allowlists and
+   schema validation, counters coupled to their vote/comment documents, one
+   username per account, one pending premium request per account, a
+   transaction-ID registry so an ID can be submitted only once, public names
+   tied to the account token name, daily caps on visit/activity logs, quiz
+   scores tied to the correct count, and owner-only queues restricted to the
+   verified owner account (`email_verified == true`). Rules only protect the
+   live database after the owner publishes them in the Firebase console.
+   Known limits, honestly: the token display name is chosen by the user, so
+   it stops impersonating another account's name, not choosing a misleading
+   own name; list fields are type-checked for the first 10 items plus a size
+   cap (rules have no loops); a submitted transaction ID is still not proof
+   of payment.
 2. **Authentication**: Firebase Authentication (email/password and Google).
    Passwords are handled only by Firebase Auth — never stored, shown or logged
    by DhiTekhne.

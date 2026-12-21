@@ -4,6 +4,11 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
+## [2.0.8] - 2026-12-21
+
+- **Firestore rules suraksha sudhaar (bahari line-by-line review ke baad)**: upvote ginati doc ke saath bandhi (akele doc bana/hata kar ginati ghumana band), ek account ek username (`user_usernames` record, squatting band, profile se juda), premium me ek samay par ek pending request + transaction ID registry (ek ID duniya bhar me ek baar, request doc account se juda), public naam account ke token naam se bandha (nakli naam band), roz ka ek visit doc aur har section ka roz ek activity doc (spam seema), quiz score correctCount se bandha, list item ki type/lambai jaanch, 18 se kam umar par mata-pita/abhibhavak anumati ka tick lazmi (app me tick joda). Comment ginati create par bandhi. **Owner ko nayi `firestore.rules` Firebase console me publish karni hongi tabhi ye suraksha live hogi** — app/web naye niyamo ke hisaab se bhejta hai, isliye rules aur naya version saath-saath aana chahiye. App Check abhi bhi enforced nahi hai; ye daava nahi hai ki sab suraksha poori ho gayi.
+- **Rules test**: `firestore.test.js` me upvote inflate/deflate, username squatting, premium spam/duplicate ID, nakli naam, quiz score, kam-umar anumati aur roz-seema ke exploit test jode; purane galat payload sahi kiye. Chalana: `npm run test:rules` (Firebase emulator chahiye).
+
 ## [2.0.7] - 2026-12-21
 
 - **Review ke top kaam**: README me 90-second khud-jaanch demo, "LeetCode/GFG se alag kyun" ka sachha jawab aur traction ki imaandaar sthiti (asal student aankda abhi nahi, isliye koi ginati nahi likhi). Share image ko screenshot nahi kaha gaya.

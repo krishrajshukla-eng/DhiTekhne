@@ -15,8 +15,12 @@ auto-activation nahi dikhaya jayega.
 
 1. Grahak sign in karke UPI bhugtan karta hai, phir transaction ID jama
    karta hai.
-2. Request uske account se jud jati hai (`premium_requests`, doc id hi
-   transaction ID — ek ID ek hi baar, dobara istemal band).
+2. Request uske account se jud jati hai (`premium_requests`, doc id
+   `uid_transactionId` — account se juda, taaki koi doosre ki ID pehle
+   jama karke raasta na roke). Ek transaction ID duniya bhar me ek hi
+   baar `premium_txn_ids` registry se pakki hoti hai, aur ek account ki
+   ek hi pending request ek samay par ja sakti hai (`premium_pending`
+   slot; owner jaanch ke baad slot khaali karta hai).
 3. **Turant 72 ghante ka provisional access** account par sakriya ho jata
    hai (`premium_entitlements`), saaf label ke saath ki jaanch chal rahi
    hai. Owner so raha ho, exam de raha ho — features tab bhi chalte hain.
