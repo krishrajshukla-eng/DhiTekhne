@@ -3003,6 +3003,33 @@
         var t = q.toLowerCase().replace(/\s+/g, " ");
         var dl = wandaLang(); /* chuni hui bhasha hi chalegi */
 
+        /* "Ek line me" maanga ho to pakka jawab bhi ek hi vaakya me do,
+           aur greeting + sawal ek saath aaye to greeting ka jawab bhi do. */
+        var wandaOneLine = /(one line|in a line|single line|ek line|ek pankti|एक पंक्ति|एक लाइन|संक्षेप में|short me|briefly)/.test(t);
+        var wandaGreet = /(how are you|kaise ho|kaisi ho|कैसे हैं|कैसी हैं|कैसे हो|कैसी हो|namaste|नमस्ते)/.test(t)
+          ? wandaPick("I'm doing well, thank you! ", "मैं ठीक हूँ, धन्यवाद! ", "Main theek hu, shukriya! ") : "";
+        if (wandaOneLine && /(पायथन|\bpython\b)/.test(t)) {
+          return { html: "<p>" + wandaGreet + wandaPick(
+            "<strong>Python</strong> is a simple, popular programming language used for data science and AI/ML, websites, automation and everyday problem-solving.</p>",
+            "<strong>पायथन</strong> एक सरल और लोकप्रिय programming भाषा है, जिसका उपयोग डेटा साइंस और AI/ML, website, automation और रोज़ की समस्याएँ हल करने में होता है।</p>",
+            "<strong>Python</strong> ek simple aur popular programming language hai, jiska use data science aur AI/ML, website, automation aur roz ki problems solve karne me hota hai.</p>"),
+            suggestions: wandaLocalSuggestions("coding") };
+        }
+        if (wandaOneLine && /(data science|डेटा साइंस|data scientist)/.test(t)) {
+          return { html: "<p>" + wandaGreet + wandaPick(
+            "<strong>Data Science</strong> means learning from data — collecting and cleaning it, finding patterns, and building models that predict or decide.</p>",
+            "<strong>डेटा साइंस</strong> का मतलब है डेटा से सीखना — डेटा इकट्ठा और साफ़ करना, उसमें pattern खोजना, और ऐसे model बनाना जो अनुमान या निर्णय में मदद करें।</p>",
+            "<strong>Data Science</strong> ka matlab hai data se seekhna — data ikattha aur saaf karna, usme pattern dhoondhna, aur aise model banana jo anumaan ya faisle me madad karein.</p>"),
+            suggestions: wandaLocalSuggestions("coding") };
+        }
+        if (wandaOneLine && /\bgate\b|गेट/.test(t)) {
+          return { html: "<p>" + wandaGreet + wandaPick(
+            "Start <strong>GATE</strong> preparation by fixing your paper and syllabus from the official GATE website, studying daily with previous-year questions, and taking one mock test every week.</p>",
+            "<strong>GATE</strong> की तैयारी आधिकारिक GATE वेबसाइट से अपना पेपर और सिलेबस तय करके, रोज़ पिछले साल के सवालों के साथ पढ़कर और हर हफ़्ते एक मॉक टेस्ट देकर शुरू कीजिए।</p>",
+            "<strong>GATE</strong> ki taiyaari official GATE website se apna paper aur syllabus pakka karke, roz pichhle saal ke sawalon ke saath padhkar aur har hafte ek mock test dekar shuru kijiye.</p>"),
+            suggestions: wandaLocalSuggestions("career") };
+        }
+
         if (/\bgate\b|गेट/.test(t)) {
           if (dl === "hindi") return { html: "<p><strong>GATE की तैयारी</strong> ऐसे शुरू कीजिए:</p><ul><li>पहले अपना पेपर और सिलेबस तय करो — आधिकारिक जानकारी <a href='https://gate2026.iitg.ac.in/' target='_blank' rel='noopener'>GATE की आधिकारिक वेबसाइट</a> से ही लो।</li><li>रोज़ 2 विषय पढ़ो: एक मज़बूत, एक कमज़ोर; साथ में पिछले साल के सवाल (PYQ) लगाओ।</li><li>हर हफ़्ते एक मॉक टेस्ट दो और गलती की वजह लिखो — यही सबसे तेज़ सुधार है।</li><li>DhiTekhne ऐप में GATE CS/DA के अभ्यास सवाल मिलते हैं; वेबसाइट के Practice हिस्से से भी अभ्यास शुरू कर सकते हो।</li></ul>", suggestions: ["GATE के लिए study plan बनाओ", "DSA के array सवाल दिखाओ", "तुम क्या कर सकती हो?"] };
           if (dl === "hinglish") return { html: "<p><strong>GATE ki taiyaari</strong> aise shuru kijiye:</p><ul><li>Pehle apna paper aur syllabus pakka karo — official jaankari <a href='https://gate2026.iitg.ac.in/' target='_blank' rel='noopener'>GATE ki official website</a> se hi lo.</li><li>Roz 2 subject padho: ek mazboot, ek kamzor; saath me pichhle saal ke sawal (PYQ) lagao.</li><li>Har hafte ek mock test do aur galti ki wajah likho — yahi sabse tez sudhaar hai.</li><li>DhiTekhne app me GATE CS/DA ke abhyaas sawal milte hain; website ke Practice hisse se bhi shuru kar sakte ho.</li></ul>", suggestions: ["GATE ke liye study plan banao", "DSA ke array sawal dikhao", "Tum kya kar sakti ho?"] };
@@ -3010,9 +3037,9 @@
         }
         if (/(पायथन|\bpython\b)/.test(t) && /(used for|use of|what is|kya hai|kis kaam|kahan use|किस काम|क्या है|कहाँ उपयोग)/.test(t)) {
           return { html: wandaPick(
-            "<p><strong>Python</strong> is a simple, popular programming language used for data science and AI/ML, websites and APIs, automation and scripting, and everyday problem-solving. Beginners like it because its code reads almost like plain English.</p><p>To start, run a tiny first program, then learn variables, if-else, loops and functions. Curated free resources are in the <a href='#coding-lab'>Coding Library</a>.</p>",
-            "<p><strong>पायथन</strong> एक सरल और लोकप्रिय programming भाषा है। इसका उपयोग डेटा साइंस और AI/ML, website और API, automation (दोहराए जाने वाले काम अपने आप करना) और रोज़ की समस्याएँ हल करने में होता है। शुरुआती छात्रों को यह इसलिए आसान लगती है क्योंकि इसका code लगभग साधारण भाषा जैसा पढ़ा जाता है।</p><p>शुरुआत के लिए पहला छोटा प्रोग्राम चलाइए, फिर variables, if-else, loops और functions सीखिए। चुने हुए मुफ़्त संसाधन <a href='#coding-lab'>Coding Library</a> में हैं।</p>",
-            "<p><strong>Python</strong> ek simple aur popular programming language hai. Iska use data science aur AI/ML, website aur API, automation (dohraye jaane wale kaam apne aap karna) aur roz ki problems solve karne me hota hai. Beginners ko ye isliye aasan lagti hai kyunki iska code lagbhag plain language jaisa padha jata hai.</p><p>Shuruaat ke liye pehla chhota program chalaiye, phir variables, if-else, loops aur functions seekhiye. Chune hue free resources <a href='#coding-lab'>Coding Library</a> me hain.</p>"),
+            "<p>" + wandaGreet + "<strong>Python</strong> is a simple, popular programming language used for data science and AI/ML, websites and APIs, automation and scripting, and everyday problem-solving. Beginners like it because its code reads almost like plain English.</p><p>To start, run a tiny first program, then learn variables, if-else, loops and functions. Curated free resources are in the <a href='#coding-lab'>Coding Library</a>.</p>",
+            "<p>" + wandaGreet + "<strong>पायथन</strong> एक सरल और लोकप्रिय programming भाषा है। इसका उपयोग डेटा साइंस और AI/ML, website और API, automation (दोहराए जाने वाले काम अपने आप करना) और रोज़ की समस्याएँ हल करने में होता है। शुरुआती छात्रों को यह इसलिए आसान लगती है क्योंकि इसका code लगभग साधारण भाषा जैसा पढ़ा जाता है।</p><p>शुरुआत के लिए पहला छोटा प्रोग्राम चलाइए, फिर variables, if-else, loops और functions सीखिए। चुने हुए मुफ़्त संसाधन <a href='#coding-lab'>Coding Library</a> में हैं।</p>",
+            "<p>" + wandaGreet + "<strong>Python</strong> ek simple aur popular programming language hai. Iska use data science aur AI/ML, website aur API, automation (dohraye jaane wale kaam apne aap karna) aur roz ki problems solve karne me hota hai. Beginners ko ye isliye aasan lagti hai kyunki iska code lagbhag plain language jaisa padha jata hai.</p><p>Shuruaat ke liye pehla chhota program chalaiye, phir variables, if-else, loops aur functions seekhiye. Chune hue free resources <a href='#coding-lab'>Coding Library</a> me hain.</p>"),
             suggestions: wandaLocalSuggestions("coding") };
         }
         if (/(data science|डेटा साइंस|data scientist)/.test(t)) {
