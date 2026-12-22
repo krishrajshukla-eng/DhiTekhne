@@ -117,11 +117,25 @@ fun UpscScreen(modifier: Modifier = Modifier) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
-                    Canvas(modifier = Modifier.size(width = 72.dp, height = 48.dp)) {
+                    Canvas(modifier = Modifier.size(width = 84.dp, height = 56.dp)) {
                         val fw = size.width; val fh = size.height
-                        drawRect(Color(0xFFF59E0B), Offset(0f, 0f), Size(fw, fh / 3f))
-                        drawRect(Color.White, Offset(0f, fh / 3f), Size(fw, fh / 3f))
-                        drawRect(Color(0xFF138808), Offset(0f, fh * 2f / 3f), Size(fw, fh / 3f))
+                        // Danda (pole) aur lehrata tiranga — customize photo jaisa
+                        drawLine(Color(0xFF6B4A2B), Offset(fw * 0.04f, 0f), Offset(fw * 0.04f, fh),
+                            strokeWidth = fw * 0.035f, cap = StrokeCap.Round)
+                        drawCircle(Color(0xFFF6C453), fw * 0.035f, Offset(fw * 0.04f, fh * 0.03f))
+                        fun waveBand(top: Float, color: Color) {
+                            val band = Path().apply {
+                                moveTo(fw * 0.06f, fh * top)
+                                quadraticBezierTo(fw * 0.5f, fh * (top - 0.07f), fw * 0.98f, fh * (top + 0.03f))
+                                lineTo(fw * 0.98f, fh * (top + 0.30f))
+                                quadraticBezierTo(fw * 0.5f, fh * (top + 0.23f), fw * 0.06f, fh * (top + 0.30f))
+                                close()
+                            }
+                            drawPath(band, color)
+                        }
+                        waveBand(0.06f, Color(0xFFF59E0B))
+                        waveBand(0.36f, Color.White)
+                        waveBand(0.66f, Color(0xFF138808))
                         drawCircle(Color(0xFF000080), fh * 0.13f, Offset(fw / 2f, fh / 2f), style = Stroke(width = fh * 0.035f))
                         for (i in 0 until 12) {
                             val ang = i * PI / 6
@@ -322,6 +336,11 @@ private fun OfficerAvatar(avatar: UpscAvatar) {
             drawArc(Color(0xFF7C3F2C), 20f, 140f, false,
                 Offset(cx - w * 0.08f, h * 0.42f), Size(w * 0.16f, h * 0.12f),
                 style = Stroke(width = w * 0.02f, cap = StrokeCap.Round))
+            // Neeche tiranga patti — photo customize, desh ki pehchan
+            drawRect(Color(0xFFF59E0B), Offset(0f, h * 0.925f), Size(w, h * 0.025f))
+            drawRect(Color.White, Offset(0f, h * 0.95f), Size(w, h * 0.025f))
+            drawRect(Color(0xFF138808), Offset(0f, h * 0.975f), Size(w, h * 0.025f))
+            drawCircle(Color(0xFF000080), w * 0.016f, Offset(cx, h * 0.962f), style = Stroke(width = w * 0.008f))
             // Utha hua haath (rukho, jald aa raha hai)
             drawLine(avatar.coat, Offset(w * 0.80f, h * 0.78f), Offset(w * 0.88f, h * 0.52f),
                 strokeWidth = w * 0.11f, cap = StrokeCap.Round)
