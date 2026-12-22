@@ -38,7 +38,7 @@ check("welcome theme selector hai", html.includes('id="welcome-theme-select"'));
 check("DT slogan hai", html.includes("DT — Buddhi aur kaushal, apna raasta khud banao."));
 check("account banner me logo hai", html.includes('class="prof-cover-banner"><img src="logo.svg"'));
 check("UPSC avatar sidhe bane hain, dress paribhasha nahi", html.includes("upsc-avatar-svg") && !html.includes("Professional dress:"));
-check("web build 2.0.21", html.includes("Web build 2.0.21"));
+check("web build 2.0.22", html.includes("Web build 2.0.22"));
 const loginHtml = fs.readFileSync(path.join(docs, "login.html"), "utf8");
 check("login branches AIML AIFS", (loginHtml.match(/AIML/g) || []).length >= 2 && (loginHtml.match(/>AIFS</g) || []).length >= 2);
 check("login core save profileComplete par nahi rukta", !loginHtml.includes("guardianConsent: merged.guardianConsent, profileComplete: true"));

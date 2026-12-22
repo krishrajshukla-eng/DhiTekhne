@@ -2111,7 +2111,9 @@ body[data-theme="dark"] .welcome-slogan { color:#7fb2ff; }
 .prof-cover-brand span { display:block; }
 .prof-cover-brand small { color:rgba(255,255,255,.92); font-weight:650; }
 .upsc-avatar-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin-top:18px; }
-.upsc-avatar-card { background:var(--card); color:var(--ink); border:1px solid var(--line-strong); border-radius:20px; padding:18px; text-align:center; }
+.upsc-avatar-card { background:var(--card); color:var(--ink); border:1px solid var(--line-strong); border-radius:20px; padding:18px; text-align:center; position:relative; overflow:hidden; }
+.upsc-avatar-card::after { content:""; position:absolute; left:0; right:0; bottom:0; height:9px; background:linear-gradient(to bottom,#f59e0b 0 33%,#ffffff 33% 66%,#138808 66% 100%); }
+.tiranga-wave { filter:drop-shadow(0 6px 10px rgba(0,0,0,0.18)); }
 .upsc-avatar-svg { width:120px; height:120px; }
 .upsc-avatar-card h3 { margin:10px 0 6px; }
 .upsc-avatar-card p { color:var(--muted); line-height:1.55; }
