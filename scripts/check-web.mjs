@@ -31,6 +31,11 @@ check("footer proprietary license kehta hai", html.includes("DhiTekhne Proprieta
 check("greeting sthaniya samay se (subah<12, dopahar<17, shaam uske baad)",
   js.includes("new Date().getHours()") && js.includes('h < 12 ? "morning" : h < 17 ? "afternoon"'));
 check("Practice par analytics ka imaandar sanket hai", html.includes('id="dsa-analytics-note"'));
+check("welcome theme selector hai", html.includes('id="welcome-theme-select"'));
+check("DT slogan hai", html.includes("DT — Buddhi aur kaushal, apna raasta khud banao."));
+check("account banner me logo hai", html.includes('class="prof-cover-banner"><img src="logo.svg"'));
+check("UPSC avatar sidhe bane hain, dress paribhasha nahi", html.includes("upsc-avatar-svg") && !html.includes("Professional dress:"));
+check("web build 2.0.17", html.includes("Web build 2.0.17"));
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 const dup = ids.filter((id, i) => ids.indexOf(id) !== i);

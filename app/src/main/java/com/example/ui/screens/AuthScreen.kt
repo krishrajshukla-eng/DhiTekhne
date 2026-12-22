@@ -79,11 +79,6 @@ import com.example.R
 import com.example.data.firebase.attemptAutoSignIn
 import com.example.data.firebase.onGoogleSignInClicked
 import com.example.ui.components.DtLogoMark
-import com.example.ui.theme.CyanPrimaryDark
-import com.example.ui.theme.MidnightBackground
-import com.example.ui.theme.MidnightSurface
-import com.example.ui.theme.SlateTextPrimary
-import com.example.ui.theme.SlateTextSecondary
 import com.example.ui.theme.TrackDaAccent
 import com.example.ui.theme.TrackDeAccent
 import com.example.ui.theme.TrackDsAccent
@@ -176,7 +171,7 @@ fun AuthScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MidnightBackground)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Image(
             painter = painterResource(id = R.drawable.img_hero_dataforge_1797012789558),
@@ -193,9 +188,9 @@ fun AuthScreen(
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            Color(0x55090E1A),
-                            Color(0xCC090E1A),
-                            MidnightBackground
+                            Color(0x33FFFFFF),
+                            Color(0xCCF4F8FF),
+                            MaterialTheme.colorScheme.background
                         )
                     )
                 )
@@ -223,12 +218,12 @@ fun AuthScreen(
                         Text(
                             text = tr("DhiTekhne"),
                             style = MaterialTheme.typography.headlineLarge,
-                            color = SlateTextPrimary
+                            color = MaterialTheme.colorScheme.onBackground
                         )
                         Text(
                             text = tr("DS • Data Engineering • Analytics • Wanda"),
                             style = MaterialTheme.typography.labelMedium,
-                            color = CyanPrimaryDark
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
                 }
@@ -238,13 +233,13 @@ fun AuthScreen(
                 Text(
                     text = tr("Master modern data science from math to production."),
                     style = MaterialTheme.typography.headlineMedium,
-                    color = SlateTextPrimary
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = tr("Offline quizzes, LeetCode & HackerRank drills, GATE CS/DA prep, Wanda mentorship, Career & Recruiter lab, and live research frontiers."),
                     style = MaterialTheme.typography.bodyLarge,
-                    color = SlateTextSecondary
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 Spacer(modifier = Modifier.height(18.dp))
@@ -255,10 +250,10 @@ fun AuthScreen(
                         .fillMaxWidth()
                         .testTag("bot_protection_card"),
                     shape = RoundedCornerShape(18.dp),
-                    color = MidnightSurface.copy(alpha = 0.96f),
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
                     border = BorderStroke(
                         width = 1.5.dp,
-                        color = if (humanVerified) TrackDaAccent else Color(0xFF334155)
+                        color = if (humanVerified) TrackDaAccent else MaterialTheme.colorScheme.outlineVariant
                     )
                 ) {
                     Column(
@@ -268,7 +263,7 @@ fun AuthScreen(
                         Text(
                             text = trf("Puzzle: %1\$s %2\$s chuno", puzzleTarget.first, tr(puzzleTarget.second)),
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = SlateTextPrimary
+                            color = MaterialTheme.colorScheme.onBackground
                         )
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -309,7 +304,7 @@ fun AuthScreen(
                                 Icon(
                                     imageVector = Icons.Rounded.Refresh,
                                     contentDescription = tr("New bot challenge"),
-                                    tint = SlateTextSecondary
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
@@ -432,10 +427,10 @@ fun AuthScreen(
 
                 if (!humanVerified) {
                     Spacer(modifier = Modifier.height(6.dp))
-                    Text(tr("Pehle upar tick aur sum poora karo — phir ek hi baar me login hoga."), style = MaterialTheme.typography.labelSmall, color = SlateTextSecondary)
+                    Text(tr("Pehle upar tick aur sum poora karo — phir ek hi baar me login hoga."), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Spacer(modifier = Modifier.height(14.dp))
-                Text(tr("Apna personal account banao, phir app khulega"), style = MaterialTheme.typography.titleMedium, color = SlateTextPrimary)
+                Text(tr("Apna personal account banao, phir app khulega"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                     if (authMode == "register") {
@@ -455,7 +450,7 @@ fun AuthScreen(
                     if (regAgeNum in 5..17) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Checkbox(checked = regGuardianConsent, onCheckedChange = { regGuardianConsent = it }, modifier = Modifier.testTag("register_guardian_consent"))
-                            Text(tr("Meri umar 18 se kam hai aur mere mata-pita/abhibhavak ne account banane ki anumati di hai."), style = MaterialTheme.typography.bodySmall, color = SlateTextSecondary)
+                            Text(tr("Meri umar 18 se kam hai aur mere mata-pita/abhibhavak ne account banane ki anumati di hai."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     Spacer(modifier = Modifier.height(8.dp))
@@ -529,14 +524,14 @@ fun AuthScreen(
                         modifier = Modifier.fillMaxWidth()
                     ) { Text(tr("Password bhool gaye? Reset email bhejo")) }
                 }
-                Text(tr("Password hamesha chhupa rehta hai — kabhi dikhaya, save ya log nahi hota. Wo sirf Firebase Auth ke paas surakshit hai. Google se aane par password Google ke paas rehta hai, yahan manga hi nahi jata. Register karke tum Terms aur Privacy se sahmat hote ho."), style = MaterialTheme.typography.labelSmall, color = SlateTextSecondary)
+                Text(tr("Password hamesha chhupa rehta hai — kabhi dikhaya, save ya log nahi hota. Wo sirf Firebase Auth ke paas surakshit hai. Google se aane par password Google ke paas rehta hai, yahan manga hi nahi jata. Register karke tum Terms aur Privacy se sahmat hote ho."), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(modifier = Modifier.height(14.dp))
 
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
                     text = tr("Syncs your progress tracker, study schedule, bookmarks, and research discussions securely across devices."),
                     style = MaterialTheme.typography.bodySmall,
-                    color = SlateTextSecondary
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))
@@ -583,7 +578,7 @@ private fun AuthFeatureHighlight(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        color = MidnightSurface.copy(alpha = 0.9f),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
         border = BorderStroke(1.dp, Color(0xFF1E293B))
     ) {
         Row(
@@ -609,13 +604,13 @@ private fun AuthFeatureHighlight(
                 Text(
                     text = tr(title),
                     style = MaterialTheme.typography.titleSmall,
-                    color = SlateTextPrimary
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = tr(subtitle),
                     style = MaterialTheme.typography.bodySmall,
-                    color = SlateTextSecondary
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -641,70 +636,168 @@ private fun GoogleGMark() {
     }
 }
 
-/** Naam+umar ka pending personal profile (password kabhi nahi). */
-fun savePendingPersonalProfile(context: android.content.Context, uid: String, name: String, age: Int, guardianConsent: Boolean = false) {
+/**
+ * Personal profile — ek baar bharo, hamesha save.
+ *
+ * Naam, username, umar aur professional details (branch, vartaman
+ * sthiti, lakshya, sansthan) pehle phone me turant save hote hain,
+ * phir Firestore account me. Isiliye app band karke dobara kholo,
+ * sign out karke Google se phir aao, ya web par jao — dobara
+ * naam/umar nahi manga jata. Password yahan kabhi nahi aata.
+ */
+data class PersonalProfile(
+    val name: String,
+    val username: String,
+    val age: Int,
+    val branch: String,
+    val status: String,
+    val goal: String,
+    val institute: String,
+    val guardianConsent: Boolean
+) {
+    val isComplete: Boolean
+        get() = name.isNotBlank() && username.matches(Regex("^[a-z0-9_]{3,20}$")) &&
+            age in 5..120 && branch.isNotBlank() && status.isNotBlank()
+}
+
+private fun profilePrefs(context: android.content.Context) =
     context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
-        .edit().putString("name_$uid", name).putInt("age_$uid", age)
-        .putBoolean("guardian_consent_$uid", guardianConsent).commit()
+
+/** Phone me turant save — network ka intezaar nahi, isiliye dobara nahi mangta. */
+fun savePendingPersonalProfile(context: android.content.Context, uid: String, profile: PersonalProfile) {
+    profilePrefs(context).edit()
+        .putString("name_$uid", profile.name)
+        .putString("username_$uid", profile.username)
+        .putInt("age_$uid", profile.age)
+        .putString("branch_$uid", profile.branch)
+        .putString("status_$uid", profile.status)
+        .putString("goal_$uid", profile.goal)
+        .putString("institute_$uid", profile.institute)
+        .putBoolean("guardian_consent_$uid", profile.guardianConsent)
+        .putBoolean("done_$uid", profile.isComplete)
+        .commit()
+}
+
+/** Purane register raaste ke liye (naam + umar), baaki details setup par. */
+fun savePendingPersonalProfile(context: android.content.Context, uid: String, name: String, age: Int, guardianConsent: Boolean = false) {
+    val old = pendingPersonalProfileFull(context, uid)
+    savePendingPersonalProfile(
+        context, uid,
+        PersonalProfile(
+            name = name,
+            username = old?.username.orEmpty(),
+            age = age,
+            branch = old?.branch.orEmpty(),
+            status = old?.status.orEmpty(),
+            goal = old?.goal.orEmpty(),
+            institute = old?.institute.orEmpty(),
+            guardianConsent = guardianConsent || (old?.guardianConsent ?: false)
+        )
+    )
 }
 
 fun pendingGuardianConsent(context: android.content.Context, uid: String): Boolean =
-    context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
-        .getBoolean("guardian_consent_$uid", false)
+    profilePrefs(context).getBoolean("guardian_consent_$uid", false)
 
-fun pendingPersonalProfile(context: android.content.Context, uid: String): Pair<String, Int>? {
-    val prefs = context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
+fun pendingPersonalProfileFull(context: android.content.Context, uid: String): PersonalProfile? {
+    val prefs = profilePrefs(context)
     val name = prefs.getString("name_$uid", "").orEmpty()
     val age = prefs.getInt("age_$uid", 0)
-    return if (name.isNotBlank() && age in 5..120) name to age else null
+    if (name.isBlank() && age !in 5..120) return null
+    return PersonalProfile(
+        name = name,
+        username = prefs.getString("username_$uid", "").orEmpty(),
+        age = age,
+        branch = prefs.getString("branch_$uid", "").orEmpty(),
+        status = prefs.getString("status_$uid", "").orEmpty(),
+        goal = prefs.getString("goal_$uid", "").orEmpty(),
+        institute = prefs.getString("institute_$uid", "").orEmpty(),
+        guardianConsent = prefs.getBoolean("guardian_consent_$uid", false)
+    )
+}
+
+fun pendingPersonalProfile(context: android.content.Context, uid: String): Pair<String, Int>? {
+    val full = pendingPersonalProfileFull(context, uid) ?: return null
+    return if (full.name.isNotBlank() && full.age in 5..120) full.name to full.age else null
 }
 
 fun personalProfileDoneLocally(context: android.content.Context, uid: String): Boolean =
-    context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
-        .getBoolean("done_$uid", false)
+    pendingPersonalProfileFull(context, uid)?.isComplete == true ||
+        profilePrefs(context).getBoolean("done_$uid", false)
 
 /**
- * Personal profile Firestore me likho. Password yahan kabhi nahi jata.
- * Rules publish na hue hon to local pending reh jata hai aur user atakta
- * nahi; agli baar phir koshish hoti hai.
+ * Username ek account ke liye pakka karo (web wala hi niyam):
+ * usernames/{username} aur user_usernames/{uid} ek transaction me.
+ * Pehle se apna ho to safal; kisi aur ka ho to asafal.
+ */
+fun claimUsername(uid: String, username: String, onResult: (Boolean) -> Unit) {
+    if (!username.matches(Regex("^[a-z0-9_]{3,20}$"))) { onResult(false); return }
+    val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+    val usernameRef = db.collection("usernames").document(username)
+    val mineRef = db.collection("user_usernames").document(uid)
+    db.runTransaction { tx ->
+        val mine = tx.get(mineRef)
+        if (mine.exists()) {
+            if (mine.getString("username") == username) true
+            else throw IllegalStateException("username-already-set")
+        } else {
+            val taken = tx.get(usernameRef)
+            if (taken.exists()) throw IllegalStateException("username-taken")
+            tx.set(usernameRef, mapOf(
+                "uid" to uid,
+                "createdAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+            ))
+            tx.set(mineRef, mapOf(
+                "username" to username,
+                "createdAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+            ))
+            true
+        }
+    }.addOnSuccessListener { onResult(true) }
+        .addOnFailureListener { onResult(false) }
+}
+
+/**
+ * Poora personal profile account me save karo.
+ * Pehle phone me (turant), phir username pakka, phir Firestore.
+ * Professional details alag update me jati hain taaki purane
+ * Firestore rules par bhi naam/username/umar ka save na ruke;
+ * naye rules publish hote hi professional details bhi account me
+ * pakki ho jati hain, tab tak phone me surakshit rehti hain.
  */
 fun savePersonalProfile(
     context: android.content.Context,
-    name: String,
-    age: Int,
-    guardianConsent: Boolean = false,
-    onDone: () -> Unit
+    profile: PersonalProfile,
+    onDone: (Boolean) -> Unit
 ) {
     val user = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser
-    if (user == null) { onDone(); return }
-    val consent = guardianConsent || pendingGuardianConsent(context, user.uid)
-    savePendingPersonalProfile(context, user.uid, name, age, consent)
-    val profile = com.google.firebase.auth.UserProfileChangeRequest.Builder()
-        .setDisplayName(name).build()
-    user.updateProfile(profile)
-    val ref = com.google.firebase.firestore.FirebaseFirestore.getInstance()
-        .collection("users").document(user.uid)
-    ref.get().addOnSuccessListener { snap ->
-        val task = if (snap.exists()) {
-            ref.update(
-                mapOf(
-                    "displayName" to name,
-                    "email" to (user.email ?: "").take(120),
-                    "age" to age.toLong(),
-                    "guardianConsent" to consent,
-                    "profileComplete" to true,
-                    "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
-                )
+    if (user == null) { onDone(false); return }
+    val consent = profile.guardianConsent || pendingGuardianConsent(context, user.uid)
+    val full = profile.copy(guardianConsent = consent)
+    savePendingPersonalProfile(context, user.uid, full)
+    user.updateProfile(
+        com.google.firebase.auth.UserProfileChangeRequest.Builder()
+            .setDisplayName(full.name).build()
+    )
+    claimUsername(user.uid, full.username) { claimed ->
+        if (!claimed) { onDone(false); return@claimUsername }
+        val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+        val ref = db.collection("users").document(user.uid)
+        ref.get().addOnSuccessListener { snap ->
+            val core = mapOf(
+                "displayName" to full.name,
+                "email" to (user.email ?: "").take(120),
+                "username" to full.username,
+                "age" to full.age.toLong(),
+                "guardianConsent" to consent,
+                "profileComplete" to true,
+                "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
             )
-        } else {
-            ref.set(
-                mapOf(
+            val coreTask = if (snap.exists()) {
+                ref.update(core)
+            } else {
+                ref.set(core + mapOf(
                     "userId" to user.uid,
-                    "displayName" to name,
-                    "email" to (user.email ?: "").take(120),
-                    "age" to age.toLong(),
-                    "guardianConsent" to consent,
-                    "profileComplete" to true,
                     "track" to "DATA_SCIENTIST",
                     "skillLevel" to "BEGINNER",
                     "dailyMinutes" to 45L,
@@ -714,79 +807,190 @@ fun savePersonalProfile(
                     "solvedChallengeIds" to emptyList<String>(),
                     "bookmarkedResourceIds" to emptyList<String>(),
                     "upvotedPostIds" to emptyList<String>(),
-                    "createdAt" to com.google.firebase.firestore.FieldValue.serverTimestamp(),
+                    "createdAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+                ))
+            }
+            coreTask.addOnCompleteListener { coreResult ->
+                // Professional details: naye rules ke baad account me,
+                // tab tak phone me save hain hi — user atakta nahi.
+                ref.update(mapOf(
+                    "branch" to full.branch.take(60),
+                    "professionalStatus" to full.status.take(60),
+                    "careerGoal" to full.goal.take(120),
+                    "institute" to full.institute.take(120),
                     "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
-                )
-            )
-        }
-        task.addOnCompleteListener {
-            context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
-                .edit().putBoolean("done_" + user.uid, true).commit()
-            onDone()
-        }
-    }.addOnFailureListener {
-        context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
-            .edit().putBoolean("done_" + user.uid, true).commit()
-        onDone()
+                )).addOnCompleteListener { onDone(coreResult.isSuccessful) }
+            }
+        }.addOnFailureListener { onDone(false) }
     }
 }
 
+/** Purana raasta (gate par pending naam/umar account me pakka karna). */
+fun savePersonalProfile(
+    context: android.content.Context,
+    name: String,
+    age: Int,
+    guardianConsent: Boolean = false,
+    onDone: () -> Unit
+) {
+    val user = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser
+    val old = user?.let { pendingPersonalProfileFull(context, it.uid) }
+    val profile = PersonalProfile(
+        name = name,
+        username = old?.username.orEmpty(),
+        age = age,
+        branch = old?.branch.orEmpty(),
+        status = old?.status.orEmpty(),
+        goal = old?.goal.orEmpty(),
+        institute = old?.institute.orEmpty(),
+        guardianConsent = guardianConsent || (old?.guardianConsent ?: false)
+    )
+    if (profile.username.isBlank()) {
+        // Username abhi nahi hai: phone me save karke setup par bhejo,
+        // naam/umar dobara nahi bharna padega — pehle se bhare milenge.
+        if (user != null) savePendingPersonalProfile(context, user.uid, profile)
+        onDone()
+    } else {
+        savePersonalProfile(context, profile) { onDone() }
+    }
+}
+
+val PROFILE_BRANCHES = listOf(
+    "CSE / IT", "Data Science / AI", "ECE", "Electrical", "Mechanical",
+    "Civil", "Chemical", "Biotech", "Other"
+)
+val PROFILE_STATUSES = listOf(
+    "Student", "Working professional", "Job seeker", "Exam aspirant", "Other"
+)
+
 /**
- * Google/email login ke baad, app khulne se pehle personal account poora
- * karo — naam aur umar. Password yahan manga hi nahi jata.
+ * Google/email login ke baad ek baar personal account poora karo:
+ * username, umar aur professional details. Jo pehle save hai wo
+ * bhara hua milta hai — dobara bharna nahi padta.
  */
 @Composable
 fun ProfileSetupScreen(initialName: String, onDone: () -> Unit) {
     val context = LocalContext.current
-    // Pehle di gayi naam/umar dobara mat maango: pending profile se bhar do.
     val pending = remember {
         com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid
-            ?.let { pendingPersonalProfile(context, it) }
+            ?.let { pendingPersonalProfileFull(context, it) }
     }
-    var name by remember { mutableStateOf(pending?.first ?: initialName) }
-    var ageText by remember { mutableStateOf(pending?.second?.toString() ?: "") }
-    var guardianConsent by remember { mutableStateOf(false) }
+    var name by remember { mutableStateOf(pending?.name?.ifBlank { initialName } ?: initialName) }
+    var username by remember { mutableStateOf(pending?.username.orEmpty()) }
+    var ageText by remember {
+        mutableStateOf(pending?.age?.takeIf { it in 5..120 }?.toString().orEmpty())
+    }
+    var branch by remember { mutableStateOf(pending?.branch.orEmpty()) }
+    var status by remember { mutableStateOf(pending?.status.orEmpty()) }
+    var goal by remember { mutableStateOf(pending?.goal.orEmpty()) }
+    var institute by remember { mutableStateOf(pending?.institute.orEmpty()) }
+    var guardianConsent by remember { mutableStateOf(pending?.guardianConsent ?: false) }
     var saving by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     Box(
-        modifier = Modifier.fillMaxSize().background(MidnightBackground).padding(24.dp),
+        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(24.dp),
         contentAlignment = Alignment.Center
     ) {
         Column(
             modifier = Modifier.widthIn(max = 520.dp).fillMaxWidth().verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(tr("Apna personal account poora karo"), style = MaterialTheme.typography.headlineMedium, color = SlateTextPrimary, fontWeight = FontWeight.Bold)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                DtLogoMark(size = 44.dp)
+                Column {
+                    Text(tr("DhiTekhne"), style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onBackground, fontWeight = FontWeight.Bold)
+                    Text(tr("DT — Buddhi aur kaushal, apna raasta khud banao."),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            Text(tr("Apna personal account poora karo"), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onBackground, fontWeight = FontWeight.Bold)
             Text(
-                tr("App khulne se pehle bas naam aur umar chahiye — Wanda tumhe naam se bulayegi aur progress tumhare account se juda rahega. Password yahan manga hi nahi jata; wo Firebase/Google ke paas surakshit hai aur kabhi dikhaya nahi jata."),
-                style = MaterialTheme.typography.bodyMedium, color = SlateTextSecondary
+                tr("Bas ek baar: username, umar aur professional details. Save hote hi ye account se jud jayega — dobara nahi manga jayega, app ho ya website. Password yahan manga hi nahi jata."),
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text(tr("Full name")) }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("profile_name_input"))
+            OutlinedTextField(
+                value = username,
+                onValueChange = { username = it.lowercase().filter { ch -> ch.isLetterOrDigit() || ch == '_' }.take(20) },
+                label = { Text(tr("Unique username (3-20: chhote akshar, number, _)")) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth().testTag("profile_username_input")
+            )
             OutlinedTextField(value = ageText, onValueChange = { ageText = it.filter { ch -> ch.isDigit() }.take(3) }, label = { Text(tr("Umar (age)")) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth().testTag("profile_age_input"))
+            Text(tr("Branch / field"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onBackground)
+            ProfileChoiceChips(PROFILE_BRANCHES, branch) { branch = it }
+            Text(tr("Abhi aap kya kar rahe hain?"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onBackground)
+            ProfileChoiceChips(PROFILE_STATUSES, status) { status = it }
+            OutlinedTextField(value = institute, onValueChange = { institute = it.take(120) }, label = { Text(tr("College / company (chaaho to)")) }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("profile_institute_input"))
+            OutlinedTextField(value = goal, onValueChange = { goal = it.take(120) }, label = { Text(tr("Career lakshya (chaaho to)")) }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("profile_goal_input"))
             val ageNum = ageText.trim().toIntOrNull() ?: 0
             if (ageNum in 5..17) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = guardianConsent, onCheckedChange = { guardianConsent = it }, modifier = Modifier.testTag("profile_guardian_consent"))
-                    Text(tr("Meri umar 18 se kam hai aur mere mata-pita/abhibhavak ne account banane ki anumati di hai."), style = MaterialTheme.typography.bodySmall, color = SlateTextSecondary)
+                    Text(tr("Meri umar 18 se kam hai aur mere mata-pita/abhibhavak ne account banane ki anumati di hai."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             if (error != null) Text(tr(error!!), color = TrackResearchAccent, style = MaterialTheme.typography.bodySmall)
             Button(
                 onClick = {
                     val age = ageText.trim().toIntOrNull() ?: 0
+                    val cleanUsername = username.trim().lowercase()
                     when {
                         name.trim().length < 2 -> error = "Please enter your full name."
+                        !cleanUsername.matches(Regex("^[a-z0-9_]{3,20}$")) ->
+                            error = "Username 3-20 akshar rakho: chhote English akshar, number aur underscore."
                         age !in 5..120 -> error = "Sahi umar likho (5 se 120 ke beech)."
                         age < 18 && !guardianConsent -> error = "18 se kam umar ke liye mata-pita/abhibhavak ki anumati ka tick zaroori hai."
+                        branch.isBlank() -> error = "Apni branch / field chuno."
+                        status.isBlank() -> error = "Abhi aap kya kar rahe hain, ye chuno."
                         else -> {
                             saving = true; error = null
-                            savePersonalProfile(context, name.trim(), age, guardianConsent) { saving = false; onDone() }
+                            val profile = PersonalProfile(
+                                name = name.trim(), username = cleanUsername, age = age,
+                                branch = branch, status = status, goal = goal.trim(),
+                                institute = institute.trim(), guardianConsent = guardianConsent
+                            )
+                            savePersonalProfile(context, profile) { ok ->
+                                saving = false
+                                if (ok) onDone()
+                                else error = "Ye username liya hua hai ya save nahi hua. Doosra username chun kar phir koshish karo — naam aur umar save ho chuke hain, dobara nahi bharna padega."
+                            }
                         }
                     }
                 },
                 enabled = !saving,
                 modifier = Modifier.fillMaxWidth().height(52.dp).testTag("profile_save_button")
             ) { Text(tr(if (saving) "Save ho raha hai..." else "Save karo aur app kholo")) }
+        }
+    }
+}
+
+@Composable
+private fun ProfileChoiceChips(options: List<String>, selected: String, onSelect: (String) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        options.chunked(3).forEach { rowOptions ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                rowOptions.forEach { option ->
+                    val isSelected = selected == option
+                    Surface(
+                        modifier = Modifier.weight(1f).clickable { onSelect(option) }
+                            .testTag("profile_choice_" + option.lowercase().replace(" ", "_").replace("/", "")),
+                        shape = RoundedCornerShape(12.dp),
+                        color = if (isSelected) TrackDeAccent.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, if (isSelected) TrackDeAccent else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f))
+                    ) {
+                        Text(
+                            tr(option),
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                        )
+                    }
+                }
+                repeat(3 - rowOptions.size) { Spacer(modifier = Modifier.weight(1f)) }
+            }
         }
     }
 }

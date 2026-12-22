@@ -121,9 +121,9 @@ fun WellnessMotivationScreen(
             )
             Spacer(Modifier.height(10.dp))
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                SegmentedButton(selected = activeTab == 0, onClick = { scope.launch { pagerState.animateScrollToPage(0) } }, shape = SegmentedButtonDefaults.itemShape(0, 3), modifier = Modifier.testTag("refreshment_tab_legends")) { Text(tr("Legends")) }
-                SegmentedButton(selected = activeTab == 1, onClick = { scope.launch { pagerState.animateScrollToPage(1) } }, shape = SegmentedButtonDefaults.itemShape(1, 3), modifier = Modifier.testTag("refreshment_tab_mind_chill")) { Text(tr("Mind Chill")) }
-                SegmentedButton(selected = activeTab == 2, onClick = { scope.launch { pagerState.animateScrollToPage(2) } }, shape = SegmentedButtonDefaults.itemShape(2, 3), modifier = Modifier.testTag("refreshment_tab_playlist")) { Text(tr("Playlist")) }
+                SegmentedButton(selected = activeTab == 0, onClick = { scope.launch { pagerState.animateScrollToPage(0) } }, shape = SegmentedButtonDefaults.itemShape(0, 3), modifier = Modifier.weight(1f).testTag("refreshment_tab_legends")) { Text(tr("Legends"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
+                SegmentedButton(selected = activeTab == 1, onClick = { scope.launch { pagerState.animateScrollToPage(1) } }, shape = SegmentedButtonDefaults.itemShape(1, 3), modifier = Modifier.weight(1f).testTag("refreshment_tab_mind_chill")) { Text(tr("Mind Chill"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
+                SegmentedButton(selected = activeTab == 2, onClick = { scope.launch { pagerState.animateScrollToPage(2) } }, shape = SegmentedButtonDefaults.itemShape(2, 3), modifier = Modifier.weight(1f).testTag("refreshment_tab_playlist")) { Text(tr("Playlist"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
             }
             Spacer(Modifier.height(8.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {

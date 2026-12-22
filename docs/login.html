@@ -98,6 +98,14 @@
         <label for="age" id="age-label">Age (umar)</label>
         <input class="field" id="age" type="number" inputmode="numeric" min="5" max="120" autocomplete="off" />
         <label class="bot-row" id="guardian-row" hidden><input type="checkbox" id="guardian" /> <span id="guardian-text">I am under 18 and my parent/guardian has given permission.</span></label>
+        <label for="branch" id="branch-label">Branch / field</label>
+        <select class="field" id="branch"><option value="">—</option><option>CSE/IT</option><option>Data Science/AI</option><option>ECE</option><option>Electrical</option><option>Mechanical</option><option>Civil</option><option>Chemical</option><option>Biotech</option><option>Other</option></select>
+        <label for="status-select" id="status-label">Abhi aap kya kar rahe hain?</label>
+        <select class="field" id="status-select"><option value="">—</option><option>Student</option><option>Working professional</option><option>Job seeker</option><option>Exam aspirant</option><option>Other</option></select>
+        <label for="institute" id="institute-label">College / company (chaaho to)</label>
+        <input class="field" id="institute" type="text" autocomplete="organization" />
+        <label for="goal" id="goal-label">Career lakshya (chaaho to)</label>
+        <input class="field" id="goal" type="text" />
       </div>
       <label for="email">Email</label>
       <input class="field" id="email" type="email" autocomplete="email" placeholder="you@example.com" />
@@ -132,6 +140,28 @@
       </div>
     </form>
 
+    <section id="profile-complete" hidden aria-labelledby="pc-title">
+      <h2 id="pc-title">Apna personal account poora karo</h2>
+      <p class="sub" id="pc-sub">Bas ek baar: username, umar aur professional details. Save hote hi account se jud jayega — dobara nahi manga jayega, app ho ya website.</p>
+      <label for="pc-name" id="pc-name-label">Name</label>
+      <input class="field" id="pc-name" type="text" autocomplete="name" />
+      <label for="pc-username" id="pc-username-label">Unique username</label>
+      <input class="field" id="pc-username" type="text" autocomplete="username" />
+      <label for="pc-age" id="pc-age-label">Age (umar)</label>
+      <input class="field" id="pc-age" type="number" inputmode="numeric" min="5" max="120" />
+      <label class="bot-row" id="pc-guardian-row" hidden><input type="checkbox" id="pc-guardian" /> <span id="pc-guardian-text">I am under 18 and my parent/guardian has given permission.</span></label>
+      <label for="pc-branch" id="pc-branch-label">Branch / field</label>
+      <select class="field" id="pc-branch"><option value="">—</option><option>CSE/IT</option><option>Data Science/AI</option><option>ECE</option><option>Electrical</option><option>Mechanical</option><option>Civil</option><option>Chemical</option><option>Biotech</option><option>Other</option></select>
+      <label for="pc-status" id="pc-status-label">Abhi aap kya kar rahe hain?</label>
+      <select class="field" id="pc-status"><option value="">—</option><option>Student</option><option>Working professional</option><option>Job seeker</option><option>Exam aspirant</option><option>Other</option></select>
+      <label for="pc-institute" id="pc-institute-label">College / company (chaaho to)</label>
+      <input class="field" id="pc-institute" type="text" autocomplete="organization" />
+      <label for="pc-goal" id="pc-goal-label">Career lakshya (chaaho to)</label>
+      <input class="field" id="pc-goal" type="text" />
+      <p class="error" id="pc-error" role="alert" hidden></p>
+      <button type="button" class="primary" id="pc-save">Save karo</button>
+    </section>
+
     <p class="foot" id="foot">This is the official DhiTekhne sign-in page. Never share your password or any one-time code with anyone. Free tools also work without an account.</p>
   </section>
 </main>
@@ -140,9 +170,9 @@
 import { FIREBASE_CONFIG, FIRESTORE_DATABASE_ID } from "./firebase-config.js";
 const $ = (id) => document.getElementById(id);
 const STR = {
-  en: { title:"Sign in to DhiTekhne", subtitle:"One account for the website and the Android app. Your progress stays linked to your account. Passwords are never logged.", google:"Sign in with Google", divider:"or with email", login:"Login", register:"Register (new account)", name:"Name", username:"Unique username", usernameHint:"3–20 characters: small English letters, numbers and underscore. A taken username cannot be used by anyone else.", show:"Show", hide:"Hide", bot:"I am not a robot", newSum:"New sum", sum:"Sum", submitLogin:"Log in", submitRegister:"Create account", forgot:"Forgot password?", cont:"Continue without account", foot:"This is the official DhiTekhne sign-in page. Never share your password or any one-time code with anyone. Free tools also work without an account.", captchaFirst:"Tick “I am not a robot” and write the sum answer — sign-in will start as soon as the check passes.", captchaDone:"Check complete — now sign in. ✅", captchaWrong:"The sum answer is wrong. A new sum is ready.", captchaTick:"First tick “I am not a robot”.", loading:"Connecting securely — one moment…", googleOpen:"Opening Google…", googlePick:"Choose your Google account — sign-in happens in one go.", redirecting:"Google popup did not finish, so the official Google sign-in page is opening instead…", done:"Signed in ✅ Taking you back…", already:"You are already signed in ✅ Taking you back…", emailBad:"Write a correct email.", passShort:"Keep the password at least 6 characters.", nameBad:"Write your name.", userBad:"Username must be 3–20 characters: small English letters, numbers and underscore.", age:"Age", ageBad:"Write your correct age (5 to 120).", guardian:"I am under 18 and my parent/guardian has given permission.", guardianBad:"Under 18, parent/guardian permission tick is required.", userTaken:"That username is taken. Try another one.", resetSent:"Password reset email sent — check your inbox.", resetEmail:"Write your correct email first, then tap Forgot password.", generic:"Something went wrong. Please try again.", domain:"This website domain is not yet allowed in Firebase. Owner: Firebase console → Authentication → Settings → Authorized domains → add ", domainEnd:" — then Google sign-in will work here. Email sign-in still works.", internal:"Google sign-in could not finish in the popup. The official Google page route is being tried instead; if it also stops, the owner must add this domain in Firebase Authorized domains. Email sign-in still works.", popupClosed:"The Google window closed. Tap Sign in with Google again.", network:"Internet problem. Check your connection and try again.", wrongCred:"Email or password is wrong. Check and try again.", emailUsed:"This email is already registered. Log in, or use another email.", tooMany:"Too many attempts. Wait a little, then try again.", loadFail:"Sign-in service could not load. Check the internet and refresh this page." },
-  hinglish: { title:"DhiTekhne me sign in karo", subtitle:"Ek hi account website aur Android app dono me chalega. Progress account se juda rahega. Password kabhi log nahi hota.", google:"Google se sign in karo", divider:"ya email se", login:"Login", register:"Register (naya account)", name:"Naam", username:"Unique username", usernameHint:"3–20 akshar: chhote English akshar, number aur underscore. Liya hua username doosra nahi le sakta.", show:"Dikhao", hide:"Chhupao", bot:"I am not a robot", newSum:"Naya sum", sum:"Sum", submitLogin:"Login karo", submitRegister:"Account banao", forgot:"Password bhool gaye?", cont:"Bina account jaari rakho", foot:"Ye DhiTekhne ka official sign-in page hai. Apna password ya koi one-time code kisi ko kabhi mat do. Bina account bhi free tools chalte hain.", captchaFirst:"“I am not a robot” tick karo aur sum ka jawab likho — jaanch poori hote hi sign-in shuru hoga.", captchaDone:"Jaanch poori — ab sign in karo. ✅", captchaWrong:"Sum ka jawab galat hai. Naya sum diya hai.", captchaTick:"Pehle “I am not a robot” par tick karo.", loading:"Surakshit tareeke se jod raha hai — ek pal…", googleOpen:"Google khul raha hai…", googlePick:"Google account chuno — login ek hi baar me hoga.", redirecting:"Google popup poora nahi hua, isliye official Google sign-in page khul raha hai…", done:"Login ho gaya ✅ Wapas le ja raha hai…", already:"Tum pehle se login ho ✅ Wapas le ja raha hai…", emailBad:"Sahi email likho.", passShort:"Password kam se kam 6 akshar rakho.", nameBad:"Apna naam likho.", userBad:"Username 3–20 akshar: chhote English akshar, number aur underscore.", age:"Umar (age)", ageBad:"Sahi umar likho (5 se 120 ke beech).", guardian:"Meri umar 18 se kam hai aur mere mata-pita/abhibhavak ne anumati di hai.", guardianBad:"18 se kam umar ke liye mata-pita/abhibhavak ki anumati ka tick zaroori hai.", userTaken:"Ye username liya hua hai. Doosra chuno.", resetSent:"Password reset email bhej diya gaya hai — inbox jaanch karo.", resetEmail:"Pehle sahi email likho, phir Password bhool gaye dabao.", generic:"Kuch gadbad hui. Phir koshish karo.", domain:"Is website ka domain abhi Firebase me anumati wala nahi hai. Owner: Firebase console → Authentication → Settings → Authorized domains me ", domainEnd:" jodo — tabhi Google login yahan chalega. Email login ab bhi chalega.", internal:"Google login popup me poora nahi hua. Official Google page wala raasta try ho raha hai; wo bhi ruke to owner ko ye domain Firebase Authorized domains me jodna hoga. Email login ab bhi chalega.", popupClosed:"Google window band ho gayi. Phir se Google se sign in dabao.", network:"Internet ki dikkat hai. Connection jaanch karke phir koshish karo.", wrongCred:"Email ya password galat hai. Jaanch karke phir koshish karo.", emailUsed:"Ye email pehle se registered hai. Login karo, ya doosra email use karo.", tooMany:"Bahut koshish ho gayi. Thodi der ruk kar phir aao.", loadFail:"Sign-in seva load nahi hui. Internet jaanch karke page refresh karo." },
-  hi: { title:"DhiTekhne में sign in करें", subtitle:"एक ही खाता website और Android app दोनों में चलेगा। प्रगति खाते से जुड़ी रहेगी। Password कभी log नहीं होता।", google:"Google से sign in करें", divider:"या email से", login:"Login", register:"Register (नया खाता)", name:"नाम", username:"Unique username", usernameHint:"3–20 अक्षर: छोटे English अक्षर, संख्या और underscore। लिया हुआ username कोई दूसरा नहीं ले सकता।", show:"दिखाएँ", hide:"छिपाएँ", bot:"मैं robot नहीं हूँ", newSum:"नया जोड़", sum:"जोड़", submitLogin:"Login करें", submitRegister:"खाता बनाएँ", forgot:"Password भूल गए?", cont:"बिना खाते जारी रखें", foot:"यह DhiTekhne का official sign-in page है। अपना password या कोई one-time code किसी को कभी न दें। बिना खाते भी मुफ़्त साधन चलते हैं।", captchaFirst:"“मैं robot नहीं हूँ” पर tick करें और जोड़ का उत्तर लिखें — जाँच पूरी होते ही sign-in शुरू होगा।", captchaDone:"जाँच पूरी — अब sign in करें। ✅", captchaWrong:"जोड़ का उत्तर ग़लत है। नया जोड़ दिया है।", captchaTick:"पहले “मैं robot नहीं हूँ” पर tick करें।", loading:"सुरक्षित तरीक़े से जोड़ रहा है — एक पल…", googleOpen:"Google खुल रहा है…", googlePick:"Google खाता चुनें — login एक ही बार में होगा।", redirecting:"Google popup पूरा नहीं हुआ, इसलिए official Google sign-in page खुल रहा है…", done:"Login हो गया ✅ वापस ले जा रहा है…", already:"आप पहले से login हैं ✅ वापस ले जा रहा है…", emailBad:"सही email लिखें।", passShort:"Password कम से कम 6 अक्षर रखें।", nameBad:"अपना नाम लिखें।", userBad:"Username 3–20 अक्षर: छोटे English अक्षर, संख्या और underscore।", age:"उम्र", ageBad:"सही उम्र लिखिए (5 से 120 के बीच)।", guardian:"मेरी उम्र 18 से कम है और मेरे माता-पिता/अभिभावक ने अनुमति दी है।", guardianBad:"18 से कम उम्र के लिए माता-पिता/अभिभावक की अनुमति का tick ज़रूरी है।", userTaken:"यह username लिया हुआ है। दूसरा चुनें।", resetSent:"Password reset email भेज दिया गया है — inbox जाँचें।", resetEmail:"पहले सही email लिखें, फिर Password भूल गए दबाएँ।", generic:"कुछ गड़बड़ हुई। फिर कोशिश करें।", domain:"इस website का domain अभी Firebase में अनुमति वाला नहीं है। Owner: Firebase console → Authentication → Settings → Authorized domains में ", domainEnd:" जोड़ें — तभी Google login यहाँ चलेगा। Email login अब भी चलेगा।", internal:"Google login popup में पूरा नहीं हुआ। Official Google page वाला रास्ता try हो रहा है; वह भी रुके तो owner को यह domain Firebase Authorized domains में जोड़ना होगा। Email login अब भी चलेगा।", popupClosed:"Google window बंद हो गई। फिर से Google से sign in दबाएँ।", network:"Internet की दिक़्क़त है। Connection जाँचकर फिर कोशिश करें।", wrongCred:"Email या password ग़लत है। जाँचकर फिर कोशिश करें।", emailUsed:"यह email पहले से registered है। Login करें, या दूसरा email उपयोग करें।", tooMany:"बहुत कोशिश हो गई। थोड़ी देर रुककर फिर आएँ।", loadFail:"Sign-in सेवा load नहीं हुई। Internet जाँचकर page refresh करें।" }
+  en: { title:"Sign in to DhiTekhne", subtitle:"One account for the website and the Android app. Your progress stays linked to your account. Passwords are never logged.", google:"Sign in with Google", divider:"or with email", login:"Login", register:"Register (new account)", name:"Name", username:"Unique username", usernameHint:"3–20 characters: small English letters, numbers and underscore. A taken username cannot be used by anyone else.", show:"Show", hide:"Hide", bot:"I am not a robot", newSum:"New sum", sum:"Sum", submitLogin:"Log in", submitRegister:"Create account", forgot:"Forgot password?", cont:"Continue without account", foot:"This is the official DhiTekhne sign-in page. Never share your password or any one-time code with anyone. Free tools also work without an account.", captchaFirst:"Tick “I am not a robot” and write the sum answer — sign-in will start as soon as the check passes.", captchaDone:"Check complete — now sign in. ✅", captchaWrong:"The sum answer is wrong. A new sum is ready.", captchaTick:"First tick “I am not a robot”.", loading:"Connecting securely — one moment…", googleOpen:"Opening Google…", googlePick:"Choose your Google account — sign-in happens in one go.", redirecting:"Google popup did not finish, so the official Google sign-in page is opening instead…", done:"Signed in ✅ Taking you back…", already:"You are already signed in ✅ Taking you back…", emailBad:"Write a correct email.", passShort:"Keep the password at least 6 characters.", nameBad:"Write your name.", userBad:"Username must be 3–20 characters: small English letters, numbers and underscore.", age:"Age", ageBad:"Write your correct age (5 to 120).", guardian:"I am under 18 and my parent/guardian has given permission.", guardianBad:"Under 18, parent/guardian permission tick is required.", userTaken:"That username is taken. Try another one.", resetSent:"Password reset email sent — check your inbox.", resetEmail:"Write your correct email first, then tap Forgot password.", generic:"Something went wrong. Please try again.", domain:"This website domain is not yet allowed in Firebase. Owner: Firebase console → Authentication → Settings → Authorized domains → add ", domainEnd:" — then Google sign-in will work here. Email sign-in still works.", internal:"Google sign-in could not finish in the popup. The official Google page route is being tried instead; if it also stops, the owner must add this domain in Firebase Authorized domains. Email sign-in still works.", popupClosed:"The Google window closed. Tap Sign in with Google again.", network:"Internet problem. Check your connection and try again.", wrongCred:"Email or password is wrong. Check and try again.", emailUsed:"This email is already registered. Log in, or use another email.", tooMany:"Too many attempts. Wait a little, then try again.", loadFail:"Sign-in service could not load. Check the internet and refresh this page.", branch:"Branch / field", status:"What are you doing now?", institute:"College / company (optional)", goal:"Career goal (optional)", branchBad:"Choose your branch / field.", statusBad:"Choose what you are doing now.", pcTitle:"Complete your personal account", pcSub:"Just once: username, age and professional details. Once saved it stays with your account — never asked again, app or website.", pcSave:"Save" },
+  hinglish: { title:"DhiTekhne me sign in karo", subtitle:"Ek hi account website aur Android app dono me chalega. Progress account se juda rahega. Password kabhi log nahi hota.", google:"Google se sign in karo", divider:"ya email se", login:"Login", register:"Register (naya account)", name:"Naam", username:"Unique username", usernameHint:"3–20 akshar: chhote English akshar, number aur underscore. Liya hua username doosra nahi le sakta.", show:"Dikhao", hide:"Chhupao", bot:"I am not a robot", newSum:"Naya sum", sum:"Sum", submitLogin:"Login karo", submitRegister:"Account banao", forgot:"Password bhool gaye?", cont:"Bina account jaari rakho", foot:"Ye DhiTekhne ka official sign-in page hai. Apna password ya koi one-time code kisi ko kabhi mat do. Bina account bhi free tools chalte hain.", captchaFirst:"“I am not a robot” tick karo aur sum ka jawab likho — jaanch poori hote hi sign-in shuru hoga.", captchaDone:"Jaanch poori — ab sign in karo. ✅", captchaWrong:"Sum ka jawab galat hai. Naya sum diya hai.", captchaTick:"Pehle “I am not a robot” par tick karo.", loading:"Surakshit tareeke se jod raha hai — ek pal…", googleOpen:"Google khul raha hai…", googlePick:"Google account chuno — login ek hi baar me hoga.", redirecting:"Google popup poora nahi hua, isliye official Google sign-in page khul raha hai…", done:"Login ho gaya ✅ Wapas le ja raha hai…", already:"Tum pehle se login ho ✅ Wapas le ja raha hai…", emailBad:"Sahi email likho.", passShort:"Password kam se kam 6 akshar rakho.", nameBad:"Apna naam likho.", userBad:"Username 3–20 akshar: chhote English akshar, number aur underscore.", age:"Umar (age)", ageBad:"Sahi umar likho (5 se 120 ke beech).", guardian:"Meri umar 18 se kam hai aur mere mata-pita/abhibhavak ne anumati di hai.", guardianBad:"18 se kam umar ke liye mata-pita/abhibhavak ki anumati ka tick zaroori hai.", userTaken:"Ye username liya hua hai. Doosra chuno.", resetSent:"Password reset email bhej diya gaya hai — inbox jaanch karo.", resetEmail:"Pehle sahi email likho, phir Password bhool gaye dabao.", generic:"Kuch gadbad hui. Phir koshish karo.", domain:"Is website ka domain abhi Firebase me anumati wala nahi hai. Owner: Firebase console → Authentication → Settings → Authorized domains me ", domainEnd:" jodo — tabhi Google login yahan chalega. Email login ab bhi chalega.", internal:"Google login popup me poora nahi hua. Official Google page wala raasta try ho raha hai; wo bhi ruke to owner ko ye domain Firebase Authorized domains me jodna hoga. Email login ab bhi chalega.", popupClosed:"Google window band ho gayi. Phir se Google se sign in dabao.", network:"Internet ki dikkat hai. Connection jaanch karke phir koshish karo.", wrongCred:"Email ya password galat hai. Jaanch karke phir koshish karo.", emailUsed:"Ye email pehle se registered hai. Login karo, ya doosra email use karo.", tooMany:"Bahut koshish ho gayi. Thodi der ruk kar phir aao.", loadFail:"Sign-in seva load nahi hui. Internet jaanch karke page refresh karo.", branch:"Branch / field", status:"Abhi aap kya kar rahe hain?", institute:"College / company (chaaho to)", goal:"Career lakshya (chaaho to)", branchBad:"Apni branch / field chuno.", statusBad:"Abhi aap kya kar rahe hain, ye chuno.", pcTitle:"Apna personal account poora karo", pcSub:"Bas ek baar: username, umar aur professional details. Save hote hi account se jud jayega — dobara nahi manga jayega, app ho ya website.", pcSave:"Save karo" },
+  hi: { title:"DhiTekhne में sign in करें", subtitle:"एक ही खाता website और Android app दोनों में चलेगा। प्रगति खाते से जुड़ी रहेगी। Password कभी log नहीं होता।", google:"Google से sign in करें", divider:"या email से", login:"Login", register:"Register (नया खाता)", name:"नाम", username:"Unique username", usernameHint:"3–20 अक्षर: छोटे English अक्षर, संख्या और underscore। लिया हुआ username कोई दूसरा नहीं ले सकता।", show:"दिखाएँ", hide:"छिपाएँ", bot:"मैं robot नहीं हूँ", newSum:"नया जोड़", sum:"जोड़", submitLogin:"Login करें", submitRegister:"खाता बनाएँ", forgot:"Password भूल गए?", cont:"बिना खाते जारी रखें", foot:"यह DhiTekhne का official sign-in page है। अपना password या कोई one-time code किसी को कभी न दें। बिना खाते भी मुफ़्त साधन चलते हैं।", captchaFirst:"“मैं robot नहीं हूँ” पर tick करें और जोड़ का उत्तर लिखें — जाँच पूरी होते ही sign-in शुरू होगा।", captchaDone:"जाँच पूरी — अब sign in करें। ✅", captchaWrong:"जोड़ का उत्तर ग़लत है। नया जोड़ दिया है।", captchaTick:"पहले “मैं robot नहीं हूँ” पर tick करें।", loading:"सुरक्षित तरीक़े से जोड़ रहा है — एक पल…", googleOpen:"Google खुल रहा है…", googlePick:"Google खाता चुनें — login एक ही बार में होगा।", redirecting:"Google popup पूरा नहीं हुआ, इसलिए official Google sign-in page खुल रहा है…", done:"Login हो गया ✅ वापस ले जा रहा है…", already:"आप पहले से login हैं ✅ वापस ले जा रहा है…", emailBad:"सही email लिखें।", passShort:"Password कम से कम 6 अक्षर रखें।", nameBad:"अपना नाम लिखें।", userBad:"Username 3–20 अक्षर: छोटे English अक्षर, संख्या और underscore।", age:"उम्र", ageBad:"सही उम्र लिखिए (5 से 120 के बीच)।", guardian:"मेरी उम्र 18 से कम है और मेरे माता-पिता/अभिभावक ने अनुमति दी है।", guardianBad:"18 से कम उम्र के लिए माता-पिता/अभिभावक की अनुमति का tick ज़रूरी है।", userTaken:"यह username लिया हुआ है। दूसरा चुनें।", resetSent:"Password reset email भेज दिया गया है — inbox जाँचें।", resetEmail:"पहले सही email लिखें, फिर Password भूल गए दबाएँ।", generic:"कुछ गड़बड़ हुई। फिर कोशिश करें।", domain:"इस website का domain अभी Firebase में अनुमति वाला नहीं है। Owner: Firebase console → Authentication → Settings → Authorized domains में ", domainEnd:" जोड़ें — तभी Google login यहाँ चलेगा। Email login अब भी चलेगा।", internal:"Google login popup में पूरा नहीं हुआ। Official Google page वाला रास्ता try हो रहा है; वह भी रुके तो owner को यह domain Firebase Authorized domains में जोड़ना होगा। Email login अब भी चलेगा।", popupClosed:"Google window बंद हो गई। फिर से Google से sign in दबाएँ।", network:"Internet की दिक़्क़त है। Connection जाँचकर फिर कोशिश करें।", wrongCred:"Email या password ग़लत है। जाँचकर फिर कोशिश करें।", emailUsed:"यह email पहले से registered है। Login करें, या दूसरा email उपयोग करें।", tooMany:"बहुत कोशिश हो गई। थोड़ी देर रुककर फिर आएँ।", loadFail:"Sign-in सेवा load नहीं हुई। Internet जाँचकर page refresh करें।", branch:"Branch / क्षेत्र", status:"अभी आप क्या कर रहे हैं?", institute:"College / company (चाहो तो)", goal:"Career लक्ष्य (चाहो तो)", branchBad:"अपनी branch / क्षेत्र चुनें।", statusBad:"अभी आप क्या कर रहे हैं, यह चुनें।", pcTitle:"अपना personal account पूरा करें", pcSub:"बस एक बार: username, उम्र और professional details। Save होते ही खाते से जुड़ जाएगा — दोबारा नहीं माँगा जाएगा, app हो या website।", pcSave:"Save करें" }
 };
 let lang = "hinglish";
 try { lang = localStorage.getItem("df-lang") || "hinglish"; } catch (e) {}
@@ -169,6 +199,14 @@ function paint() {
   $("reset").textContent = t().forgot;
   $("continue-link").textContent = t().cont;
   $("foot").textContent = t().foot;
+  $("branch-label").textContent = t().branch; $("status-label").textContent = t().status;
+  $("institute-label").textContent = t().institute; $("goal-label").textContent = t().goal;
+  $("pc-title").textContent = t().pcTitle; $("pc-sub").textContent = t().pcSub;
+  $("pc-name-label").textContent = t().name; $("pc-username-label").textContent = t().username;
+  $("pc-age-label").textContent = t().age; $("pc-guardian-text").textContent = t().guardian;
+  $("pc-branch-label").textContent = t().branch; $("pc-status-label").textContent = t().status;
+  $("pc-institute-label").textContent = t().institute; $("pc-goal-label").textContent = t().goal;
+  $("pc-save").textContent = t().pcSave;
 }
 $("lang").addEventListener("change", () => {
   lang = $("lang").value;
@@ -279,36 +317,94 @@ async function initFirebase() {
         if (cred && cred.user) { await finish(cred.user); return; }
       } catch (err) { showError(friendly(err)); }
     }
-    if (auth.currentUser) { showStatus(t().already); setTimeout(backHome, 700); }
+    if (auth.currentUser) { await finish(auth.currentUser); }
   })();
   return ready;
 }
-async function ensureProfile(user, name, username, age, guardianConsent) {
+async function ensureProfile(user, name, username, age, guardianConsent, extra) {
+  extra = extra || {};
   const ref = fsMod.doc(db, "users", user.uid);
   const snap = await fsMod.getDoc(ref);
-  const displayName = (name || user.displayName || (user.email || "Learner").split("@")[0]).slice(0, 80);
+  const old = snap.exists() ? snap.data() : {};
+  const displayName = (name || old.displayName || user.displayName || (user.email || "Learner").split("@")[0]).slice(0, 80);
+  const merged = {
+    displayName,
+    username: username || old.username || "",
+    age: age || old.age || 0,
+    guardianConsent: age ? !!guardianConsent : !!old.guardianConsent,
+    branch: extra.branch || old.branch || "",
+    professionalStatus: extra.status || old.professionalStatus || "",
+    careerGoal: extra.goal || old.careerGoal || "",
+    institute: extra.institute || old.institute || ""
+  };
   if (!snap.exists()) {
     await fsMod.setDoc(ref, {
       userId: user.uid, displayName, email: (user.email || "").slice(0, 120),
-      ...(username ? { username: username } : {}),
-      ...(age ? { age: age, guardianConsent: !!guardianConsent, profileComplete: true } : {}),
+      ...(merged.username ? { username: merged.username } : {}),
+      ...(merged.age ? { age: merged.age, guardianConsent: merged.guardianConsent, profileComplete: true } : {}),
       track: "DATA_SCIENTIST", skillLevel: "BEGINNER", dailyMinutes: 45,
       xp: 0, streakDays: 0, completedTopicIds: [], solvedChallengeIds: [],
       bookmarkedResourceIds: [], upvotedPostIds: [],
       createdAt: fsMod.serverTimestamp(), updatedAt: fsMod.serverTimestamp()
     });
   } else {
-    await fsMod.updateDoc(ref, { displayName, email: (user.email || "").slice(0, 120), ...(username ? { username: username } : {}), ...(age ? { age: age, guardianConsent: !!guardianConsent, profileComplete: true } : {}), updatedAt: fsMod.serverTimestamp() });
+    await fsMod.updateDoc(ref, { displayName, email: (user.email || "").slice(0, 120), ...(merged.username ? { username: merged.username } : {}), ...(merged.age ? { age: merged.age, guardianConsent: merged.guardianConsent, profileComplete: true } : {}), updatedAt: fsMod.serverTimestamp() });
+  }
+  // Professional details alag kadam: nayi rules publish na hui ho to bhi
+  // naam/username/umar ka save upar ho chuka hai, ye rukawat nahi banega.
+  if (merged.branch || merged.professionalStatus || merged.careerGoal || merged.institute) {
+    try {
+      await fsMod.updateDoc(ref, {
+        branch: merged.branch.slice(0, 60),
+        professionalStatus: merged.professionalStatus.slice(0, 60),
+        careerGoal: merged.careerGoal.slice(0, 120),
+        institute: merged.institute.slice(0, 120),
+        updatedAt: fsMod.serverTimestamp()
+      });
+    } catch (e) { /* rules publish hone par sync hoga; local save neeche hai */ }
   }
   try {
     const prof = JSON.parse(localStorage.getItem("df-profile") || "{}");
-    prof.name = displayName; if (username) prof.username = username;
+    prof.name = displayName;
+    if (merged.username) prof.username = merged.username;
+    if (merged.age) prof.age = merged.age;
+    if (merged.branch) prof.branch = merged.branch;
+    if (merged.professionalStatus) prof.status = merged.professionalStatus;
+    if (merged.institute) prof.institute = merged.institute;
+    if (merged.careerGoal) prof.goal = merged.careerGoal;
     localStorage.setItem("df-profile", JSON.stringify(prof));
     if (displayName) localStorage.setItem("df-user-name", displayName);
   } catch (e) {}
+  return merged;
 }
-async function finish(user, name, username, age, guardianConsent) {
-  try { await ensureProfile(user, name || "", username || "", age || 0, !!guardianConsent); } catch (e) { /* profile save fail ho to bhi login asal hai */ }
+function profileIsComplete(p) {
+  return !!(p && p.displayName && p.username && p.age >= 5 && p.age <= 120 && p.branch && p.professionalStatus);
+}
+let pendingUser = null;
+function showProfileComplete(user, p) {
+  pendingUser = user;
+  $("pc-name").value = p.displayName || user.displayName || "";
+  $("pc-username").value = p.username || "";
+  $("pc-age").value = p.age || "";
+  $("pc-guardian").checked = !!p.guardianConsent;
+  $("pc-guardian-row").hidden = !(p.age >= 5 && p.age < 18);
+  $("pc-branch").value = p.branch || "";
+  $("pc-status").value = p.professionalStatus || "";
+  $("pc-institute").value = p.institute || "";
+  $("pc-goal").value = p.careerGoal || "";
+  $("google").hidden = true;
+  $("divider").hidden = true;
+  document.querySelector(".tabs").hidden = true;
+  $("form").hidden = true;
+  $("profile-complete").hidden = false;
+  showError(""); showStatus("");
+}
+async function finish(user, name, username, age, guardianConsent, extra) {
+  let merged = null;
+  try { merged = await ensureProfile(user, name || "", username || "", age || 0, !!guardianConsent, extra || {}); } catch (e) { /* profile save fail ho to bhi login asal hai */ }
+  // Google/email se aaya user adhura ho to ek baar username, umar aur
+  // professional details bharne ka option — poora ho to kabhi nahi.
+  if (merged && !profileIsComplete(merged)) { showProfileComplete(user, merged); return; }
   showError(""); showStatus(t().done);
   setTimeout(backHome, 700);
 }
@@ -329,7 +425,7 @@ $("google").addEventListener("click", async () => {
   showStatus(t().loading);
   try {
     await initFirebase();
-    if (auth.currentUser) { showStatus(t().already); setTimeout(backHome, 700); return; }
+    if (auth.currentUser) { await finish(auth.currentUser); return; }
     showStatus(t().googlePick);
     const provider = new authMod.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
@@ -378,6 +474,9 @@ $("form").addEventListener("submit", async (e) => {
       if (age < 5 || age > 120) return showError(t().ageBad);
       if (age < 18 && !$("guardian").checked) return showError(t().guardianBad);
       if (!/^[a-z0-9_]{3,20}$/.test(username)) return showError(t().userBad);
+      const branch = $("branch").value, statusSel = $("status-select").value;
+      if (!branch) return showError(t().branchBad);
+      if (!statusSel) return showError(t().statusBad);
       const taken = await fsMod.getDoc(fsMod.doc(db, "usernames", username));
       if (taken.exists()) return showError(t().userTaken);
       const cred = await authMod.createUserWithEmailAndPassword(auth, email, password);
@@ -396,7 +495,10 @@ $("form").addEventListener("submit", async (e) => {
         return showError(t().userTaken);
       }
       await authMod.updateProfile(cred.user, { displayName: name }).catch(() => {});
-      await finish(cred.user, name, username, age, $("guardian").checked);
+      await finish(cred.user, name, username, age, $("guardian").checked, {
+        branch, status: statusSel,
+        institute: $("institute").value.trim(), goal: $("goal").value.trim()
+      });
     } else {
       const cred = await authMod.signInWithEmailAndPassword(auth, email, password);
       await finish(cred.user);
@@ -421,6 +523,50 @@ $("reset").addEventListener("click", async () => {
   }
 });
 $("age").addEventListener("input", () => { const a = parseInt($("age").value, 10) || 0; $("guardian-row").hidden = !(a >= 5 && a < 18); });
+$("pc-age").addEventListener("input", () => { const a = parseInt($("pc-age").value, 10) || 0; $("pc-guardian-row").hidden = !(a >= 5 && a < 18); });
+$("pc-save").addEventListener("click", async () => {
+  const user = pendingUser || (auth && auth.currentUser);
+  if (!user) return;
+  const pcErr = (m) => { const e = $("pc-error"); e.hidden = !m; e.textContent = m || ""; };
+  const name = $("pc-name").value.trim();
+  const username = $("pc-username").value.trim().toLowerCase();
+  const age = parseInt($("pc-age").value, 10) || 0;
+  if (name.length < 2) return pcErr(t().nameBad);
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) return pcErr(t().userBad);
+  if (age < 5 || age > 120) return pcErr(t().ageBad);
+  if (age < 18 && !$("pc-guardian").checked) return pcErr(t().guardianBad);
+  if (!$("pc-branch").value) return pcErr(t().branchBad);
+  if (!$("pc-status").value) return pcErr(t().statusBad);
+  const btn = $("pc-save"); btn.disabled = true; pcErr("");
+  try {
+    await initFirebase();
+    // Username ek account, ek hi: apna pehle se ho to wahi chalega.
+    await fsMod.runTransaction(db, async (tx) => {
+      const uref = fsMod.doc(db, "usernames", username);
+      const mineRef = fsMod.doc(db, "user_usernames", user.uid);
+      const usnap = await tx.get(uref);
+      const mineSnap = await tx.get(mineRef);
+      if (mineSnap.exists()) {
+        if (mineSnap.data().username !== username) throw new Error("username-taken");
+        return;
+      }
+      if (usnap.exists()) throw new Error("username-taken");
+      tx.set(uref, { uid: user.uid, createdAt: fsMod.serverTimestamp() });
+      tx.set(mineRef, { username: username, createdAt: fsMod.serverTimestamp() });
+    });
+    await authMod.updateProfile(user, { displayName: name }).catch(() => {});
+    await ensureProfile(user, name, username, age, $("pc-guardian").checked, {
+      branch: $("pc-branch").value, status: $("pc-status").value,
+      institute: $("pc-institute").value.trim(), goal: $("pc-goal").value.trim()
+    });
+    showStatus(t().done);
+    setTimeout(backHome, 700);
+  } catch (err) {
+    pcErr(err && err.message === "username-taken" ? t().userTaken : friendly(err));
+  } finally {
+    btn.disabled = false;
+  }
+});
 initFirebase().catch(() => { /* click par dobara try hoga, saaf sandesh ke saath */ });
 document.querySelectorAll("[data-puzzle]").forEach(function(btn){btn.addEventListener("click",function(){
   if(btn.dataset.puzzle==="right"){$("bot-tick").checked=true;$("bot-answer").value=String(minus ? a - b : a + b);tryPass();}

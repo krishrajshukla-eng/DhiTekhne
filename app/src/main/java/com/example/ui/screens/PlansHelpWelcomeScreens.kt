@@ -37,6 +37,7 @@ import com.example.ui.components.DtLogoMark
 import com.example.ui.components.LiveBadge
 import com.example.ui.components.rememberLogoBlinkAlpha
 import com.example.ui.screens.HackathonDemoScreen
+import com.example.data.catalog.BrandSlogans
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
@@ -853,7 +854,7 @@ internal fun HelpSection(onOpenPlans: () -> Unit, modifier: Modifier = Modifier)
 
 
 @Composable
-internal fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart: () -> Unit) {
+internal fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, themeMode: String = "light", onThemeChange: (String) -> Unit = {}, onStart: () -> Unit) {
     val welcomeIds = listOf("kalam", "aryabhata", "ada_lovelace", "turing", "marie_curie", "ramanujan")
     val welcomeLines = mapOf(
         "kalam" to "Sapne, mehnat aur rocket vigyaan",
@@ -945,6 +946,48 @@ internal fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart
                         ) { Text(tr(label), fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium) }
                     }
                 }
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(tr("Theme / Rang"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onBackground)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                    listOf("light" to "Light (safed)", "dark" to "Dark", "eye" to "Eye Comfort").forEach { (code, label) ->
+                        val selected = themeMode == code
+                        OutlinedButton(
+                            onClick = { onThemeChange(code) },
+                            modifier = Modifier.weight(1f).testTag("welcome_theme_" + code),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer
+                                    else MaterialTheme.colorScheme.surface,
+                                contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
+                            ),
+                            border = BorderStroke(
+                                2.dp,
+                                if (selected) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.outline
+                            )
+                        ) {
+                            Text(
+                                tr(label),
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+                Text(
+                    tr("Bhasha aur theme ek baar chun lo — pasand save ho jayegi, har baar nahi poochhenge."),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    tr(BrandSlogans.accountLine),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors[0],
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center
+                )
                 Text(
                     tr("Designed by engineers, for engineers"),
                     style = MaterialTheme.typography.bodyLarge,

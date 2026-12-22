@@ -315,7 +315,10 @@ object RefreshmentCatalog {
             aajKaAction = "Apne maksad ke liye ek saathi dhundho aur kaam baanto.",
             gradientStartArgb = 0xFF315C5B,
             gradientEndArgb = 0xFFB85C38,
-            photoNote = "Legal photo ki pakki jaanch baki hai, isliye imaandari se monogram rakha hai."
+            photoUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Dr_Vikram_Sarabhai_ISRO.webp?width=400",
+            photoCredit = "Indian Space Research Organisation (ISRO)",
+            photoLicense = "GODL-India",
+            photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Dr_Vikram_Sarabhai_ISRO.webp"
         ),
         LegendCard(
             id = "homi_bhabha",
@@ -354,7 +357,10 @@ object RefreshmentCatalog {
             aajKaAction = "Ek purane vichaar ko naye data se phir parakho.",
             gradientStartArgb = 0xFF315C5B,
             gradientEndArgb = 0xFFB85C38,
-            photoNote = "Legal photo ki pakki jaanch baki hai, isliye imaandari se monogram rakha hai."
+            photoUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Geoffrey_Hinton_-_Collision_2023_-_Centre_Stage_RCZ_1307_%28cropped%29.jpg?width=400",
+            photoCredit = "Ramsey Cardy / Collision via Sportsfile",
+            photoLicense = "CC BY",
+            photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_-_Collision_2023_-_Centre_Stage_RCZ_1307_%28cropped%29.jpg"
         ),
         LegendCard(
             id = "yoshua_bengio",
@@ -367,7 +373,10 @@ object RefreshmentCatalog {
             aajKaAction = "Aaj ek concept ko bina shortcut ke gehraai se samjho.",
             gradientStartArgb = 0xFF315C5B,
             gradientEndArgb = 0xFFB85C38,
-            photoNote = "Legal photo ki pakki jaanch baki hai, isliye imaandari se monogram rakha hai."
+            photoUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Yoshua_Bengio_%2836468299790%29.jpg?width=400",
+            photoCredit = "Jérémy Barande / Ecole polytechnique Université Paris-Saclay",
+            photoLicense = "CC BY-SA 2.0",
+            photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Yoshua_Bengio_%2836468299790%29.jpg"
         ),
         LegendCard(
             id = "yukihiro_matsumoto",
@@ -380,7 +389,10 @@ object RefreshmentCatalog {
             aajKaAction = "Apne kaam ka ek hissa doosre ke liye aasan banao.",
             gradientStartArgb = 0xFF315C5B,
             gradientEndArgb = 0xFFB85C38,
-            photoNote = "Legal photo ki pakki jaanch baki hai, isliye imaandari se monogram rakha hai."
+            photoUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Yukihiro_Matsumoto_%282018%29.jpg?width=400",
+            photoCredit = "Christopher Adams",
+            photoLicense = "CC BY",
+            photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Yukihiro_Matsumoto_%282018%29.jpg"
         ),
         LegendCard(
             id = "shuji_nakamura",
@@ -406,7 +418,10 @@ object RefreshmentCatalog {
             aajKaAction = "Apni pragati naapne ka ek saaf tareeka banao.",
             gradientStartArgb = 0xFF315C5B,
             gradientEndArgb = 0xFFB85C38,
-            photoNote = "Legal photo ki pakki jaanch baki hai, isliye imaandari se monogram rakha hai."
+            photoUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Masatoshi_Koshiba_2002.jpg?width=400",
+            photoCredit = "Cabinet Secretariat, Japan",
+            photoLicense = "CC BY",
+            photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Masatoshi_Koshiba_2002.jpg"
         ),
         LegendCard(
             id = "grace_hopper",
@@ -419,7 +434,10 @@ object RefreshmentCatalog {
             aajKaAction = "Ek jatil baat ko aasan shabdo me samjhao.",
             gradientStartArgb = 0xFF315C5B,
             gradientEndArgb = 0xFFB85C38,
-            photoNote = "Legal photo ki pakki jaanch baki hai, isliye imaandari se monogram rakha hai."
+            photoUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Commodore_Grace_M._Hopper%2C_USN_%28covered%29.jpg?width=400",
+            photoCredit = "James S. Davis / U.S. Navy",
+            photoLicense = "Public domain",
+            photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper%2C_USN_%28covered%29.jpg"
         ),
         LegendCard(
             id = "katherine_johnson",
@@ -432,7 +450,10 @@ object RefreshmentCatalog {
             aajKaAction = "Apna kaam bhejne se pehle ek baar hisaab jaancho.",
             gradientStartArgb = 0xFF315C5B,
             gradientEndArgb = 0xFFB85C38,
-            photoNote = "Legal photo ki pakki jaanch baki hai, isliye imaandari se monogram rakha hai."
+            photoUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/NASA_human_computers_-_Katherine_Coleman_Goble_Johnson.jpg?width=400",
+            photoCredit = "NASA Langley",
+            photoLicense = "Public domain",
+            photoSourceUrl = "https://commons.wikimedia.org/wiki/File:NASA_human_computers_-_Katherine_Coleman_Goble_Johnson.jpg"
         ),
         LegendCard(
             id = "margaret_hamilton",
@@ -445,7 +466,10 @@ object RefreshmentCatalog {
             aajKaAction = "Apne kaam me ek galti pakadne ka jaanch-bindu jodo.",
             gradientStartArgb = 0xFF315C5B,
             gradientEndArgb = 0xFFB85C38,
-            photoNote = "Legal photo ki pakki jaanch baki hai, isliye imaandari se monogram rakha hai."
+            photoUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Margaret_Hamilton.gif?width=400",
+            photoCredit = "Draper Laboratory",
+            photoLicense = "Public domain",
+            photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Margaret_Hamilton.gif"
         ),
         LegendCard(
             id = "claude_shannon",
@@ -510,7 +534,10 @@ object RefreshmentCatalog {
             aajKaAction = "Apne vichaar ka chhota prayog aaj karo.",
             gradientStartArgb = 0xFF315C5B,
             gradientEndArgb = 0xFFB85C38,
-            photoNote = "Legal photo ki pakki jaanch baki hai, isliye imaandari se monogram rakha hai."
+            photoUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Tesla_circa_1890.jpeg?width=400",
+            photoCredit = "Napoleon Sarony",
+            photoLicense = "Public domain",
+            photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Tesla_circa_1890.jpeg"
         ),
         LegendCard(
             id = "ratan_tata",
@@ -666,7 +693,10 @@ object RefreshmentCatalog {
             aajKaAction = "Apni soch ko ek chhote upkaran ya note me badlo.",
             gradientStartArgb = 0xFF315C5B,
             gradientEndArgb = 0xFFB85C38,
-            photoNote = "Legal photo ki pakki jaanch baki hai, isliye imaandari se monogram rakha hai."
+            photoUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Blaise_Pascal_Versailles.JPG?width=400",
+            photoCredit = "Palace of Versailles painting",
+            photoLicense = "Public domain",
+            photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Blaise_Pascal_Versailles.JPG"
         ),
         LegendCard(
             id = "xavier_niel",
