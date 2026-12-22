@@ -183,9 +183,23 @@ fun PracticeScreen(
     val accent = trackAccentColor(selectedChallenge.track)
     val isSolved = selectedChallenge.id in solvedIds
 
-    Column(modifier = modifier.fillMaxSize()) {
+    // Slide sabse upar tak: tab pehle, phir har page ke andar
+    // header + mastery card bhi slide ke saath chalta hai —
+    // upar kuch fixed nahi atakta, poora page ungli se slide hota hai.
+        SlidingSectionPager(
+            tabs = listOf(trf("Coding (%1\$s)", allChallenges.size), trf("GATE CS & DA (%1\$s)", CareerAndWellnessCatalog.gateQuestions.size), trf("Data Science (%1\$s)", DataScienceProblemsCatalog.problems.size)),
+            tabTestTags = listOf("practice_tab_coding", "practice_tab_gate", "practice_tab_data_science"),
+            pagerState = pagerState,
+            modifier = modifier.fillMaxSize()
+        ) { page ->
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 28.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                item {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+            modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             SectionHeader(
@@ -284,17 +298,7 @@ fun PracticeScreen(
                 }
             }
         }
-        SlidingSectionPager(
-            tabs = listOf(trf("Coding (%1\$s)", allChallenges.size), trf("GATE CS & DA (%1\$s)", CareerAndWellnessCatalog.gateQuestions.size), trf("Data Science (%1\$s)", DataScienceProblemsCatalog.problems.size)),
-            tabTestTags = listOf("practice_tab_coding", "practice_tab_gate", "practice_tab_data_science"),
-            pagerState = pagerState,
-            modifier = Modifier.weight(1f)
-        ) { page ->
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 28.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
+                }
                 if (page == 0) {
             // Search + Multi-Platform + Solved/Unsolved Filter Block
             item {
@@ -974,7 +978,6 @@ fun PracticeScreen(
                 }
             }
         }
-    }
 }
 
 @Composable
