@@ -208,7 +208,7 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                AccentPill(text = reel.category, accentColor = Color.White)
+                AccentPill(text = tr(reel.category), accentColor = Color.White)
                 OutlinedButton(onClick = onToggleSave, modifier = Modifier.testTag("reel_save_" + reel.id)) {
                     Text(tr(if (saved) "★ Saved" else "☆ Save — hamesha"))
                 }
