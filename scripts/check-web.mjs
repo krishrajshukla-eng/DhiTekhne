@@ -35,7 +35,10 @@ check("welcome theme selector hai", html.includes('id="welcome-theme-select"'));
 check("DT slogan hai", html.includes("DT — Buddhi aur kaushal, apna raasta khud banao."));
 check("account banner me logo hai", html.includes('class="prof-cover-banner"><img src="logo.svg"'));
 check("UPSC avatar sidhe bane hain, dress paribhasha nahi", html.includes("upsc-avatar-svg") && !html.includes("Professional dress:"));
-check("web build 2.0.17", html.includes("Web build 2.0.17"));
+check("web build 2.0.18", html.includes("Web build 2.0.18"));
+check("welcome Explore ka suraksha jaal hai", html.includes('getElementById("welcome-explore")'));
+check("welcome Kalam photo pehle se lagi hai", html.includes('id="welcome-legend-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/A._P._J._Abdul_Kalam'));
+check("legend photo gol barabar hai", css.includes(".welcome-legend-photo { display:block; margin:0 auto; width:112px; height:112px; aspect-ratio:1/1;"));
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
