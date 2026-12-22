@@ -672,8 +672,17 @@ private fun DhiTekhneMainShell(
                                 LiveBadge()
                             }
                             Text(
-                                text = if (effectiveOwnerMode) trf("Owner Mode • %1\$s%%", zoomPercent)
-                                else trf("%1\$s • DhiTekhne • %2\$s%%", tr(currentTab.label), zoomPercent),
+                                // Website ki tarah login email upar header me
+                                // bhi dikhe, taaki user ko apna account saaf
+                                // pata rahe. Email na ho to purani line hi.
+                                text = when {
+                                    effectiveOwnerMode && userEmail.isNotBlank() ->
+                                        tr("Owner Mode") + " • " + userEmail + " • " + zoomPercent + "%"
+                                    effectiveOwnerMode -> trf("Owner Mode • %1\$s%%", zoomPercent)
+                                    userEmail.isNotBlank() ->
+                                        tr(currentTab.label) + " • " + userEmail + " • " + zoomPercent + "%"
+                                    else -> trf("%1\$s • DhiTekhne • %2\$s%%", tr(currentTab.label), zoomPercent)
+                                },
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (effectiveOwnerMode) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary,
                                 maxLines = 1,
