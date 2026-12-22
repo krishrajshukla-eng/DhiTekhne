@@ -3,9 +3,8 @@
 # DhiTekhne — AI-Powered Data Science, Engineering & Career Ecosystem
 
 [![Open Live Web App & Download Portal](https://img.shields.io/badge/Open%20Web%20App%20%2B%20Download%20Portal-Launch%20Now-00B4D8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://dhitekhne.pages.dev/)
-[![Download Android APK](https://img.shields.io/badge/Download%20Android%20App-Latest%20Release%20(6MB)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest)
+[![Download Android APK](https://img.shields.io/badge/Download%20Android%20App-Latest%20Release%20(6MB)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://dhitekhne.pages.dev/DhiTekhne-Android.apk)
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Mirror-0EA5E9?logo=github&logoColor=white)](https://krishrajshukla-eng.github.io/DhiTekhne/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Material 3](https://img.shields.io/badge/Design-Material%203-00B4D8)](https://m3.material.io/)
 [![Firebase](https://img.shields.io/badge/Backend-Firebase%20Firestore%20%2B%20AI%20Logic-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/)
@@ -14,7 +13,7 @@
 
 > **DhiTekhne** is a full-stack Android & Web learning, coding, GATE preparation, interview evaluation, and open-research ecosystem crafted for **Data Scientists, Data Engineers, Data Analysts, and Engineering Students** across phones, foldables, tablets, and laptops.
 
-> **Naam ki kahani — DhiTekhne:** Sanskrit **Dhi** (बुद्धि, wisdom) + Greek **Techne** (τέχνη, kala aur kaushal — craft and skill). Saath me Hindi **Marg** (raasta), Japanese **Kaizen** (roz thoda sudhaar) aur French **Lumière** (roshni): *buddhi aur kaushal se apna raasta banao, roz sudhro, roshni ki taraf badho.* Android app **DhiTekhne-Android.apk** naam se [latest release page](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest) se download karein. Naam ki web jaanch me is naam ka koi app/company nahi mila, par ye trademark registration ka pakka daava nahi hai; asal trademark jaanch IP India par alag se hogi.
+> **Naam ki kahani — DhiTekhne:** Sanskrit **Dhi** (बुद्धि, wisdom) + Greek **Techne** (τέχνη, kala aur kaushal — craft and skill). Saath me Hindi **Marg** (raasta), Japanese **Kaizen** (roz thoda sudhaar) aur French **Lumière** (roshni): *buddhi aur kaushal se apna raasta banao, roz sudhro, roshni ki taraf badho.* Android app **DhiTekhne-Android.apk** naam se [website se seedha download](https://dhitekhne.pages.dev/DhiTekhne-Android.apk) se download karein. Naam ki web jaanch me is naam ka koi app/company nahi mila, par ye trademark registration ka pakka daava nahi hai; asal trademark jaanch IP India par alag se hogi.
 
 ## Open Web App & Download Android APK
 
@@ -23,8 +22,8 @@ Anyone, anywhere, anytime can open **DhiTekhne** directly in a browser or downlo
 | Access Option | Direct Link | Works On |
 | :--- | :--- | :--- |
 | **Instant Web App + App Download Portal** *(No setup required)* | **[Launch DhiTekhne Web & Download Hub](https://dhitekhne.pages.dev/)** (primary website; GitHub Pages mirror bhi hai) | Android, iPhone, Windows, Mac, Linux |
-| **Download Android App (.apk)** | **[Latest release page kholo aur wahan APK asset par tap karo (about 6 MB)](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest)** | Android 7.0+ Phones & Tablets |
-| **All Releases** | **[GitHub Releases](https://github.com/krishrajshukla-eng/DhiTekhne/releases)** | Android 7.0+ Phones & Tablets |
+| **Download Android App (.apk)** | **[Website se seedha APK download karo (about 6 MB)](https://dhitekhne.pages.dev/DhiTekhne-Android.apk)** | Android 7.0+ Phones & Tablets |
+| **Website** | **[dhitekhne.pages.dev](https://dhitekhne.pages.dev)** | Browser me seedha istemal |
 | **Web App Source** | **[docs/index.html](docs/index.html)** + `docs/app.js` + `docs/app.css` | Any static host or GitHub Pages |
 
 ### Install the Android app
@@ -49,7 +48,7 @@ Koi taiyaar-shuda screenshot/video daava nahi hai — asal product khud kholkar 
 2. **Hackathon** section me "Hackathon Raasta" ke 5 charan dekho — skill jaanch se portfolio saboot tak, 15 kadam tick karke pragati asal ginati se badhti hai.
 3. Neeche **Wanda** kholo aur poochho: *"How do I prepare for GATE?"* — online AI band ho tab bhi Wanda apne DhiTekhne gyaan se jawab deti hai.
 4. **Practice** me ek DSA sawal tick karo, page band karke dobara kholo — progress browser me save rehta hai.
-5. Android app ke liye [latest release](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest) se **DhiTekhne-Android.apk** lo.
+5. Android app ke liye [website download](https://dhitekhne.pages.dev/DhiTekhne-Android.apk) se **DhiTekhne-Android.apk** lo.
 
 ![DhiTekhne share image](docs/og-image.svg)
 
@@ -220,7 +219,7 @@ artifact. A signed release is published manually:
    (Actions tab > Run workflow), enter the release tag (for example
    `v1.6.1`), and it builds the signed release APK and publishes it to that
    GitHub Release. APK ka naam `DhiTekhne-Android.apk` hai; hamesha
-   [latest release page](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest)
+   [website se seedha download](https://dhitekhne.pages.dev/DhiTekhne-Android.apk)
    ke APK asset se download karo.
 
 Note: users who installed an older debug-signed APK must uninstall it once
