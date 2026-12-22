@@ -2735,7 +2735,11 @@
         var wName = wandaUserFirstName();
         var namePart = wName ? ", " + wName : "";
         var sug = [];
-        if (/^(how are (you|u)|how r u|how'?s it going|how is it going|kya haal( hai)?|kaise ho|kaisi ho|क्या हाल( है)?|कैसे हो|कैसी हो)[\s?!.]*$/.test(t) || /\b(how are you|kya haal hai|kaise ho|क्या हाल है|कैसे हो)\b/.test(t) && t.length < 40)
+        /* Greeting ke saath asal sawal ho ("How are you? What can you
+           help me with?") to sirf greeting par mat ruko — core jawab
+           greeting jodkar dega (2026-12-22 11:20 jaanch). */
+        if ((/^(how are (you|u)|how r u|how'?s it going|how is it going|kya haal( hai)?|kaise ho|kaisi ho|क्या हाल( है)?|कैसे हो|कैसी हो)[\s?!.]*$/.test(t) || /\b(how are you|kya haal hai|kaise ho|क्या हाल है|कैसे हो)\b/.test(t) && t.length < 40)
+            && !/(what can you|how (can|do) you help|kya kar sakti|kya madad|madad|मदद|क्या कर सकती|python|पायथन|\bgate\b|data science|डेटा साइंस|machine learning|मशीन लर्निंग|kya hai|क्या है|what is|explain|samjhao)/.test(t))
           return { html: "<p>" + pick("I'm doing well, thank you! How are you" + namePart + "?", "मैं ठीक हूँ, धन्यवाद! आप कैसे हैं" + namePart + "?", "Main theek hu, shukriya! Tum kaise ho" + namePart + "?") + "</p>", suggestions: sug };
         if (/^(hi|hello|hey|namaste|नमस्ते|hola|yo|good (morning|afternoon|evening|night)|suprabhat|shubh (subah|dopahar|sandhya))\b/.test(t) && t.length < 40 && !/(what can you|kya kar sakti|madad|मदद|help)/.test(t))
           return { html: "<p>" + pick("Hello" + namePart + "! I'm Wanda. How are you" + namePart + "?", "नमस्ते" + namePart + "! मैं Wanda हूँ। आप कैसे हैं" + namePart + "?", "Hello" + namePart + "! Main Wanda hu. Tum kaise ho" + namePart + "?") + "</p>", suggestions: sug };
@@ -3044,6 +3048,13 @@
             "<p>" + wandaGreet + "<strong>Python</strong> ek simple aur popular programming language hai. Iska use data science aur AI/ML, website aur API, automation (dohraye jaane wale kaam apne aap karna) aur roz ki problems solve karne me hota hai. Beginners ko ye isliye aasan lagti hai kyunki iska code lagbhag plain language jaisa padha jata hai.</p><p>Shuruaat ke liye pehla chhota program chalaiye, phir variables, if-else, loops aur functions seekhiye. Chune hue free resources <a href='#coding-lab'>Coding Library</a> me hain.</p>"),
             suggestions: wandaLocalSuggestions("coding") };
         }
+        if (/(machine learning|मशीन लर्निंग)/.test(t) && /(what is|simple|kya hai|क्या है|samjhao|explain|asaan|आसान)/.test(t)) {
+          return { html: wandaPick(
+            "<p>" + wandaGreet + "<strong>Machine learning</strong> means teaching a computer to learn patterns from examples instead of giving it every rule by hand — like showing it many photos so it learns to recognise a cat.</p>" + (wandaOneLine ? "" : "<p>It is used for recommendations, spam filters, price prediction and image recognition. Python is the usual first step; see the <a href='#coding-lab'>Coding Library</a>.</p>"),
+            "<p>" + wandaGreet + "<strong>मशीन लर्निंग</strong> का मतलब है कंप्यूटर को हर नियम हाथ से देने के बजाय उदाहरणों से pattern सीखना सिखाना — जैसे बहुत-सी तस्वीरें दिखाकर बिल्ली पहचानना सिखाना।</p>" + (wandaOneLine ? "" : "<p>इसका उपयोग सिफ़ारिशों, spam filter, दाम के अनुमान और तस्वीर पहचान में होता है। पहला कदम आमतौर पर Python है; <a href='#coding-lab'>Coding Library</a> देखिए।</p>"),
+            "<p>" + wandaGreet + "<strong>Machine learning</strong> ka matlab hai computer ko har rule haath se dene ke bajaye examples se pattern seekhna sikhana — jaise bahut si photos dikhakar billi pehchanna sikhana.</p>" + (wandaOneLine ? "" : "<p>Iska use recommendations, spam filter, price prediction aur photo pehchan me hota hai. Pehla kadam aam taur par Python hai; <a href='#coding-lab'>Coding Library</a> dekhiye.</p>")),
+            suggestions: wandaLocalSuggestions("coding") };
+        }
         if (/(data science|डेटा साइंस|data scientist)/.test(t)) {
           var dsGreet = /(कैसी हैं|कैसे हैं|how are you|kaise ho|kaisi ho)/.test(t)
             ? wandaPick("I'm doing well, thank you! ", "मैं ठीक हूँ, धन्यवाद! ", "Main theek hu, shukriya! ") : "";
@@ -3076,7 +3087,7 @@
         }
         if (dl === "english" && /(what can you (do|help)|how (can|do) you help|^help\b|what is dhitekhne|about (this|the) (site|app|website|platform)|features of)/.test(t)) {
           var capGreetEn = wandaGreet || (/^(hi|hello|hey)\b/.test(t) ? "Hello! " : "");
-          return { html: "<p>" + capGreetEn + "<strong>DhiTekhne</strong> is a free, open-source workspace for engineering students and early-career builders. Here is how I can help:</p><ul><li><strong>Field Explorer</strong> — walk through 5 real engineering problems across computer science, AI/ML, electrical, mechanical and civil.</li><li><strong>Coding Library</strong> — find curated Python, JavaScript, TypeScript, Java, Kotlin, C++, Rust, Go, SQL Advanced, HTML/CSS aur Vibe Coding resources.</li><li><strong>DSA Practice</strong> — search 100 LeetCode-linked problems and track progress in your browser.</li><li><strong>Pathway Builder</strong> — estimate weeks and milestones from your field, experience and weekly hours.</li><li><strong>Plans, startup research and reflections</strong> — plus a competitor comparison tab.</li></ul><p>Ask me things like “Explain the traffic spike problem” or “Give me a 6-hour AI/ML plan”.</p>", suggestions: wandaDefaultSuggestions() };
+          return { html: "<p>" + capGreetEn + "<strong>DhiTekhne</strong> is a free, open-source workspace for engineering students and early-career builders. Here is how I can help:</p><ul><li><strong>Field Explorer</strong> — walk through 5 real engineering problems across computer science, AI/ML, electrical, mechanical and civil.</li><li><strong>Coding Library</strong> — find curated Python, JavaScript, TypeScript, Java, Kotlin, C++, Rust, Go, SQL Advanced, HTML/CSS and Vibe Coding resources.</li><li><strong>DSA Practice</strong> — search 100 LeetCode-linked problems and track progress in your browser.</li><li><strong>Pathway Builder</strong> — estimate weeks and milestones from your field, experience and weekly hours.</li><li><strong>Plans, startup research and reflections</strong> — plus a competitor comparison tab.</li></ul><p>Ask me things like “Explain the traffic spike problem” or “Give me a 6-hour AI/ML plan”.</p>", suggestions: wandaDefaultSuggestions() };
         }
         if (/(sign in|signin|log in|login|account|register|password)/.test(t)) {
           return { html: "<p>You don't need an account on this website. All free tools work without signing in, and your DSA progress is saved locally in this browser — tap the <strong>Sign in</strong> button (top) to export/import that progress as JSON. Google sign-in and sync live in the Android app; the download button is separate.</p>", suggestions: ["How is my DSA progress saved?", "What's in the free plan?", "Build a 6-hour AI/ML study plan"] };
@@ -3790,7 +3801,10 @@
           /* "Tum kya kar sakti ho / kya madad kar sakti ho" bhi pakka
              local: online jawab is par sirf greeting ya aam baat deta tha,
              Hinglish me site-khoj ke bekaar link aa jaate the (2026-12-22 jaanch). */
-          || /(what can you (do|help)|how (can|do) you help|tum kya kar sakti|aap kya kar sakti|kya madad kar sakti|madad kar sakti ho|तुम क्या कर सकती|आप क्या कर सकती|क्या मदद कर सकती|मदद कर सकती हैं)/i.test(text);
+          || /(what can you (do|help)|how (can|do) you help|tum kya kar sakti|aap kya kar sakti|kya madad kar sakti|madad kar sakti ho|तुम क्या कर सकती|आप क्या कर सकती|क्या मदद कर सकती|मदद कर सकती हैं)/i.test(text)
+          /* "Machine learning kya hai / in simple words" par roadmap
+             lecture nahi, seedhi paribhasha (2026-12-22 11:20 jaanch). */
+          || /(machine learning|मशीन लर्निंग)/i.test(text) && /(what is|simple|kya hai|क्या है|samjhao|explain|asaan|आसान)/i.test(text);
         var local = wandaCasualAnswer(text) || ((isSiteAction || isCoreTopic) ? wandaLocalAnswer(text) : null);
         if (local) {
           wandaDelay(260).then(function () {

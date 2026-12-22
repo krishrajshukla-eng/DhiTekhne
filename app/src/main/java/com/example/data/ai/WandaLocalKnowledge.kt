@@ -126,7 +126,9 @@ object WandaLocalKnowledge {
         fun pick(en: String, hi: String, hg: String) =
             if (lang == "english") en else if (lang == "hindi") hi else hg
         return when {
-            q.length < 60 && containsAny(q, "how are you", "how r u", "how's it going", "kya haal", "kaise ho", "kaisi ho", "क्या हाल", "कैसे हो", "कैसी हो") ->
+            // Greeting ke saath asal sawal ho to sirf greeting par mat ruko.
+            q.length < 60 && containsAny(q, "how are you", "how r u", "how's it going", "kya haal", "kaise ho", "kaisi ho", "क्या हाल", "कैसे हो", "कैसी हो") &&
+                !containsAny(q, "what can you", "how can you help", "kya kar sakti", "kya madad", "madad", "मदद", "क्या कर सकती", "python", "पायथन", "gate", "data science", "डेटा साइंस", "machine learning", "मशीन लर्निंग", "kya hai", "क्या है", "what is", "explain", "samjhao") ->
                 pick("I'm doing well, thank you! How are you$namePart?",
                     "मैं ठीक हूँ, धन्यवाद! आप कैसे हैं$namePart?",
                     "Main theek hu, dhanyavaad! Aap kaise hain$namePart?")
