@@ -5,12 +5,15 @@ import com.example.ui.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -24,41 +27,56 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.data.catalog.LegendCard
+import kotlinx.coroutines.delay
 
-/** Legal Legend photo with monogram fallback (offline/load fail par bhi card khaali nahi). */
+/**
+ * Legal Legend photo hi dikhegi — monogram sirf peeche ka sahara hai.
+ * Photo load fail ho to 2 baar dobara try hota hai, taaki ek pal ki
+ * network dikkat se "SR" jaisa monogram chipka na reh jaye.
+ */
 @Composable
 fun LegendPhoto(legend: LegendCard, sizeDp: Int = 64, modifier: Modifier = Modifier) {
-    var failed by remember(legend.id, legend.photoUrl) { mutableStateOf(false) }
-    if (legend.photoUrl != null && !failed) {
-        AsyncImage(
-            model = legend.photoUrl,
-            contentDescription = tr(legend.name),
-            modifier = modifier.size(sizeDp.dp).clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surfaceVariant),
-            contentScale = ContentScale.Crop,
-            onError = { failed = true }
-        )
-    } else {
+    var attempt by remember(legend.id, legend.photoUrl) { mutableIntStateOf(0) }
+    var showImage by remember(legend.id, legend.photoUrl) { mutableStateOf(true) }
+    LaunchedEffect(attempt) {
+        if (attempt in 1..2) {
+            delay(1500)
+            showImage = true
+        }
+    }
+    Box(
+        modifier = modifier.size(sizeDp.dp).clip(CircleShape).background(
+            Brush.linearGradient(
+                colors = listOf(Color(legend.gradientStartArgb), Color(legend.gradientEndArgb))
+            )
+        ),
+        contentAlignment = Alignment.Center
+    ) {
         Box(
-            modifier = modifier.size(sizeDp.dp).background(
-                Brush.linearGradient(
-                    colors = listOf(Color(legend.gradientStartArgb), Color(legend.gradientEndArgb))
-                ),
-                shape = CircleShape
-            ),
+            modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.28f), CircleShape),
             contentAlignment = Alignment.Center
         ) {
-            Box(
-                modifier = Modifier.size(sizeDp.dp).background(Color.Black.copy(alpha = 0.28f), CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = tr(legend.initials),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White
-                )
-            }
+            Text(
+                text = tr(legend.initials),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = Color.White
+            )
+        }
+        val url = legend.photoUrl
+        if (url != null && showImage && attempt <= 2) {
+            val model = if (attempt == 0) url
+                else url + (if (url.contains("?")) "&" else "?") + "dt-retry=" + attempt
+            AsyncImage(
+                model = model,
+                contentDescription = tr(legend.name),
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop,
+                onError = {
+                    showImage = false
+                    if (attempt < 2) attempt += 1
+                }
+            )
         }
     }
 }

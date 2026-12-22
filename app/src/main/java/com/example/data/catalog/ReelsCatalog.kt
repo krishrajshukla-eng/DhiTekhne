@@ -6,11 +6,17 @@ package com.example.data.catalog
  */
 data class ReelCard(
     val id: String, val category: String, val emoji: String,
-    val title: String, val body: String, val question: String, val answer: String
+    val title: String, val body: String, val question: String, val answer: String,
+    // Asal app video bane to uska link yahan aayega; khaali ho to
+    // animated videography scene chalti hai — dead button kabhi nahi.
+    val videoUrl: String = ""
 )
 
 object ReelsCatalog {
     val reels: List<ReelCard> = listOf(
+        ReelCard("r0", "DT Slogan Song", "🎵", BrandSlogans.songTitle,
+            BrandSlogans.songLines.joinToString("\n"),
+            "DT ka matlab kya hai?", "Dhi (buddhi) + Techne (kaushal) — buddhi aur kaushal se apna raasta khud banao."),
         ReelCard("r1", "Motivational", "🔥", "Roz 1% sudhaar",
             "Roz sirf 1% behtar bano to saal bhar me lagbhag 37 guna behtar ho jaoge. Bada badlav chhote roz ke kadam se aata hai.",
             "Aaj ka tumhara 1% kadam kya hai?", "Jo bhi chuna, use aaj hi 25 minute karo."),

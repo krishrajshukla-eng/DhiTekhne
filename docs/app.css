@@ -2081,3 +2081,30 @@
 .prof-cover-banner span{font-size:24px;font-weight:800;color:rgba(255,255,255,.9)}
 .prof-display-name{margin:38px 0 2px;font-size:24px}
 .prof-avatar{border:4px solid var(--surface,#0b1f3a);box-shadow:0 4px 16px rgba(0,0,0,.35)}
+
+/* Light whitish same interface + starting theme selector (2026-12-22) */
+.welcome-overlay { background:linear-gradient(160deg,#eaf2ff 0%,#fdf6ea 55%,#ffffff 100%); color:#0a1f44; }
+body[data-theme="dark"] .welcome-overlay { background:#070b14; color:#ffffff; }
+body[data-theme="eye"] .welcome-overlay { background:linear-gradient(160deg,#f5ecd7,#fbf3df); color:#332d21; }
+.welcome-legend { background:#ffffff; border-color:#b9cbe8; color:#0a1f44; }
+body[data-theme="dark"] .welcome-legend { background:#111827; border-color:#22c55e; color:#ffffff; }
+#lang-select, #welcome-theme-select { background:#ffffff; color:#0a1f44; border:2px solid #0b4fd6; font-weight:700; }
+#lang-select option, #welcome-theme-select option { background:#ffffff; color:#0a1f44; }
+body[data-theme="dark"] #lang-select, body[data-theme="dark"] #welcome-theme-select { background:#111827; color:#ffffff; border-color:#4ade80; }
+body[data-theme="dark"] #lang-select option, body[data-theme="dark"] #welcome-theme-select option { background:#111827; color:#ffffff; }
+.welcome-overlay .subnote { color:#44597d; }
+body[data-theme="dark"] .welcome-overlay .subnote { color:#dbeafe; }
+.welcome-legend-credit { color:#44597d; }
+body[data-theme="dark"] .welcome-legend-credit { color:#dbeafe; }
+.welcome-slogan { font-weight:800; color:#0b4fd6; margin:6px 0 2px; }
+body[data-theme="dark"] .welcome-slogan { color:#7fb2ff; }
+.prof-cover-banner { gap:12px; }
+.prof-cover-banner img { width:46px; height:46px; border-radius:12px; flex:none; }
+.prof-cover-brand { text-align:left; line-height:1.25; }
+.prof-cover-brand span { display:block; }
+.prof-cover-brand small { color:rgba(255,255,255,.92); font-weight:650; }
+.upsc-avatar-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin-top:18px; }
+.upsc-avatar-card { background:var(--card); color:var(--ink); border:1px solid var(--line-strong); border-radius:20px; padding:18px; text-align:center; }
+.upsc-avatar-svg { width:120px; height:120px; }
+.upsc-avatar-card h3 { margin:10px 0 6px; }
+.upsc-avatar-card p { color:var(--muted); line-height:1.55; }

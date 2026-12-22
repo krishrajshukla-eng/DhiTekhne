@@ -4,6 +4,14 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
+- **Ek baar chuno, har baar nahi (v2.0.13 / web 2.0.17)**: Welcome (bhasha + theme) sirf pehli baar — starting theme selector (Light safed default, Dark, Eye Comfort), pasand save, agli baar seedha login/app. Login/profile bhi light whitish same interface (theme ke rang), kaala parda hata.
+- **Age/username/professional details ek baar save**: Google ya email login ke baad username, umar, branch, status, college/company aur career lakshya ek baar bhare jate hain, account + phone dono me save — dobara nahi maange jate. Website par bhi Google login ke baad yahi poora karne ka option hai.
+- **UPSC avatar sidhe banaye**: dress ki paribhasha hata kar Collector/IPS/DSP/SSP/Divisional Commissioner ke asal drawn avatar (coat/vardi, topi, sitare, badge) app + web; prerna ke liye, asal adhikari ki photo nahi.
+- **Reels videography + DT slogan song**: har reel par animated scene (sooraj, baadal, raasta, student), pehli reel apna slogan-gaana jo app me bajta hai; asal video ke liye videoUrl jagah taiyaar. Slogan: "DT — Buddhi aur kaushal, apna raasta khud banao."
+- **Professional look**: Account cover banner me DT logo + slogan, @username/branch/status line; sab section patti slide hoti hai aur chuna section apne aap dikhta hai; Refreshment ke teeno tab barabar.
+- **Legends photo**: photo load fail par dobara try (SR monogram chipka nahi rahega); 10 aur legends ki pakki legal photo credit/license ke saath (Sarabhai, Hinton, Bengio, Matsumoto, Koshiba, Grace Hopper, Katherine Johnson, Margaret Hamilton, Tesla, Pascal).
+- **Firestore rules**: professional details (branch/status/lakshya/institute) account me save karne ke niyam jode — **owner ko nayi firestore.rules Firebase console me publish karni hongi** tabhi ye details account me sync hongi; naam/username/umar ka save purane niyamo par bhi chalta hai.
+
 - **App header me login email (v2.0.12)**: website ki tarah app ke upar wale header me bhi signed-in user ki email section aur zoom ke saath dikhti hai; email na ho to purani line hi rehti hai.
 
 - **License daava poora sahi (web build 2.0.14)**: footer Project links me bacha purana "MIT License" link ab "DhiTekhne Proprietary License" hai (wahi LICENSE file khulti hai), aur bhasha-shabdakosh ki purani "Open source under the MIT License" line bhi sahi ki. App me MIT daava tha hi nahi.

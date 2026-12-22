@@ -1,8 +1,8 @@
 package com.example.ui.screens
 
 import com.example.ui.tr
-import com.example.ui.trf
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -25,37 +24,52 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.ui.components.AccentPill
 import com.example.ui.components.SectionHeader
 import com.example.ui.theme.TrackDeAccent
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
 private data class UpscAvatar(
-    val post: String, val emoji: String, val dress: String, val kaam: String,
-    val start: Color, val end: Color
+    val post: String, val kaam: String,
+    val start: Color, val end: Color,
+    val uniform: Boolean, val stars: Int, val coat: Color
 )
 
 private val UPSC_AVATARS = listOf(
-    UpscAvatar("Collector (DM)", "🧑‍💼", "Band gala coat, safed shirt, naam plate",
-        "Jile ka prashasan, vikas yojana aur aapda prabandhan", Color(0xFF1D4ED8), Color(0xFF0EA5E9)),
-    UpscAvatar("IPS Officer", "👮", "Khaki vardi, kandhe par sitare, topi",
-        "Rajya ki kanoon-vyavastha aur police netritva", Color(0xFF065F46), Color(0xFF10B981)),
-    UpscAvatar("DSP", "🕵️", "Khaki vardi, belt aur badge",
-        "Up-jile me police ka kaam aur jaanch ki dekh-rekh", Color(0xFF7C3AED), Color(0xFFDB2777)),
-    UpscAvatar("SSP", "🎖️", "Khaki vardi, varishth adhikari ke chinh",
-        "Bade jile ki police vyavastha ki zimmedari", Color(0xFF9A3412), Color(0xFFF97316)),
-    UpscAvatar("Divisional Commissioner", "🏛️", "Band gala coat, varishth prashasak ki poshak",
-        "Kai jilon ke prashasan ki dekh-rekh aur samanvay", Color(0xFF334155), Color(0xFF64748B))
+    UpscAvatar("Collector (DM)",
+        "Jile ka prashasan, vikas yojana aur aapda prabandhan",
+        Color(0xFF1D4ED8), Color(0xFF0EA5E9), uniform = false, stars = 0, coat = Color(0xFF1E3A5F)),
+    UpscAvatar("IPS Officer",
+        "Rajya ki kanoon-vyavastha aur police netritva",
+        Color(0xFF065F46), Color(0xFF10B981), uniform = true, stars = 3, coat = Color(0xFF8A7B4F)),
+    UpscAvatar("DSP",
+        "Up-jile me police ka kaam aur jaanch ki dekh-rekh",
+        Color(0xFF7C3AED), Color(0xFFDB2777), uniform = true, stars = 2, coat = Color(0xFF8A7B4F)),
+    UpscAvatar("SSP",
+        "Bade jile ki police vyavastha ki zimmedari",
+        Color(0xFF9A3412), Color(0xFFF97316), uniform = true, stars = 3, coat = Color(0xFF7C6A42)),
+    UpscAvatar("Divisional Commissioner",
+        "Kai jilon ke prashasan ki dekh-rekh aur samanvay",
+        Color(0xFF334155), Color(0xFF64748B), uniform = false, stars = 0, coat = Color(0xFF2F3E55))
 )
 
 /**
  * UPSC Civil Services — locked upcoming section.
- * AI avatar sirf prerna ke liye hain (asal adhikari ki photo nahi),
- * poora section jald aa raha hai.
+ * Avatar sidhe banaye gaye hain (original drawing, prerna ke liye —
+ * asal adhikari ki photo nahi), poora section jald aa raha hai.
  */
 @Composable
 fun UpscScreen(modifier: Modifier = Modifier) {
@@ -97,20 +111,12 @@ fun UpscScreen(modifier: Modifier = Modifier) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
-                    Box(
-                        modifier = Modifier.size(84.dp)
-                            .background(Brush.linearGradient(listOf(avatar.start, avatar.end)), CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(avatar.emoji, style = MaterialTheme.typography.displaySmall)
-                    }
+                    OfficerAvatar(avatar)
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.weight(1f)) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(tr(avatar.post), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                             AccentPill(text = "AI Avatar", accentColor = TrackDeAccent)
                         }
-                        Text(trf("Professional dress: %1\$s", tr(avatar.dress)),
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(tr(avatar.kaam), style = MaterialTheme.typography.bodyMedium)
                         Text("🔒 " + tr("Coming Soon"), style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold, color = TrackDeAccent)
@@ -125,6 +131,104 @@ fun UpscScreen(modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+    }
+}
+
+/** Adhikari avatar ki original drawing: coat/vardi, topi, sitare, badge. */
+@Composable
+private fun OfficerAvatar(avatar: UpscAvatar) {
+    Box(
+        modifier = Modifier.size(104.dp).clip(RoundedCornerShape(24.dp))
+            .background(Brush.linearGradient(listOf(avatar.start, avatar.end)))
+            .testTag("upsc_avatar_canvas_" + avatar.post.lowercase().replace(" ", "_")),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val w = size.width
+            val h = size.height
+            val cx = w / 2f
+            val skin = Color(0xFFC98A5E)
+            val hair = Color(0xFF2D211B)
+            val gold = Color(0xFFF6C453)
+            // Kandhe aur coat/vardi
+            val coatPath = Path().apply {
+                moveTo(w * 0.14f, h)
+                quadraticBezierTo(w * 0.16f, h * 0.68f, cx - w * 0.20f, h * 0.62f)
+                lineTo(cx + w * 0.20f, h * 0.62f)
+                quadraticBezierTo(w * 0.84f, h * 0.68f, w * 0.86f, h)
+                close()
+            }
+            drawPath(coatPath, avatar.coat)
+            // Safed shirt aur tie / vardi ka gala
+            val shirtPath = Path().apply {
+                moveTo(cx - w * 0.10f, h * 0.62f)
+                lineTo(cx + w * 0.10f, h * 0.62f)
+                lineTo(cx, h * 0.86f)
+                close()
+            }
+            drawPath(shirtPath, if (avatar.uniform) avatar.coat.copy(alpha = 0.85f) else Color.White)
+            if (!avatar.uniform) {
+                drawLine(Color(0xFFB91C1C), Offset(cx, h * 0.66f), Offset(cx, h * 0.84f),
+                    strokeWidth = w * 0.045f, cap = StrokeCap.Round)
+            }
+            // Coat ke button
+            for (i in 0..2) {
+                drawCircle(gold, w * 0.018f, Offset(cx - w * 0.13f, h * (0.74f + i * 0.09f)))
+                drawCircle(gold, w * 0.018f, Offset(cx + w * 0.13f, h * (0.74f + i * 0.09f)))
+            }
+            // Naam plate aur badge
+            drawRect(Color.White, Offset(cx + w * 0.16f, h * 0.72f), Size(w * 0.16f, h * 0.045f))
+            drawCircle(gold, w * 0.035f, Offset(cx - w * 0.24f, h * 0.74f))
+            drawCircle(Color(0xFF92400E), w * 0.018f, Offset(cx - w * 0.24f, h * 0.74f))
+            // Kandhe ke sitare (vardi wale adhikari)
+            if (avatar.uniform) {
+                for (side in listOf(-1f, 1f)) {
+                    for (i in 0 until avatar.stars) {
+                        val sx = cx + side * w * (0.24f + i * 0.07f)
+                        val sy = h * 0.66f
+                        val star = Path()
+                        for (p in 0 until 10) {
+                            val ang = -PI / 2 + p * PI / 5
+                            val rad = if (p % 2 == 0) w * 0.028f else w * 0.013f
+                            val px = sx + (rad * cos(ang)).toFloat()
+                            val py = sy + (rad * sin(ang)).toFloat()
+                            if (p == 0) star.moveTo(px, py) else star.lineTo(px, py)
+                        }
+                        star.close()
+                        drawPath(star, gold)
+                    }
+                }
+            }
+            // Gardan aur chehra
+            drawRect(skin, Offset(cx - w * 0.07f, h * 0.50f), Size(w * 0.14f, h * 0.14f))
+            drawCircle(skin, w * 0.085f, Offset(cx - w * 0.20f, h * 0.40f))
+            drawCircle(skin, w * 0.085f, Offset(cx + w * 0.20f, h * 0.40f))
+            drawCircle(skin, w * 0.20f, Offset(cx, h * 0.38f))
+            // Baal ya police topi
+            if (avatar.uniform) {
+                drawArc(avatar.coat, 180f, 180f, true,
+                    Offset(cx - w * 0.21f, h * 0.10f), Size(w * 0.42f, h * 0.34f))
+                drawRect(avatar.coat, Offset(cx - w * 0.24f, h * 0.27f), Size(w * 0.48f, h * 0.045f))
+                drawCircle(gold, w * 0.035f, Offset(cx, h * 0.20f))
+            } else {
+                drawArc(hair, 180f, 180f, true,
+                    Offset(cx - w * 0.20f, h * 0.13f), Size(w * 0.40f, h * 0.32f))
+            }
+            // Aankhen, naak, muskurahat — "coming soon" wala ishara haath se
+            drawCircle(Color.White, w * 0.035f, Offset(cx - w * 0.075f, h * 0.39f))
+            drawCircle(Color.White, w * 0.035f, Offset(cx + w * 0.075f, h * 0.39f))
+            drawCircle(Color(0xFF241A14), w * 0.018f, Offset(cx - w * 0.075f, h * 0.39f))
+            drawCircle(Color(0xFF241A14), w * 0.018f, Offset(cx + w * 0.075f, h * 0.39f))
+            drawLine(Color(0xFFA96B42), Offset(cx, h * 0.41f), Offset(cx - w * 0.02f, h * 0.46f),
+                strokeWidth = w * 0.016f, cap = StrokeCap.Round)
+            drawArc(Color(0xFF7C3F2C), 20f, 140f, false,
+                Offset(cx - w * 0.08f, h * 0.42f), Size(w * 0.16f, h * 0.12f),
+                style = Stroke(width = w * 0.02f, cap = StrokeCap.Round))
+            // Utha hua haath (rukho, jald aa raha hai)
+            drawLine(avatar.coat, Offset(w * 0.80f, h * 0.78f), Offset(w * 0.88f, h * 0.52f),
+                strokeWidth = w * 0.11f, cap = StrokeCap.Round)
+            drawCircle(skin, w * 0.055f, Offset(w * 0.89f, h * 0.48f))
         }
     }
 }

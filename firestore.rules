@@ -124,6 +124,10 @@ service cloud.firestore {
              (!('age' in data) || data.age >= 18 ||
               ('guardianConsent' in data && data.guardianConsent == true)) &&
              (!('profileComplete' in data) || data.profileComplete is bool) &&
+             (!('branch' in data) || (data.branch is string && data.branch.size() <= 60)) &&
+             (!('professionalStatus' in data) || (data.professionalStatus is string && data.professionalStatus.size() <= 60)) &&
+             (!('careerGoal' in data) || (data.careerGoal is string && data.careerGoal.size() <= 120)) &&
+             (!('institute' in data) || (data.institute is string && data.institute.size() <= 120)) &&
              (!('photoData' in data) || (data.photoData is string && data.photoData.size() <= 90000)) &&
              isValidTrack(data.track) &&
              isValidSkillLevel(data.skillLevel) &&
@@ -573,7 +577,7 @@ service cloud.firestore {
                          'bookmarkedResourceIds', 'upvotedPostIds', 'createdAt', 'updatedAt'
                        ]) &&
                        incoming().keys().hasOnly([
-                         'userId', 'displayName', 'email', 'username', 'age', 'guardianConsent', 'profileComplete', 'photoData', 'track', 'skillLevel', 'dailyMinutes',
+                         'userId', 'displayName', 'email', 'username', 'age', 'guardianConsent', 'profileComplete', 'branch', 'professionalStatus', 'careerGoal', 'institute', 'photoData', 'track', 'skillLevel', 'dailyMinutes',
                          'xp', 'streakDays', 'completedTopicIds', 'solvedChallengeIds',
                          'bookmarkedResourceIds', 'upvotedPostIds', 'createdAt', 'updatedAt'
                        ]) &&
@@ -589,7 +593,7 @@ service cloud.firestore {
                        incoming().userId == existing().userId &&
                        incoming().createdAt == existing().createdAt &&
                        incoming().diff(existing()).affectedKeys().hasOnly([
-                         'displayName', 'email', 'username', 'age', 'guardianConsent', 'profileComplete', 'photoData', 'track', 'skillLevel', 'dailyMinutes',
+                         'displayName', 'email', 'username', 'age', 'guardianConsent', 'profileComplete', 'branch', 'professionalStatus', 'careerGoal', 'institute', 'photoData', 'track', 'skillLevel', 'dailyMinutes',
                          'xp', 'streakDays', 'completedTopicIds', 'solvedChallengeIds',
                          'bookmarkedResourceIds', 'upvotedPostIds', 'updatedAt'
                        ]);

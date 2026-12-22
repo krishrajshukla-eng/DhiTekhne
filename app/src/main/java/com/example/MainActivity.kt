@@ -38,6 +38,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.selection.selectable
@@ -59,6 +62,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -156,8 +160,10 @@ import com.example.data.firebase.signOutUser
 import com.example.data.model.UiState
 import com.example.ui.screens.AuthScreen
 import com.example.ui.screens.ProfileSetupScreen
-import com.example.ui.screens.pendingPersonalProfile
-import com.example.ui.screens.personalProfileDoneLocally
+import com.example.ui.screens.pendingPersonalProfileFull
+import com.example.ui.screens.PersonalProfile
+import com.example.ui.screens.savePendingPersonalProfile
+import com.example.data.catalog.BrandSlogans
 import com.example.ui.screens.savePersonalProfile
 import com.example.ui.screens.CareerHubScreen
 import com.example.ui.screens.LearnScreen
@@ -225,14 +231,14 @@ class MainActivity : ComponentActivity() {
             val themePrefs = remember { getSharedPreferences("df_settings", Context.MODE_PRIVATE) }
             val setLang: (String) -> Unit = { code ->
                 L10n.changeLang(code)
-                themePrefs.edit().putString("app_lang", code).apply()
+                themePrefs.edit().putString("app_lang", code).putBoolean("lang_chosen", true).apply()
             }
             var themeMode by rememberSaveable {
-                mutableStateOf(themePrefs.getString("theme_mode", "dark") ?: "dark")
-            } // dark | light | eye | system — pasand yaad rehti hai
+                mutableStateOf(themePrefs.getString("theme_mode", "light") ?: "light")
+            } // light (safed, default) | dark | eye | system — pasand ek baar save, har baar nahi poochhte
             val setThemeMode: (String) -> Unit = { mode ->
                 themeMode = mode
-                themePrefs.edit().putString("theme_mode", mode).apply()
+                themePrefs.edit().putString("theme_mode", mode).putBoolean("theme_chosen", true).apply()
             }
             val systemDark = isSystemInDarkTheme()
             val isDarkTheme = themeMode == "dark" || (themeMode == "system" && systemDark)
@@ -292,14 +298,32 @@ private fun AppNavigation(
         onDispose { Firebase.auth.removeAuthStateListener(listener) }
     }
 
-    var welcomeDone by rememberSaveable { mutableStateOf(false) }
+    val navContext = androidx.compose.ui.platform.LocalContext.current
+    val navPrefs = remember {
+        navContext.getSharedPreferences("df_settings", android.content.Context.MODE_PRIVATE)
+    }
+    // Har baar wahi chunne ko nahi: Welcome (bhasha + theme) sirf pehli
+    // baar. Ek baar Explore dabate hi pasand save — agli baar seedha
+    // login/app, bhasha/theme Profile se kabhi bhi badal sakte ho.
+    var welcomeDone by rememberSaveable {
+        mutableStateOf(navPrefs.getBoolean("welcome_done", false))
+    }
     if (!welcomeDone) {
-        // Welcome parda: swagat, Legend aur Explore. Login/captcha sirf ek login page par.
-        // Bhasha L10n se aati hai — yahan badalna poore app par laagu hota hai.
+        // Welcome parda: swagat, Legend, bhasha, theme aur Explore.
+        // Login/captcha sirf ek login page par.
         WelcomeScreen(
             lang = L10n.lang,
             onLangChange = onLangChange,
-            onStart = { welcomeDone = true }
+            themeMode = themeMode,
+            onThemeChange = onThemeChange,
+            onStart = {
+                navPrefs.edit()
+                    .putBoolean("welcome_done", true)
+                    .putBoolean("lang_chosen", true)
+                    .putBoolean("theme_chosen", true)
+                    .apply()
+                welcomeDone = true
+            }
         )
         return
     }
@@ -312,45 +336,59 @@ private fun AppNavigation(
         val gateContext = androidx.compose.ui.platform.LocalContext.current
         var profileState by remember(user.uid) { mutableStateOf("checking") }
         LaunchedEffect(user.uid) {
-            // Umar baar-baar mat maango: register/login ke turant baad
-            // auth listener pehle jaag sakta hai, jabki naam/umar abhi
-            // save ho hi rahi hoti hai. Thodi der dobara-dobara jaancho,
-            // phir hi profile page dikhao.
+            // Ek baar save, hamesha yaad: pehle phone ki save ki hui
+            // profile, phir account (Firestore) ki. Naam/umar/username
+            // dobara tabhi manga jayega jab sach me kahin save na ho.
+            val local = pendingPersonalProfileFull(gateContext, user.uid)
+            if (local?.isComplete == true) {
+                // Account me bhi pakka kar do (chup-chaap, user ko roke bina).
+                savePersonalProfile(gateContext, local) { }
+                profileState = "done"
+                return@LaunchedEffect
+            }
             var decided = false
-            for (attempt in 0 until 6) {
-                val pending = pendingPersonalProfile(gateContext, user.uid)
-                if (pending != null) {
-                    savePersonalProfile(gateContext, pending.first, pending.second) { profileState = "done" }
-                    decided = true
-                    break
-                }
-                if (personalProfileDoneLocally(gateContext, user.uid)) {
-                    profileState = "done"
-                    decided = true
-                    break
-                }
-                if (attempt == 2 || attempt == 5) {
-                    try {
-                        val snap = com.google.firebase.firestore.FirebaseFirestore.getInstance()
-                            .collection("users").document(user.uid).get().await()
-                        val age = snap.getLong("age") ?: 0L
-                        val name = snap.getString("displayName").orEmpty()
-                            .ifBlank { user.displayName.orEmpty() }
-                        if (snap.exists() && age in 5..120 && name.isNotBlank()) {
-                            // Account me umar pehle se hai (web/app kahin se bhi):
-                            // local me bhi yaad kar lo, dobara kabhi mat maango.
-                            savePersonalProfile(gateContext, name, age.toInt()) { profileState = "done" }
+            for (attempt in 0 until 8) {
+                try {
+                    val snap = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                        .collection("users").document(user.uid).get().await()
+                    val age = (snap.getLong("age") ?: 0L).toInt()
+                    val name = snap.getString("displayName").orEmpty()
+                        .ifBlank { user.displayName.orEmpty() }
+                    val username = snap.getString("username").orEmpty()
+                    if (snap.exists() && age in 5..120 && name.isNotBlank()) {
+                        // Account me pehle se save hai (web/app kahin se bhi):
+                        // phone me bhi yaad kar lo, dobara kabhi mat maango.
+                        val fromAccount = PersonalProfile(
+                            name = name,
+                            username = username.ifBlank { local?.username.orEmpty() },
+                            age = age,
+                            branch = snap.getString("branch").orEmpty()
+                                .ifBlank { local?.branch.orEmpty() },
+                            status = snap.getString("professionalStatus").orEmpty()
+                                .ifBlank { local?.status.orEmpty() },
+                            goal = snap.getString("careerGoal").orEmpty()
+                                .ifBlank { local?.goal.orEmpty() },
+                            institute = snap.getString("institute").orEmpty()
+                                .ifBlank { local?.institute.orEmpty() },
+                            guardianConsent = snap.getBoolean("guardianConsent") ?: false
+                        )
+                        savePendingPersonalProfile(gateContext, user.uid, fromAccount)
+                        if (fromAccount.isComplete) {
+                            profileState = "done"
                             decided = true
                             break
                         }
-                    } catch (e: Exception) {
-                        // Internet band ho to bhi umar dobara nahi maangenge:
-                        // local pending/done upar jaanch liya gaya hai.
+                        // Naam/umar save hai, sirf username/professional
+                        // details baki hain — setup par wahi bhare milenge.
+                        break
                     }
+                } catch (e: Exception) {
+                    // Internet band ho to thodi der phir jaancho; local
+                    // save upar jaanch liya gaya hai.
                 }
-                if (attempt < 5) kotlinx.coroutines.delay(600)
+                if (attempt < 7) kotlinx.coroutines.delay(700)
             }
-            if (!decided) profileState = "needed"
+            if (!decided && profileState == "checking") profileState = "needed"
         }
         if (profileState == "checking") {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -1228,13 +1266,26 @@ private fun DhiTekhneMainShell(
                             .testTag("profile_cover_banner"),
                         contentAlignment = Alignment.CenterEnd
                     ) {
-                        Text(
-                            text = "DhiTekhne",
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f),
-                            modifier = Modifier.padding(end = 18.dp)
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier.padding(end = 16.dp)
+                        ) {
+                            DtLogoMark(size = 46.dp)
+                            Column {
+                                Text(
+                                    text = "DhiTekhne",
+                                    style = MaterialTheme.typography.titleLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = androidx.compose.ui.graphics.Color.White
+                                )
+                                Text(
+                                    text = tr(BrandSlogans.accountLine),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.9f)
+                                )
+                            }
+                        }
                     }
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -1297,6 +1348,29 @@ private fun DhiTekhneMainShell(
                             if (userEmail.isNotBlank()) {
                                 Text(userEmail, style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                            }
+                            val savedProfile = androidx.compose.runtime.remember(currentUserId) {
+                                pendingPersonalProfileFull(context, currentUserId)
+                            }
+                            if (!savedProfile?.username.isNullOrBlank()) {
+                                Text(
+                                    "@" + savedProfile!!.username +
+                                        if (savedProfile.branch.isNotBlank()) " • " + tr(savedProfile.branch) else "",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    maxLines = 1,
+                                    modifier = Modifier.testTag("profile_username_line")
+                                )
+                            }
+                            if (!savedProfile?.status.isNullOrBlank()) {
+                                Text(
+                                    tr(savedProfile!!.status) +
+                                        if (savedProfile.institute.isNotBlank()) " • " + savedProfile.institute else "",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 2
+                                )
                             }
                             Text(
                                 tr("Photo badalne ke liye gol photo dabao."),
@@ -1742,19 +1816,23 @@ private fun DhiTekhneMainShell(
 
 @Composable
 private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
-    // 8 section ek line me; Help & Feedback is patti se hataya kyunki wo
-    // three-dot list me hai hi. Phone par patti left se slide hoti hai —
-    // beech me rakhne se pehle section screen se bahar kat jaate the.
-    // Help section khud three-dot/Plans se khulta hai.
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+    // Sab section ek patti me; Help & Feedback three-dot list me hai.
+    // Patti ungli se slide hoti hai aur chuna hua section apne aap
+    // screen par aa jata hai — koi section kata hua nahi rehta.
+    val tabs = MainTab.entries.filter { it != MainTab.HELP }
+    val listState = rememberLazyListState()
+    LaunchedEffect(currentTab) {
+        val index = tabs.indexOf(currentTab)
+        if (index >= 0) listState.animateScrollToItem(index)
+    }
+    LazyRow(
+        state = listState,
+        modifier = Modifier.fillMaxWidth().testTag("section_nav_row"),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        MainTab.entries.filter { it != MainTab.HELP }.forEach { tab ->
+        itemsIndexed(tabs, key = { _, tab -> tab.route }) { _, tab ->
             val selected = currentTab == tab
             // Video jaisi rang-birangi tile: har section ka apna rang,
             // chuna hua bhara hua, baaki halke rang par.

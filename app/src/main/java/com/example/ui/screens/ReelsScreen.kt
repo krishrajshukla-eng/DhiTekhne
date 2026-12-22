@@ -2,6 +2,12 @@ package com.example.ui.screens
 
 import com.example.ui.tr
 
+import android.content.Intent
+import android.media.AudioFormat
+import android.media.AudioManager
+import android.media.AudioTrack
+import android.net.Uri
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,7 +20,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -27,24 +35,40 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.data.catalog.BrandSlogans
+import com.example.data.catalog.ReelCard
 import com.example.data.catalog.ReelsCatalog
 import com.example.ui.components.AccentPill
-import com.example.ui.theme.TrackDaAccent
 import com.example.ui.theme.TrackDeAccent
-import com.example.ui.theme.TrackDsAccent
+import kotlin.math.PI
+import kotlin.math.sin
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
- * 30-second Reels: upar-neeche slide karo, har reel 30 second ki
- * jaankari hai (progress patti se samay dikhta hai). Sab original
- * likha hai — koi copy kiya video ya gaana nahi.
+ * 30-second Reels videography ke saath: har reel par animated scene
+ * (sooraj, baadal, pahadi, raasta, student dost) chalti hai, upar-neeche
+ * slide hota hai. Pehli reel DT ka apna slogan-gaana hai jo app me
+ * bajta hai. Asal app video bane to catalog ke videoUrl se khulega.
+ * Sab original hai — koi copy kiya video ya gaana nahi.
  */
 @Composable
 fun ReelsScreen(modifier: Modifier = Modifier) {
@@ -53,16 +77,18 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
     var secondsLeft by remember { mutableIntStateOf(30) }
     var paused by remember { mutableStateOf(false) }
 
-    LaunchedEffect(pagerState.currentPage, paused) {
+    LaunchedEffect(pagerState.currentPage) {
         secondsLeft = 30
-        if (!paused) {
-            while (secondsLeft > 0) {
-                kotlinx.coroutines.delay(1000)
-                secondsLeft--
+        while (secondsLeft > 0) {
+            if (!paused) {
+                delay(1000)
+                secondsLeft -= 1
+            } else {
+                delay(200)
             }
-            if (pagerState.currentPage < reels.lastIndex) {
-                pagerState.animateScrollToPage(pagerState.currentPage + 1)
-            }
+        }
+        if (pagerState.currentPage < reels.lastIndex) {
+            pagerState.animateScrollToPage(pagerState.currentPage + 1)
         }
     }
 
@@ -72,10 +98,10 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(tr("Reels — 30 second seekh"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(
-                    tr("Upar-neeche slide karo • Informative, Motivational, Industrial, GK, UPSC, SSC, Tricky, Incident"),
+                    tr(BrandSlogans.accountLine),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -94,60 +120,241 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
             state = pagerState,
             modifier = Modifier.fillMaxSize().testTag("reels_pager")
         ) { page ->
-            val reel = reels[page]
-            var showAnswer by remember(reel.id) { mutableStateOf(false) }
-            val colors = listOf(
-                listOf(Color(0xFF1D4ED8), Color(0xFF0EA5E9)),
-                listOf(Color(0xFF7C3AED), Color(0xFFDB2777)),
-                listOf(Color(0xFF065F46), Color(0xFF10B981)),
-                listOf(Color(0xFF9A3412), Color(0xFFF97316))
-            )[page % 4]
-            Box(
-                modifier = Modifier.fillMaxSize().padding(16.dp)
-                    .background(Brush.verticalGradient(colors), RoundedCornerShape(28.dp))
-                    .padding(24.dp)
+            ReelPage(
+                reel = reels[page],
+                page = page,
+                total = reels.size,
+                progress = 1f - secondsLeft / 30f,
+                isCurrent = pagerState.currentPage == page
+            )
+        }
+    }
+}
+
+@Composable
+private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isCurrent: Boolean) {
+    var showAnswer by remember(reel.id) { mutableStateOf(false) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var songJob by remember(reel.id) { mutableStateOf<Job?>(null) }
+    var songPlaying by remember(reel.id) { mutableStateOf(false) }
+    LaunchedEffect(isCurrent) {
+        if (!isCurrent && songPlaying) {
+            songJob?.cancel()
+            songPlaying = false
+        }
+    }
+    val colors = listOf(
+        listOf(Color(0xFF1D4ED8), Color(0xFF0EA5E9)),
+        listOf(Color(0xFF7C3AED), Color(0xFFDB2777)),
+        listOf(Color(0xFF065F46), Color(0xFF10B981)),
+        listOf(Color(0xFF9A3412), Color(0xFFF97316))
+    )[page % 4]
+    Box(
+        modifier = Modifier.fillMaxSize().padding(16.dp)
+            .background(Brush.verticalGradient(colors), RoundedCornerShape(28.dp))
+            .padding(20.dp)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    AccentPill(text = reel.category, accentColor = Color.White)
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text(reel.emoji, style = MaterialTheme.typography.displayMedium)
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Text(
-                        tr(reel.title),
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Text(tr(reel.body), style = MaterialTheme.typography.titleMedium, color = Color.White)
-                    Spacer(modifier = Modifier.height(20.dp))
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = Color.White.copy(alpha = 0.16f)
-                    ) {
-                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(tr(reel.question), style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold, color = Color.White)
-                            if (showAnswer) {
-                                Text(tr(reel.answer), style = MaterialTheme.typography.bodyLarge, color = Color.White)
-                            } else {
-                                Button(onClick = { showAnswer = true }, modifier = Modifier.testTag("reel_answer_${reel.id}")) {
-                                    Text(tr("Jawab dekho"))
+                AccentPill(text = reel.category, accentColor = Color.White)
+                Text(
+                    "${page + 1} / $total • 30s",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = Color.White.copy(alpha = 0.9f)
+                )
+            }
+            Box(
+                modifier = Modifier.fillMaxWidth().height(190.dp)
+                    .clip(RoundedCornerShape(20.dp))
+                    .testTag("reel_scene_" + reel.id)
+            ) {
+                ReelScene(progress = if (isCurrent) progress else 0f, emoji = reel.emoji)
+            }
+            Text(
+                tr(reel.title),
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                color = Color.White
+            )
+            Text(tr(reel.body), style = MaterialTheme.typography.titleMedium, color = Color.White)
+            if (reel.id == "r0") {
+                Button(
+                    onClick = {
+                        if (songPlaying) {
+                            songJob?.cancel()
+                            songPlaying = false
+                        } else {
+                            songPlaying = true
+                            songJob = scope.launch {
+                                try {
+                                    playSloganSong()
+                                } finally {
+                                    songPlaying = false
                                 }
                             }
                         }
-                    }
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text(
-                        "${page + 1} / ${reels.size} • 30s",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = Color.White.copy(alpha = 0.85f)
-                    )
+                    },
+                    modifier = Modifier.testTag("reel_slogan_song")
+                ) {
+                    Text(tr(if (songPlaying) "Gaana roko" else "🎵 Slogan song suno"))
                 }
             }
+            if (reel.videoUrl.isNotBlank()) {
+                Button(
+                    onClick = {
+                        runCatching {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, Uri.parse(reel.videoUrl))
+                            )
+                        }
+                    },
+                    modifier = Modifier.testTag("reel_video_" + reel.id)
+                ) {
+                    Text(tr("▶ Video dekho"))
+                }
+            }
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = Color.White.copy(alpha = 0.16f)
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        tr(reel.question), style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold, color = Color.White
+                    )
+                    if (showAnswer) {
+                        Text(tr(reel.answer), style = MaterialTheme.typography.bodyLarge, color = Color.White)
+                    } else {
+                        Button(
+                            onClick = { showAnswer = true },
+                            modifier = Modifier.testTag("reel_answer_" + reel.id)
+                        ) {
+                            Text(tr("Jawab dekho"))
+                        }
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.height(4.dp))
+        }
+    }
+}
+
+/** Animated scene: aasmaan, chalta sooraj/baadal, pahadi, raasta, student. */
+@Composable
+private fun ReelScene(progress: Float, emoji: String) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val w = size.width
+            val h = size.height
+            drawRect(
+                Brush.verticalGradient(listOf(Color(0xFFBAE6FD), Color(0xFFEFF6FF))),
+                size = Size(w, h)
+            )
+            val sunX = w * (0.12f + 0.76f * progress)
+            val sunY = h * (0.34f - 0.16f * sin(progress * PI).toFloat())
+            drawCircle(Color(0xFFFDE68A), w * 0.075f, Offset(sunX, sunY))
+            drawCircle(Color(0xFFF59E0B), w * 0.052f, Offset(sunX, sunY))
+            for (i in 0..2) {
+                val cloudX = ((w * (0.18f + i * 0.34f) + progress * w * 0.22f) % (w * 1.15f)) - w * 0.07f
+                val cloudY = h * (0.16f + i * 0.09f)
+                drawCircle(Color.White.copy(alpha = 0.92f), w * 0.055f, Offset(cloudX, cloudY))
+                drawCircle(Color.White.copy(alpha = 0.92f), w * 0.042f, Offset(cloudX + w * 0.055f, cloudY + h * 0.02f))
+                drawCircle(Color.White.copy(alpha = 0.92f), w * 0.04f, Offset(cloudX - w * 0.055f, cloudY + h * 0.02f))
+            }
+            val hill = Path().apply {
+                moveTo(0f, h * 0.78f)
+                quadraticBezierTo(w * 0.25f, h * 0.52f, w * 0.52f, h * 0.74f)
+                quadraticBezierTo(w * 0.78f, h * 0.56f, w, h * 0.76f)
+                lineTo(w, h)
+                lineTo(0f, h)
+                close()
+            }
+            drawPath(hill, Color(0xFF86EFAC))
+            val road = Path().apply {
+                moveTo(w * 0.42f, h)
+                quadraticBezierTo(w * 0.48f, h * 0.82f, w * 0.56f, h * 0.72f)
+                lineTo(w * 0.64f, h * 0.72f)
+                quadraticBezierTo(w * 0.58f, h * 0.84f, w * 0.62f, h)
+                close()
+            }
+            drawPath(road, Color(0xFF334155))
+            for (i in 0..3) {
+                val t = (progress * 2f + i * 0.25f) % 1f
+                drawLine(
+                    Color.White,
+                    Offset(w * (0.52f + 0.05f * t), h * (0.74f + 0.24f * t)),
+                    Offset(w * (0.52f + 0.05f * t), h * (0.78f + 0.24f * t)),
+                    strokeWidth = w * 0.012f, cap = StrokeCap.Round
+                )
+            }
+            val bob = sin(progress * PI * 8).toFloat() * h * 0.012f
+            fun student(cx: Float, shirt: Color, skin: Color, hair: Color) {
+                drawLine(shirt, Offset(cx, h * 0.70f + bob), Offset(cx, h * 0.84f + bob),
+                    strokeWidth = w * 0.055f, cap = StrokeCap.Round)
+                drawLine(Color(0xFF1E3A5F), Offset(cx, h * 0.84f + bob), Offset(cx - w * 0.035f, h * 0.96f),
+                    strokeWidth = w * 0.035f, cap = StrokeCap.Round)
+                drawLine(Color(0xFF1E3A5F), Offset(cx, h * 0.84f + bob), Offset(cx + w * 0.035f, h * 0.96f),
+                    strokeWidth = w * 0.035f, cap = StrokeCap.Round)
+                drawCircle(skin, w * 0.045f, Offset(cx, h * 0.63f + bob))
+                drawArc(hair, 180f, 180f, true,
+                    Offset(cx - w * 0.045f, h * 0.545f + bob), Size(w * 0.09f, h * 0.11f))
+            }
+            student(w * 0.34f, Color(0xFF0B4FD6), Color(0xFFC98A5E), Color(0xFF2D211B))
+            student(w * 0.72f, Color(0xFFF97316), Color(0xFFBD7F4F), Color(0xFF3A241A))
+        }
+        Text(
+            emoji,
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier.align(Alignment.TopEnd).padding(10.dp)
+        )
+        Text(
+            "DT",
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Black,
+            color = Color(0xFF0B4FD6),
+            modifier = Modifier.align(Alignment.BottomStart).padding(12.dp)
+        )
+    }
+}
+
+/** Apni dhun: har line ke liye ek sur, phone par hi banta hai. */
+private suspend fun playSloganSong() {
+    withContext(Dispatchers.IO) {
+        val sampleRate = 44100
+        val noteSeconds = 0.45
+        val samplesPerNote = (sampleRate * noteSeconds).toInt()
+        val notes = BrandSlogans.songNotesHz
+        val buffer = ShortArray(samplesPerNote * notes.size)
+        notes.forEachIndexed { index, freq ->
+            for (i in 0 until samplesPerNote) {
+                val t = i.toDouble() / sampleRate
+                val envelope = sin(PI * i / samplesPerNote)
+                val value = sin(2 * PI * freq * t) * envelope * 0.55 +
+                    sin(2 * PI * freq * 2 * t) * envelope * 0.15
+                buffer[index * samplesPerNote + i] = (value * Short.MAX_VALUE).toInt().toShort()
+            }
+        }
+        @Suppress("DEPRECATION")
+        val track = AudioTrack(
+            AudioManager.STREAM_MUSIC, sampleRate,
+            AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT,
+            buffer.size * 2, AudioTrack.MODE_STATIC
+        )
+        try {
+            track.write(buffer, 0, buffer.size)
+            track.play()
+            delay((noteSeconds * notes.size * 1000).toLong() + 150)
+        } finally {
+            runCatching { track.stop() }
+            track.release()
         }
     }
 }
