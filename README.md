@@ -9,7 +9,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Material 3](https://img.shields.io/badge/Design-Material%203-00B4D8)](https://m3.material.io/)
 [![Firebase](https://img.shields.io/badge/Backend-Firebase%20Firestore%20%2B%20AI%20Logic-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
 [![Support via UPI](https://img.shields.io/badge/Support-UPI%20Payments-00C853)](#support--upi-payments)
 
 > **DhiTekhne** is a full-stack Android & Web learning, coding, GATE preparation, interview evaluation, and open-research ecosystem crafted for **Data Scientists, Data Engineers, Data Analysts, and Engineering Students** across phones, foldables, tablets, and laptops.
@@ -25,7 +25,7 @@ Anyone, anywhere, anytime can open **DhiTekhne** directly in a browser or downlo
 | **Instant Web App + App Download Portal** *(No setup required)* | **[Launch DhiTekhne Web & Download Hub](https://dhitekhne.pages.dev/)** (primary website; GitHub Pages mirror bhi hai) | Android, iPhone, Windows, Mac, Linux |
 | **Download Android App (.apk)** | **[Latest release page kholo aur wahan APK asset par tap karo (about 6 MB)](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest)** | Android 7.0+ Phones & Tablets |
 | **All Releases** | **[GitHub Releases](https://github.com/krishrajshukla-eng/DhiTekhne/releases)** | Android 7.0+ Phones & Tablets |
-| **Web App Source (MIT)** | **[docs/index.html](docs/index.html)** + `docs/app.js` + `docs/app.css` | Any static host or GitHub Pages |
+| **Web App Source** | **[docs/index.html](docs/index.html)** + `docs/app.js` + `docs/app.css` | Any static host or GitHub Pages |
 
 ### Install the Android app
 
@@ -37,7 +37,7 @@ Anyone, anywhere, anytime can open **DhiTekhne** directly in a browser or downlo
 
 Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/krishrajshukla-eng)**.
 
-> **Open-source web workspace (`docs/`)**: MIT-licensed `index.html` + `app.js` + `app.css` with the Field Explorer (5 engineering problems), Coding Learning Library (15 resources), 100-problem DSA Practice tracker (saved in your browser), Pathway Builder, People & Perspective, Startup Opportunity Research starter, working Plans (Free/Premium/Pro via manual UPI activation), and **Wanda** — an AI helper with on-device DhiTekhne knowledge, optional online AI (free community endpoints or your own Gemini/Groq/OpenRouter key), and a **Competitors** tab.
+> **Web workspace (`docs/`)**: `index.html` + `app.js` + `app.css` with the Field Explorer (5 engineering problems), Coding Learning Library (15 resources), 100-problem DSA Practice tracker (saved in your browser), Pathway Builder, People & Perspective, Startup Opportunity Research starter, working Plans (Free/Premium/Pro via manual UPI activation), and **Wanda** — an AI helper with on-device DhiTekhne knowledge, optional online AI (free community endpoints or your own Gemini/Groq/OpenRouter key), and a **Competitors** tab.
 
 ---
 
@@ -281,6 +281,6 @@ check is a UX speed bump, not a security boundary.
 
 ## License
 
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+Copyright (c) 2026 Krish Raj Shukla. All rights reserved. This is proprietary software: copying, modifying, distributing, selling, or building another app from this code is not permitted without prior written permission — see the [LICENSE](LICENSE) file for details. Third-party libraries remain under their own licenses.
 
 Copyright (c) 2026 **Krish Raj Shukla** ([@krishrajshukla-eng](https://github.com/krishrajshukla-eng))
