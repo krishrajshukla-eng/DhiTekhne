@@ -4,6 +4,8 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
+- **Kalam photo bundle (v2.0.16 / web 2.0.21)**: Dr. A.P.J. Abdul Kalam ki photo (Government of India, GODL-India, credit ke saath) ab app aur website ke andar hi rakhi hai — bahar ke Wikimedia link par nirbhar nahi, isliye Welcome aur Legends me bina network ruke dikhegi. Pehle link load na hone par "AK" monogram dikh raha tha.
+
 - **Username har naam par atka sahi (v2.0.15 / web 2.0.20)**: pehla username pakka ho jata tha, phir profile save naye field (`profileComplete`) par purane publish hue Firestore rules se ruk jata tha — isliye har doosra naam bhi "liya hua" dikhta tha. Ab core save (naam/username/umar) purane rules par bhi chalta hai, naye field alag best-effort update me jate hain, account par pehle se pakka username khud bhara/effective hota hai, aur galti ka sandesh sach batata hai (liya hua vs save nahi hua). App + web dono.
 - **Practice slide upar tak**: Coding/GATE/Data Science tab sabse upar, header aur mastery card bhi slide ke andar — poora Practice page ungli se slide hota hai, upar kuch fixed nahi atakta.
 - **Reels save hamesha + Aryabhata photo**: reel Save karne par woh phone me hamesha ke liye save rehti hai (Saved tab), kal ki nayi 2 aane par bhi nahi jaati. Aryabhata Legends photo ka toota thumbnail link sahi kiya (app + web) — murti ki legal photo ab load hogi. Naya version v2.0.15 / web 2.0.20.
