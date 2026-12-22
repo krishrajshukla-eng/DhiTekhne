@@ -72,3 +72,25 @@ Enforce karna. Tab tak Firestore rules hi asal suraksha hain.
 4. **Google** se login karo.
 5. App me wahi account login karke dekho — ek hi account dono jagah.
 6. Galat password par Hindi sandesh aana chahiye, angrezi code nahi.
+
+## 7. Bill se bachav (owner ke console step, ek baar)
+
+2026-12-22 ki jaanch me repo me koi asal API key/password/private key nahi
+mili — sirf website wali public Firebase pehchan (`docs/firebase-config.js`)
+hai, jo har visitor ko dikhti hai aur password nahi hai. Phir bhi koi use
+copy karke doosri Google service me istemal na kare, isliye ye do kaam
+owner ko console me ek baar karne hain:
+
+1. **API key par pabandi:** Google Cloud Console > APIs & Services >
+   Credentials kholo, website wali Browser key chuno. Application
+   restriction me HTTP referrers chuno aur sirf apni website ke domain
+   jodo (`dhitekhne.pages.dev` aur `krishrajshukla-eng.github.io`). API
+   restriction me sirf wahi Firebase API rakho jo website use karti hai.
+   Save ke baad website par login ek baar jaanch lo.
+2. **Budget alert:** Project abhi muft Spark plan par hai, isliye Firebase
+   bill nahi bhejta — seema poori hone par service rukti hai. Kabhi Blaze
+   (paid) plan par jao to pehle Google Cloud Billing me chhota budget
+   alert lagao aur App Check enforce karo, tabhi upgrade karo.
+
+Repo me aage koi gupt cheez galti se na jaye, iske liye
+`npm run check:secrets` jaanch `npm test` ke saath chalti hai.
