@@ -2,7 +2,10 @@ package com.example.ui.screens
 
 import com.example.ui.tr
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -80,8 +84,8 @@ fun UpscScreen(modifier: Modifier = Modifier) {
     ) {
         item {
             SectionHeader(
-                title = "UPSC Civil Services",
-                subtitle = "🔒 Locked — Coming Soon • Collector, IPS, DSP, SSP, Divisional Commissioner"
+                title = "Civil Services & Recruitment",
+                subtitle = "UPSC, SSC, Banking, Income Tax — official source aur roadmap, News/Hackathon se alag section"
             )
         }
         item {
@@ -91,9 +95,9 @@ fun UpscScreen(modifier: Modifier = Modifier) {
                 color = TrackDeAccent.copy(alpha = 0.12f)
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(tr("Ye section jald aa raha hai"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(tr("Bharti ki asal jaankari sirf official site se"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(
-                        tr("Neeche 5 AI avatar hain — prerna ke liye, asal adhikariyon ki photo nahi. Taiyaari ka poora raasta (Prelims, Mains, Interview) yahin khulega."),
+                        tr("Neeche official recruitment source aur roadmap hai. 5 AI avatar prerna ke liye hain — asal adhikariyon ki photo nahi. Naukri ke naam par paisa maange to woh dhokha hai."),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -118,16 +122,47 @@ fun UpscScreen(modifier: Modifier = Modifier) {
                             AccentPill(text = "AI Avatar", accentColor = TrackDeAccent)
                         }
                         Text(tr(avatar.kaam), style = MaterialTheme.typography.bodyMedium)
-                        Text("🔒 " + tr("Coming Soon"), style = MaterialTheme.typography.labelLarge,
+                        Text(tr("Prerna avatar"), style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold, color = TrackDeAccent)
                     }
                 }
             }
         }
         item {
+            val context = LocalContext.current
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(tr("Official recruitment sources"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                listOf(
+                    "UPSC — Civil Services" to "https://upsc.gov.in",
+                    "SSC — CGL/CHSL/JE" to "https://ssc.gov.in",
+                    "IBPS — Bank PO/Clerk" to "https://www.ibps.in",
+                    "SBI Careers" to "https://sbi.co.in/web/careers",
+                    "RBI — Opportunities" to "https://opportunities.rbi.org.in",
+                    "Income Tax Department" to "https://incometaxindia.gov.in",
+                    "National Career Service (Govt Jobs)" to "https://www.ncs.gov.in"
+                ).forEach { (name, url) ->
+                    Surface(
+                        modifier = Modifier.fillMaxWidth().clickable {
+                            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+                        },
+                        shape = RoundedCornerShape(14.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow
+                    ) {
+                        Text(tr(name) + " ↗", modifier = Modifier.padding(14.dp),
+                            style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    }
+                }
+                Text(tr("Roadmap guide"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(tr("1) Ek lakshya chuno: UPSC / SSC / Banking. 2) Official syllabus aur pichhle paper dekho. 3) Roz quant/reasoning/English ya GS ki practice. 4) Hafte me mock test, galtiyon ki copy. 5) Interview/HR ke liye apni kahani taiyaar rakho. Form, tareekh aur fees sirf official site se pakki karo."),
+                    style = MaterialTheme.typography.bodyMedium)
+                Text(tr("Banking guide: IBPS/SBI/RBI ke official notification dekho, quant-reasoning speed banao, banking awareness (RBI, budget, yojana) roz padho. Career section me Banking & Govt Exams ka poora approach bhi hai."),
+                    style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        item {
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                tr("Tab tak Reels aur Practice me GK/UPSC sawal milte rahenge."),
+                tr("Roz ki trending khabar News me aur hackathon Hackathon section me alag milti hai."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

@@ -72,7 +72,15 @@ import kotlinx.coroutines.withContext
  */
 @Composable
 fun ReelsScreen(modifier: Modifier = Modifier) {
-    val reels = ReelsCatalog.reels
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("dhitekhne_reels", android.content.Context.MODE_PRIVATE) }
+    var savedIds by remember { mutableStateOf(prefs.getStringSet("saved_reel_ids", emptySet()) ?: emptySet()) }
+    var showSaved by remember { mutableStateOf(false) }
+    val daily = ReelsCatalog.dailyReels(
+        (System.currentTimeMillis() + java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis())) / 86400000L
+    )
+    // Save ki hui reel hamesha rahegi — kal ki nayi 2 aane par bhi Saved me milegi.
+    val reels = if (showSaved) ReelsCatalog.reels.filter { it.id in savedIds } else daily
     val pagerState = rememberPagerState(pageCount = { reels.size })
     var secondsLeft by remember { mutableIntStateOf(30) }
     var paused by remember { mutableStateOf(false) }
@@ -101,6 +109,11 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(tr("Reels — 30 second seekh"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(
+                    tr("Aaj ki 2 reels — kal nayi 2, ek baar me zyada nahi"),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
                     tr(BrandSlogans.accountLine),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -110,12 +123,30 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
                 Text(tr(if (paused) "Chalao" else "Roko"))
             }
         }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            OutlinedButton(onClick = { showSaved = false }, modifier = Modifier.testTag("reels_daily_tab")) {
+                Text(tr("Aaj ki 2"))
+            }
+            OutlinedButton(onClick = { showSaved = true }, modifier = Modifier.testTag("reels_saved_tab")) {
+                Text(tr("Saved — hamesha") + " (" + savedIds.size + ")")
+            }
+        }
         LinearProgressIndicator(
             progress = { secondsLeft / 30f },
             modifier = Modifier.fillMaxWidth().height(4.dp),
             color = TrackDeAccent,
             trackColor = MaterialTheme.colorScheme.surfaceVariant
         )
+        if (reels.isEmpty()) {
+            Text(
+                tr("Abhi koi reel save nahi hai. Reel par Save dabao — woh hamesha yahan rahegi."),
+                modifier = Modifier.padding(16.dp),
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
         VerticalPager(
             state = pagerState,
             modifier = Modifier.fillMaxSize().testTag("reels_pager")
@@ -125,14 +156,20 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
                 page = page,
                 total = reels.size,
                 progress = 1f - secondsLeft / 30f,
-                isCurrent = pagerState.currentPage == page
+                isCurrent = pagerState.currentPage == page,
+                saved = reels[page].id in savedIds,
+                onToggleSave = {
+                    val id = reels[page].id
+                    savedIds = if (id in savedIds) savedIds - id else savedIds + id
+                    prefs.edit().putStringSet("saved_reel_ids", savedIds).apply()
+                }
             )
         }
     }
 }
 
 @Composable
-private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isCurrent: Boolean) {
+private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isCurrent: Boolean, saved: Boolean = false, onToggleSave: () -> Unit = {}) {
     var showAnswer by remember(reel.id) { mutableStateOf(false) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -165,6 +202,9 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 AccentPill(text = reel.category, accentColor = Color.White)
+                OutlinedButton(onClick = onToggleSave, modifier = Modifier.testTag("reel_save_" + reel.id)) {
+                    Text(tr(if (saved) "★ Saved" else "☆ Save — hamesha"))
+                }
                 Text(
                     "${page + 1} / $total • 30s",
                     style = MaterialTheme.typography.labelLarge,
@@ -176,7 +216,7 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
                     .clip(RoundedCornerShape(20.dp))
                     .testTag("reel_scene_" + reel.id)
             ) {
-                ReelScene(progress = if (isCurrent) progress else 0f, emoji = reel.emoji)
+                ReelScene(progress = if (isCurrent) progress else 0f, emoji = reel.emoji, question = tr(reel.question))
             }
             Text(
                 tr(reel.title),
@@ -249,7 +289,7 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
 
 /** Animated scene: aasmaan, chalta sooraj/baadal, pahadi, raasta, student. */
 @Composable
-private fun ReelScene(progress: Float, emoji: String) {
+private fun ReelScene(progress: Float, emoji: String, question: String) {
     Box(modifier = Modifier.fillMaxSize()) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val w = size.width
@@ -308,7 +348,23 @@ private fun ReelScene(progress: Float, emoji: String) {
                     Offset(cx - w * 0.045f, h * 0.545f + bob), Size(w * 0.09f, h * 0.11f))
             }
             student(w * 0.34f, Color(0xFF0B4FD6), Color(0xFFC98A5E), Color(0xFF2D211B))
+            // Sawal poochhta character: ek haath upar uthaya hua.
+            drawLine(Color(0xFF0B4FD6), Offset(w * 0.34f, h * 0.72f + bob),
+                Offset(w * 0.43f, h * 0.52f + bob), strokeWidth = w * 0.035f, cap = StrokeCap.Round)
             student(w * 0.72f, Color(0xFFF97316), Color(0xFFBD7F4F), Color(0xFF3A241A))
+        }
+        Surface(
+            shape = RoundedCornerShape(14.dp),
+            color = Color.White.copy(alpha = 0.94f),
+            modifier = Modifier.align(Alignment.TopStart).padding(10.dp).fillMaxWidth(0.72f)
+        ) {
+            Text(
+                "❓ " + question,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF0A1F44),
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+            )
         }
         Text(
             emoji,

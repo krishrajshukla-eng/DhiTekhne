@@ -54,4 +54,16 @@ object ReelsCatalog {
             "2, 6, 12, 20, 30… aage kya? Antar dekho: 4, 6, 8, 10… har baar 2 badh raha hai.",
             "Agla number?", "42 (30 + 12).")
     )
+
+    /**
+     * Roz sirf 2 reels — ek baar me zyada nahi. Tarih se chunav badalta hai,
+     * isliye kal nayi 2 aayengi; jaankari jaanchi hui/genuine hi rakhi hai,
+     * koi nakli daava ya copy kiya video nahi.
+     */
+    fun dailyReels(epochDay: Long): List<ReelCard> {
+        val pool = reels.drop(1) // slogan song alag pehchan hai, roz ki 2 seekh-reel ghumti hain
+        if (pool.size <= 2) return pool
+        val start = ((epochDay % pool.size) + pool.size).toInt() % pool.size
+        return listOf(pool[start], pool[(start + 1) % pool.size])
+    }
 }

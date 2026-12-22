@@ -964,6 +964,15 @@ private fun AiHelperSection(openUrl: (String) -> Unit) {
 private data class NewsItem(val category: String, val source: String, val title: String, val url: String, val date: String)
 
 private val NEWS_FEEDS = listOf(
+    Triple("Trending", "Google News India", "https://news.google.com/rss/search?q=India+trending+students+jobs&hl=en-IN&gl=IN&ceid=IN:en"),
+    Triple("SSC", "Google News SSC", "https://news.google.com/rss/search?q=SSC+exam+recruitment+India&hl=en-IN&gl=IN&ceid=IN:en"),
+    Triple("UPSC", "Google News UPSC", "https://news.google.com/rss/search?q=UPSC+civil+services+exam&hl=en-IN&gl=IN&ceid=IN:en"),
+    Triple("Interview", "Google News Interview", "https://news.google.com/rss/search?q=job+interview+tips+India&hl=en-IN&gl=IN&ceid=IN:en"),
+    Triple("DSA", "Google News DSA", "https://news.google.com/rss/search?q=data+structures+algorithms+coding+interview&hl=en-IN&gl=IN&ceid=IN:en"),
+    Triple("Govt Jobs", "Google News Govt Jobs", "https://news.google.com/rss/search?q=government+jobs+recruitment+India&hl=en-IN&gl=IN&ceid=IN:en"),
+    Triple("Income Tax", "Google News Income Tax", "https://news.google.com/rss/search?q=income+tax+India+update&hl=en-IN&gl=IN&ceid=IN:en"),
+    Triple("HR", "Google News HR", "https://news.google.com/rss/search?q=HR+hiring+recruitment+India&hl=en-IN&gl=IN&ceid=IN:en"),
+    Triple("Banking", "Google News Banking", "https://news.google.com/rss/search?q=banking+exam+IBPS+SBI+recruitment&hl=en-IN&gl=IN&ceid=IN:en"),
     Triple("AI Launch", "Gadgets 360", "https://feeds.feedburner.com/gadgets360-latest"),
     Triple("AI Launch", "Google AI Blog", "https://blog.google/technology/ai/rss/"),
     Triple("Trading", "Economic Times Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"),
@@ -1091,7 +1100,7 @@ private fun LiveNewsSection(openUrl: (String) -> Unit) {
     var category by remember { mutableStateOf("Sab") }
     var page by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) { news = fetchNews() }
-    val categories = listOf("Sab", "AI Launch", "Trading", "Business", "Technology", "Engineering", "Finance")
+    val categories = listOf("Sab", "Trending", "SSC", "UPSC", "Interview", "DSA", "Engineering", "Govt Jobs", "Income Tax", "HR", "Banking", "AI Launch", "Trading", "Business", "Technology", "Finance")
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(categories) { cat ->
@@ -1129,8 +1138,20 @@ private fun LiveNewsSection(openUrl: (String) -> Unit) {
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text("📺 " + item.source, style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.Color.White, maxLines = 1)
+                            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                                Surface(shape = RoundedCornerShape(6.dp), color = androidx.compose.ui.graphics.Color.White) {
+                                    Text(
+                                        item.source.split(Regex("\\s+")).filter { it.isNotBlank() }.take(2)
+                                            .mapNotNull { it.firstOrNull()?.uppercaseChar() }.joinToString(""),
+                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold, color = TrackDeAccent, maxLines = 1
+                                    )
+                                }
+                                Spacer(Modifier.width(8.dp))
+                                Text(item.source, style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.Color.White, maxLines = 1)
+                            }
                             Text(tr(item.category), style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.Color.White)
                         }

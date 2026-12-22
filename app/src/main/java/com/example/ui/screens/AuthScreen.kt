@@ -730,31 +730,44 @@ fun personalProfileDoneLocally(context: android.content.Context, uid: String): B
  * usernames/{username} aur user_usernames/{uid} ek transaction me.
  * Pehle se apna ho to safal; kisi aur ka ho to asafal.
  */
-fun claimUsername(uid: String, username: String, onResult: (Boolean) -> Unit) {
-    if (!username.matches(Regex("^[a-z0-9_]{3,20}$"))) { onResult(false); return }
+class UsernameTakenException : IllegalStateException("username-taken")
+
+/**
+ * Result: (effective username, taken-by-someone-else).
+ * Account par pehle se ek username pakka ho to wahi effective hai —
+ * user doosra naam likh kar atakta nahi, wahi purana chal jata hai.
+ * (Pehle profile save rukne par pehla username pakka ho jata tha aur
+ * har doosra naam "liya hua" dikhta tha — yahi woh jaal tha.)
+ */
+fun claimUsername(uid: String, username: String, onResult: (String?, Boolean) -> Unit) {
+    if (!username.matches(Regex("^[a-z0-9_]{3,20}$"))) { onResult(null, false); return }
     val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
     val usernameRef = db.collection("usernames").document(username)
     val mineRef = db.collection("user_usernames").document(uid)
     db.runTransaction { tx ->
         val mine = tx.get(mineRef)
-        if (mine.exists()) {
-            if (mine.getString("username") == username) true
-            else throw IllegalStateException("username-already-set")
+        val existing = mine.getString("username").orEmpty()
+        if (mine.exists() && existing.isNotBlank()) {
+            existing
         } else {
             val taken = tx.get(usernameRef)
-            if (taken.exists()) throw IllegalStateException("username-taken")
-            tx.set(usernameRef, mapOf(
-                "uid" to uid,
-                "createdAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
-            ))
+            if (taken.exists() && taken.getString("uid") != uid) throw UsernameTakenException()
+            if (!taken.exists()) {
+                tx.set(usernameRef, mapOf(
+                    "uid" to uid,
+                    "createdAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+                ))
+            }
+            // Apna username doc hai par account record nahi (aadha save):
+            // record jod kar theek karo, user ko phir se naam na maango.
             tx.set(mineRef, mapOf(
                 "username" to username,
                 "createdAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
             ))
-            true
+            username
         }
-    }.addOnSuccessListener { onResult(true) }
-        .addOnFailureListener { onResult(false) }
+    }.addOnSuccessListener { effective -> onResult(effective, false) }
+        .addOnFailureListener { e -> onResult(null, e is UsernameTakenException) }
 }
 
 /**
@@ -768,10 +781,10 @@ fun claimUsername(uid: String, username: String, onResult: (Boolean) -> Unit) {
 fun savePersonalProfile(
     context: android.content.Context,
     profile: PersonalProfile,
-    onDone: (Boolean) -> Unit
+    onDone: (Boolean, Boolean) -> Unit
 ) {
     val user = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser
-    if (user == null) { onDone(false); return }
+    if (user == null) { onDone(false, false); return }
     val consent = profile.guardianConsent || pendingGuardianConsent(context, user.uid)
     val full = profile.copy(guardianConsent = consent)
     savePendingPersonalProfile(context, user.uid, full)
@@ -779,18 +792,24 @@ fun savePersonalProfile(
         com.google.firebase.auth.UserProfileChangeRequest.Builder()
             .setDisplayName(full.name).build()
     )
-    claimUsername(user.uid, full.username) { claimed ->
-        if (!claimed) { onDone(false); return@claimUsername }
+    claimUsername(user.uid, full.username) { effectiveUsername, taken ->
+        if (effectiveUsername.isNullOrBlank()) { onDone(false, taken); return@claimUsername }
+        val saved = full.copy(username = effectiveUsername)
+        savePendingPersonalProfile(context, user.uid, saved)
         val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
         val ref = db.collection("users").document(user.uid)
         ref.get().addOnSuccessListener { snap ->
+            // Core save me sirf woh field jo purane (publish hue) rules
+            // bhi mante hain. profileComplete/professional details naye
+            // field hain — wo alag best-effort update me jate hain, warna
+            // rules publish na hue ho to poora save ruk jata tha aur
+            // har username "liya hua" lagta tha.
             val core = mapOf(
-                "displayName" to full.name,
+                "displayName" to saved.name.take(80),
                 "email" to (user.email ?: "").take(120),
-                "username" to full.username,
-                "age" to full.age.toLong(),
+                "username" to saved.username,
+                "age" to saved.age.toLong(),
                 "guardianConsent" to consent,
-                "profileComplete" to true,
                 "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
             )
             val coreTask = if (snap.exists()) {
@@ -811,17 +830,32 @@ fun savePersonalProfile(
                 ))
             }
             coreTask.addOnCompleteListener { coreResult ->
+                if (!coreResult.isSuccessful && snap.exists()) {
+                    // Ek aur koshish bina email field ke (token email se
+                    // mel na khaye to bhi naam/username/umar save ho).
+                    ref.update(mapOf(
+                        "displayName" to saved.name.take(80),
+                        "username" to saved.username,
+                        "age" to saved.age.toLong(),
+                        "guardianConsent" to consent,
+                        "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+                    )).addOnCompleteListener { retry ->
+                        onDone(retry.isSuccessful, false)
+                    }
+                    return@addOnCompleteListener
+                }
                 // Professional details: naye rules ke baad account me,
                 // tab tak phone me save hain hi — user atakta nahi.
                 ref.update(mapOf(
-                    "branch" to full.branch.take(60),
-                    "professionalStatus" to full.status.take(60),
-                    "careerGoal" to full.goal.take(120),
-                    "institute" to full.institute.take(120),
+                    "profileComplete" to true,
+                    "branch" to saved.branch.take(60),
+                    "professionalStatus" to saved.status.take(60),
+                    "careerGoal" to saved.goal.take(120),
+                    "institute" to saved.institute.take(120),
                     "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
-                )).addOnCompleteListener { onDone(coreResult.isSuccessful) }
+                )).addOnCompleteListener { onDone(coreResult.isSuccessful, false) }
             }
-        }.addOnFailureListener { onDone(false) }
+        }.addOnFailureListener { onDone(false, false) }
     }
 }
 
@@ -851,13 +885,13 @@ fun savePersonalProfile(
         if (user != null) savePendingPersonalProfile(context, user.uid, profile)
         onDone()
     } else {
-        savePersonalProfile(context, profile) { onDone() }
+        savePersonalProfile(context, profile) { _, _ -> onDone() }
     }
 }
 
 val PROFILE_BRANCHES = listOf(
-    "CSE / IT", "Data Science / AI", "ECE", "Electrical", "Mechanical",
-    "Civil", "Chemical", "Biotech", "Other"
+    "CSE / IT", "AIML (AI & ML)", "AIFS", "Data Science / AI", "ECE",
+    "Electrical", "Mechanical", "Civil", "Chemical", "Biotech", "Other"
 )
 val PROFILE_STATUSES = listOf(
     "Student", "Working professional", "Job seeker", "Exam aspirant", "Other"
@@ -887,6 +921,19 @@ fun ProfileSetupScreen(initialName: String, onDone: () -> Unit) {
     var guardianConsent by remember { mutableStateOf(pending?.guardianConsent ?: false) }
     var saving by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    // Account par pehle se pakka username ho to wahi bhara dikhao —
+    // doosra naam likhne par bhi wahi chalega, user atkega nahi.
+    LaunchedEffect(Unit) {
+        val uid = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid
+        if (uid != null) {
+            com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                .collection("user_usernames").document(uid).get()
+                .addOnSuccessListener { snap ->
+                    val claimed = snap.getString("username").orEmpty()
+                    if (claimed.isNotBlank()) username = claimed
+                }
+        }
+    }
     Box(
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(24.dp),
         contentAlignment = Alignment.Center
@@ -951,10 +998,13 @@ fun ProfileSetupScreen(initialName: String, onDone: () -> Unit) {
                                 branch = branch, status = status, goal = goal.trim(),
                                 institute = institute.trim(), guardianConsent = guardianConsent
                             )
-                            savePersonalProfile(context, profile) { ok ->
+                            savePersonalProfile(context, profile) { ok, taken ->
                                 saving = false
                                 if (ok) onDone()
-                                else error = "Ye username liya hua hai ya save nahi hua. Doosra username chun kar phir koshish karo — naam aur umar save ho chuke hain, dobara nahi bharna padega."
+                                else error = if (taken)
+                                    "Ye username kisi aur ne liya hua hai. Doosra username chun kar phir koshish karo — naam aur umar save ho chuke hain, dobara nahi bharna padega."
+                                else
+                                    "Save nahi ho paya — internet jaanch karke phir Save dabao. Naam, umar aur details phone me save hain, dobara nahi bharna padega."
                             }
                         }
                     }
