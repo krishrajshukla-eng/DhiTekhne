@@ -5,6 +5,7 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 ## [Unreleased]
 
 - **Sab Legends photo bundle (v2.0.16 / web 2.0.21)**: jinki pakki legal photo hai un sab 24 Legends (Kalam ji samet, credit/license/source ke saath) ki photo ab app aur website ke andar hi rakhi hai — bahar ke Wikimedia link par nirbhar nahi, isliye Welcome aur Legends me bina network ruke dikhegi. Pehle link load na hone par "AK" jaisa monogram dikh raha tha. Jinki legal photo pakki nahi mili unka imaandaar monogram + kaaran rehta hai.
+- **Reels ladka-ladki awaaz + 4 nayi reel**: har reel par awaaz sunne ka button — baari-baari ladka/ladki awaaz (phone ki apni TTS, muft), bhasha chuni hui bhasha me. 4 nayi genuine reel jodi: GPS, percentage chaal, Article 21, STAR interview.
 - **Reels bhasha poori**: English chuna to Reels poori English (title, body, sawal, jawab, Save, gaana), भाषा chuni to poori Hindi — beech me Hinglish nahi bachega.
 - **Refreshment upar professional hero**: section ke upar hi Kalam, Ramanujan, Aryabhata aur Marie Curie ki bundle photo ke saath saaf professional maksad — app aur web dono par.
 - **Reels Save glitch sahi**: Saved tab me reel unsave karne ya tab badalne par pager purane page par atka/crash jaisa glitch hota tha — ab pager tab ke hisaab se naye sire se khulta hai, page seema ke andar rehta hai, aur Save turant pakka save (commit) hota hai, app band ho jaye tab bhi nahi udta.

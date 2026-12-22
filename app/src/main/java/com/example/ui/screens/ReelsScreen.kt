@@ -7,6 +7,7 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
 import android.net.Uri
+import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +31,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -53,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.catalog.BrandSlogans
 import com.example.data.catalog.ReelCard
 import com.example.data.catalog.ReelsCatalog
+import com.example.ui.L10n
 import com.example.ui.components.AccentPill
 import com.example.ui.theme.TrackDeAccent
 import kotlin.math.PI
@@ -188,6 +191,23 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
             songPlaying = false
         }
     }
+    // Ladka-ladki awaaz: baari-baari, phone ki apni muft TTS awaaz.
+    val girlVoice = (reel.id.removePrefix("r").toIntOrNull() ?: 0) % 2 == 1
+    var speaking by remember(reel.id) { mutableStateOf(false) }
+    var tts by remember(reel.id) { mutableStateOf<TextToSpeech?>(null) }
+    DisposableEffect(reel.id) {
+        onDispose {
+            tts?.stop()
+            tts?.shutdown()
+            tts = null
+        }
+    }
+    LaunchedEffect(isCurrent) {
+        if (!isCurrent && speaking) {
+            tts?.stop()
+            speaking = false
+        }
+    }
     val colors = listOf(
         listOf(Color(0xFF1D4ED8), Color(0xFF0EA5E9)),
         listOf(Color(0xFF7C3AED), Color(0xFFDB2777)),
@@ -232,6 +252,34 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
                 color = Color.White
             )
             Text(tr(reel.body), style = MaterialTheme.typography.titleMedium, color = Color.White)
+            OutlinedButton(
+                onClick = {
+                    if (speaking) {
+                        tts?.stop()
+                        speaking = false
+                    } else {
+                        val text = tr(reel.title) + ". " + tr(reel.body) + " " + tr(reel.question)
+                        val existing = tts
+                        if (existing != null) {
+                            existing.language = if (L10n.lang == "english") java.util.Locale("en", "IN") else java.util.Locale("hi", "IN")
+                            existing.setPitch(if (girlVoice) 1.25f else 0.85f)
+                            existing.speak(text, TextToSpeech.QUEUE_FLUSH, null, "reel-" + reel.id)
+                        } else {
+                            tts = TextToSpeech(context) { status ->
+                                if (status == TextToSpeech.SUCCESS) {
+                                    tts?.language = if (L10n.lang == "english") java.util.Locale("en", "IN") else java.util.Locale("hi", "IN")
+                                    tts?.setPitch(if (girlVoice) 1.25f else 0.85f)
+                                    tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "reel-" + reel.id)
+                                }
+                            }
+                        }
+                        speaking = true
+                    }
+                },
+                modifier = Modifier.testTag("reel_voice_" + reel.id)
+            ) {
+                Text(tr(if (speaking) "⏹ Awaaz roko" else if (girlVoice) "🔊 Ladki awaaz suno" else "🔊 Ladka awaaz suno"))
+            }
             if (reel.id == "r0") {
                 Button(
                     onClick = {
