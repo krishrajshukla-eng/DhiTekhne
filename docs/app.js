@@ -5042,38 +5042,24 @@
         return (part === "morning" ? "Good morning" : part === "afternoon" ? "Good afternoon" : "Good evening") + ", " + who + ". Aapka swagat hai DhiTekhne me — jahan roz ki chhoti mehnat career me dhalti hai. Aaiye, aaj ka pehla kadam lete hain.";
       }
       function avatarMessage(mins, lang, name) {
-        var who = name ? name : (lang === "hindi" ? "दोस्त" : "friend");
-        var interesting = {
-          hinglish: [
-            who + ", rukna nahi hai — aapko bahut aage jaana hai. Bas aaj ka kaam imaandari se poora kijiye.",
-            "Ek chhota kadam aaj, kal bada result, " + who + ". Lage rahiye, hum saath hain.",
-            "Galti ho gayi to ghabraiye mat, " + who + ". Galti hi batati hai ki seekhna kahan hai.",
-            "Phone thodi der side me rakhiye, " + who + ", aur ek hi cheez par dhyaan dijiye. Aap kar sakte hain.",
-            "Bade log bhi roz thoda-thoda karke bane the, " + who + ". Aaj aapki baari hai."
-          ],
-          hindi: [
-            who + ", रुकना नहीं है — आपको बहुत आगे जाना है। बस आज का काम ईमानदारी से पूरा कीजिए।",
-            "आज का एक छोटा कदम, कल का बड़ा परिणाम, " + who + "। लगे रहिए, हम साथ हैं।",
-            "गलती हो गई तो घबराइए मत, " + who + "। गलती ही बताती है कि सीखना कहाँ है।",
-            "फ़ोन थोड़ी देर किनारे रखिए, " + who + ", और एक ही चीज़ पर ध्यान दीजिए। आप कर सकते हैं।",
-            "महान लोग भी रोज़ थोड़ा-थोड़ा करके बने थे, " + who + "। आज आपकी बारी है।"
-          ],
-          english: [
-            who + ", please do not stop — you have a long way to go. Just finish today's work honestly.",
-            "One small step today, a big result tomorrow, " + who + ". Keep going, we are with you.",
-            "If you made a mistake, do not worry, " + who + ". A mistake shows you exactly what to learn next.",
-            "Please keep the phone aside for a while, " + who + ", and focus on one thing. You can do it.",
-            "Great people were built a little every day, " + who + ". Today is your turn."
-          ]
-        };
-        if (mins >= 120) return lang === "english" ? "🔥 Two hours of honest work, " + who + ". You are in full flow today — keep going like this, your development will surely grow." : lang === "hindi" ? "🔥 दो घंटे की ईमानदार मेहनत, " + who + "। आज आप पूरी लगन में हैं — ऐसे ही काम करते रहिए, आपकी तरक्की ज़रूर होगी।" : "🔥 Do ghante ki imaandaar mehnat, " + who + ". Aaj aap poori lagan me hain — aise hi kaam karte rahiye, aapki tarakki zaroor hogi.";
-        if (mins >= 60) return lang === "english" ? "💪 One hour done, " + who + ". Please do not stop now — you have a long way to go, and you are on the right path." : lang === "hindi" ? "💪 एक घंटा पूरा हुआ, " + who + "। अब रुकिए मत — आपको बहुत आगे जाना है, और आप सही रास्ते पर हैं।" : "💪 Ek ghanta poora hua, " + who + ". Ab rukiye mat — aapko bahut aage jaana hai, aur aap sahi raaste par hain.";
-        if (mins >= 45) return lang === "english" ? "☕ Forty-five minutes done, " + who + ". Please have a cup of tea, rest your eyes, and then come back fresh." : lang === "hindi" ? "☕ पैंतालीस मिनट पूरे हुए, " + who + "। कृपया एक कप चाय पीजिए, आँखों को आराम दीजिए, फिर तरोताज़ा होकर लौटिए।" : "☕ Paintaalees minute poore hue, " + who + ". Kripya ek cup chai peejiye, aankhon ko aaram deejiye, phir taaza hokar lautiye.";
-        if (mins >= 10) {
-          var list = interesting[lang] || interesting.hinglish;
-          return list[Math.floor(mins / 10) % list.length];
-        }
-        return timeGreeting(lang, who);
+        /* Chatkaare greetings (app ke SpecialGreetings jaisi hi):
+           aate hi samay ke hisaab se swagat, phir har 15 minute par
+           naya hausla, 1 ghante par "lage raho malik, achha karoge",
+           2 ghante par "aaj to mood me hi ho, dhoom macha doge" —
+           chuni bhasha me, naam ke saath, user special feel kare. */
+        var who = (name || "").trim().split(" ")[0] || (lang === "hindi" ? "दोस्त" : lang === "english" ? "friend" : "dost");
+        var h = new Date().getHours();
+        var part = h < 5 ? "night" : h < 12 ? "morning" : h < 17 ? "afternoon" : h < 21 ? "evening" : "night";
+        if (mins >= 180) return lang === "english" ? "🌟 Three hours, " + who + "! Champions are made like this. Take a short break, stretch, drink water — then one more small step." : lang === "hindi" ? "🌟 तीन घंटे, " + who + "! चैंपियन ऐसे ही बनते हैं। थोड़ा विश्राम करो, पानी पियो — फिर एक छोटा कदम और।" : "🌟 Teen ghante, " + who + "! Champion aise hi bante hain. Thoda aaram karo, paani piyo — phir ek chhota kadam aur.";
+        if (mins >= 120) return lang === "english" ? "🔥 Two hours already, " + who + " — you are in full mood today, you are going to rock it! Dhoom macha doge!" : lang === "hindi" ? "🔥 दो घंटे हो गए, " + who + " — आज तो तुम पूरे मूड में हो, धूम मचा दोगे!" : "🔥 Do ghante ho gaye, " + who + " — aaj to mood me hi ho, dhoom macha doge!";
+        if (mins >= 90) return lang === "english" ? "☕ Ninety minutes of focus, " + who + ". A cup of tea, rest your eyes — the next half hour is yours." : lang === "hindi" ? "☕ नब्बे मिनट का ध्यान, " + who + "। एक कप चाय, आँखों को आराम — अगला आधा घंटा तुम्हारा है।" : "☕ Nabbe minute ka focus, " + who + ". Ek cup chai, aankhon ko aaram — agla aadha ghanta tumhara hai.";
+        if (mins >= 60) return lang === "english" ? "💪 One hour done, " + who + " — keep going, boss, you will do great! Lage raho malik, achha karoge!" : lang === "hindi" ? "💪 एक घंटा पूरा, " + who + " — लगे रहो मालिक, अच्छा करोगे!" : "💪 Ek ghanta poora, " + who + " — lage raho malik, achha karoge!";
+        if (mins >= 45) return lang === "english" ? "⭐ Forty-five minutes, " + who + "! The rhythm is set — one topic, full heart, no stopping." : lang === "hindi" ? "⭐ पैंतालीस मिनट, " + who + "! लय बन गई है — एक विषय, पूरा मन, रुकना नहीं।" : "⭐ Paintaalees minute, " + who + "! Lay ban gayi hai — ek topic, poora mann, rukna nahi.";
+        if (mins >= 30) return lang === "english" ? "✨ Half an hour in, " + who + " — this is how toppers are quietly made. Proud of you." : lang === "hindi" ? "✨ आधा घंटा हो गया, " + who + " — टॉपर चुपचाप ऐसे ही बनते हैं। तुम पर गर्व है।" : "✨ Aadha ghanta ho gaya, " + who + " — topper chupchaap aise hi bante hain. Tum par garv hai.";
+        if (mins >= 15) return lang === "english" ? "🚀 Fifteen minutes and already flying, " + who + "! Small steps daily, big name one day." : lang === "hindi" ? "🚀 पंद्रह मिनट और उड़ान शुरू, " + who + "! रोज़ छोटे कदम, एक दिन बड़ा नाम।" : "🚀 Pandrah minute aur udaan shuru, " + who + "! Roz chhote kadam, ek din bada naam.";
+        if (lang === "english") return part === "morning" ? "☀️ Arre wah, " + who + "! Here so early in the morning — today something big will happen. Keep the tea ready and begin!" : part === "afternoon" ? "🌤️ Welcome, " + who + "! The afternoon is yours — one honest step now, and the day is won." : part === "evening" ? "🌆 Good evening, " + who + "! You came, and DT lit up. Let us make this evening count." : "🌙 Still awake, " + who + "? Night owls build empires quietly. One small step, then rest well.";
+        if (lang === "hindi") return part === "morning" ? "☀️ अरे वाह, " + who + "! सुबह-सुबह हाज़िर — आज कुछ बड़ा होगा। चाय रखो और शुरू करो!" : part === "afternoon" ? "🌤️ स्वागत है, " + who + "! दोपहर तुम्हारी है — अभी एक ईमानदार कदम, और दिन तुम्हारा।" : part === "evening" ? "🌆 शुभ संध्या, " + who + "! तुम आए और DT में रोशनी हो गई। इस शाम को काम की बनाते हैं।" : "🌙 अभी जाग रहे हो, " + who + "? रात के मुसाफ़िर चुपचाप साम्राज्य बनाते हैं। एक छोटा कदम, फिर अच्छे से आराम।";
+        return part === "morning" ? "☀️ Arre wah, " + who + "! Subah-subah haazir — aaj kuch bada hoga. Chai rakho aur shuru karo!" : part === "afternoon" ? "🌤️ Swagat hai, " + who + "! Dopahar tumhari hai — abhi ek imaandaar kadam, aur din tumhara." : part === "evening" ? "🌆 Good evening, " + who + "! Tum aaye aur DT me roshni ho gayi. Is shaam ko kaam ki banate hain." : "🌙 Abhi jaag rahe ho, " + who + "? Raat ke musaafir chupchaap saamraajya banate hain. Ek chhota kadam, phir achhe se aaram.";
       }
       function initTimeGreeting() {
         var start = Date.now();
@@ -5095,7 +5081,7 @@
           var mins = Math.floor((Date.now() - start) / 60000);
           var lang = "hinglish", name = "";
           try { lang = localStorage.getItem("df-lang") || "hinglish"; } catch (e) {}
-          try { name = (JSON.parse(localStorage.getItem("df-profile") || "{}").name || "").split(" ")[0]; } catch (e) {}
+          try { name = (JSON.parse(localStorage.getItem("df-profile") || "{}").name || localStorage.getItem("df-user-name") || "").split(" ")[0]; } catch (e) {}
           var msg = avatarMessage(mins, lang, name);
           ["#time-greeting", "#avatar-pair-message", "#hero-avatar-message"].forEach(function (sel) {
             var el = $(sel); if (el) el.textContent = msg;

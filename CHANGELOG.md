@@ -4,6 +4,8 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
+- **Chatkaare greetings (v2.0.14 / web 2.0.19)**: aate hi samay ke hisaab se chatkaara swagat naam ke saath, phir har 15 minute par naya hausla, 1 ghante par "lage raho malik, achha karoge", 2 ghante par "aaj to mood me hi ho, dhoom macha doge" — app aur web dono par, chuni bhasha (English/Hinglish/भाषा) me, taaki user special feel kare. App me band karne par sirf wahi sandesh band hota hai, agla samay wala phir aata hai.
+
 - **Welcome atka sahi (web 2.0.18)**: app.js ki ek syntax galti se poori website script ruk gayi thi — Explore Now aage nahi badh raha tha aur Kalam ji ki photo khaali dikh rahi thi. Galti sahi ki, Welcome button ka suraksha jaal joda (script ruke tab bhi aage badhega), Kalam photo pehle se gol barabar aakar me lagi hai.
 
 - **Ek baar chuno, har baar nahi (v2.0.13 / web 2.0.17)**: Welcome (bhasha + theme) sirf pehli baar — starting theme selector (Light safed default, Dark, Eye Comfort), pasand save, agli baar seedha login/app. Login/profile bhi light whitish same interface (theme ke rang), kaala parda hata.

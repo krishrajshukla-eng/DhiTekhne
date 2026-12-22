@@ -164,6 +164,7 @@ import com.example.ui.screens.pendingPersonalProfileFull
 import com.example.ui.screens.PersonalProfile
 import com.example.ui.screens.savePendingPersonalProfile
 import com.example.data.catalog.BrandSlogans
+import com.example.data.catalog.SpecialGreetings
 import com.example.ui.screens.savePersonalProfile
 import com.example.ui.screens.CareerHubScreen
 import com.example.ui.screens.LearnScreen
@@ -808,6 +809,55 @@ private fun DhiTekhneMainShell(
                         onSelect = { currentTab = it }
                     )
                     TopicDecorStrip(currentTab = currentTab)
+                    // Chatkaara swagat: aate hi, phir samay-samay par
+                    // (15 minute), 1 ghante par "lage raho malik", 2
+                    // ghante par "dhoom macha doge" — chuni bhasha me,
+                    // naam ke saath, taaki user special feel kare.
+                    // Band karne par sirf wahi sandesh band hota hai,
+                    // agla samay wala phir aayega.
+                    val greetingStart = remember { System.currentTimeMillis() }
+                    var greetingMinutes by remember { mutableIntStateOf(0) }
+                    var dismissedGreetingBucket by rememberSaveable { mutableIntStateOf(-1) }
+                    LaunchedEffect(Unit) {
+                        while (true) {
+                            greetingMinutes = ((System.currentTimeMillis() - greetingStart) / 60000L).toInt()
+                            kotlinx.coroutines.delay(30000)
+                        }
+                    }
+                    val greetingBucket = greetingMinutes / 15
+                    if (dismissedGreetingBucket != greetingBucket) {
+                        Surface(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                                .testTag("special_greeting"),
+                            shape = RoundedCornerShape(16.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(start = 14.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = SpecialGreetings.message(
+                                        minutes = greetingMinutes,
+                                        lang = L10n.lang,
+                                        name = (profile?.displayName ?: userDisplayName),
+                                        hour = java.util.Calendar.getInstance()
+                                            .get(java.util.Calendar.HOUR_OF_DAY)
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                TextButton(
+                                    onClick = { dismissedGreetingBucket = greetingBucket },
+                                    modifier = Modifier.testTag("special_greeting_close")
+                                ) { Text("✕") }
+                            }
+                        }
+                    }
                 }
                 Box(
                     modifier = Modifier

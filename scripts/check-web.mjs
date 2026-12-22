@@ -17,6 +17,9 @@ check("app.css link hai", html.includes('<link rel="stylesheet" href="app.css" /
 check("app.js script hai", html.includes('<script src="app.js"></script>'));
 check("app.css khali nahi", css.length > 10000);
 check("app.js khali nahi", js.length > 100000);
+check("chatkaara greeting 1 ghanta", js.includes("lage raho malik, achha karoge"));
+check("chatkaara greeting 2 ghanta", js.includes("aaj to mood me hi ho, dhoom macha doge"));
+check("chatkaara greeting hindi", js.includes("लगे रहो मालिक, अच्छा करोगे") && js.includes("धूम मचा दोगे"));
 check("app.js me </script nahi (prerender inline surakshit)", !js.includes("</script"));
 check("canonical primary domain pages.dev", html.includes('<link rel="canonical" href="https://dhitekhne.pages.dev/" />'));
 check("CSP maujood", html.includes("Content-Security-Policy"));
@@ -35,7 +38,7 @@ check("welcome theme selector hai", html.includes('id="welcome-theme-select"'));
 check("DT slogan hai", html.includes("DT — Buddhi aur kaushal, apna raasta khud banao."));
 check("account banner me logo hai", html.includes('class="prof-cover-banner"><img src="logo.svg"'));
 check("UPSC avatar sidhe bane hain, dress paribhasha nahi", html.includes("upsc-avatar-svg") && !html.includes("Professional dress:"));
-check("web build 2.0.18", html.includes("Web build 2.0.18"));
+check("web build 2.0.19", html.includes("Web build 2.0.19"));
 check("welcome Explore ka suraksha jaal hai", html.includes('getElementById("welcome-explore")'));
 check("welcome Kalam photo pehle se lagi hai", html.includes('id="welcome-legend-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/A._P._J._Abdul_Kalam'));
 check("legend photo gol barabar hai", css.includes(".welcome-legend-photo { display:block; margin:0 auto; width:112px; height:112px; aspect-ratio:1/1;"));
