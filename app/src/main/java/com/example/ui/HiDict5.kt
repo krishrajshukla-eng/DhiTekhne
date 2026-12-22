@@ -347,6 +347,8 @@ internal object HiDict5 {
         "Saath" to "साथ"
     ,
         "Cover photo" to "Cover photo",
+        "Photo badalne ke liye gol photo dabao." to "फ़ोटो बदलने के लिए गोल फ़ोटो दबाएँ।",
+        "Data Science Problems" to "Data Science समस्याएँ",
         "Gola dabakar photo lagao ya badlo." to "गोला दबाकर photo लगाइए या बदलिए।"
     )
 }

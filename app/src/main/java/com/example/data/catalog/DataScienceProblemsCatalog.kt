@@ -1,0 +1,57 @@
+package com.example.data.catalog
+
+import com.example.data.model.GateQuestion
+
+/** Data Scientist field ke original practice sawal — Python, SQL, Statistics, ML, Pandas. */
+object DataScienceProblemsCatalog {
+    val problems: List<GateQuestion> = listOf(
+        GateQuestion("ds_1", "Python (Data Science)", "DhiTekhne Original Drill", 1,
+            "Python me list [1, 2, 3, 4] ka mean nikaalne ka sahi tareeka kaunsa hai?",
+            listOf("sum(x)/len(x)", "x.mean()", "mean(x) bina import", "x.average()"), 0,
+            "Built-in tareeka sum(x)/len(x) hai. NumPy ho to np.mean(x) bhi chalega."),
+        GateQuestion("ds_2", "SQL (Data Science)", "DhiTekhne Original Drill", 1,
+            "Har city ke total orders ginne ke liye sahi SQL kaunsa hai?",
+            listOf("SELECT city, COUNT(*) FROM orders GROUP BY city", "SELECT city FROM orders COUNT", "SELECT * FROM orders GROUP city", "COUNT orders BY city"), 0,
+            "GROUP BY city ke saath COUNT(*) har city ki ginati deta hai."),
+        GateQuestion("ds_3", "Statistics (Data Science)", "DhiTekhne Original Drill", 1,
+            "Data me ek bahut bada outlier ho to center batane ke liye behtar kya hai?",
+            listOf("Mean", "Median", "Range", "Mode hamesha"), 1,
+            "Median outlier se kam prabhavit hota hai, isliye behtar hai."),
+        GateQuestion("ds_4", "Machine Learning (Data Science)", "DhiTekhne Original Drill", 2,
+            "Model train data par 99% aur test data par 60% score kare to ye kya hai?",
+            listOf("Underfitting", "Overfitting", "Perfect model", "Data leakage pakka"), 1,
+            "Train par bahut achha, test par kharab = overfitting."),
+        GateQuestion("ds_5", "Pandas (Data Science)", "DhiTekhne Original Drill", 1,
+            "Pandas me missing values ginne ka sahi code kaunsa hai?",
+            listOf("df.isna().sum()", "df.missing()", "df.count_na()", "df.nulls"), 0,
+            "df.isna().sum() har column ke missing values ginata hai."),
+        GateQuestion("ds_6", "Probability (Data Science)", "DhiTekhne Original Drill", 2,
+            "Ek sikka 2 baar uchhala jaye to dono baar Head aane ki probability kya hai?",
+            listOf("1/2", "1/3", "1/4", "3/4"), 2,
+            "P(HH) = 1/2 x 1/2 = 1/4."),
+        GateQuestion("ds_7", "SQL (Data Science)", "DhiTekhne Original Drill", 1,
+            "Duplicate rows hatakar unique city dekhne ke liye kya likhenge?",
+            listOf("SELECT DISTINCT city FROM users", "SELECT UNIQUE city FROM users", "SELECT city ONLY FROM users", "SELECT city FROM users DISTINCT"), 0,
+            "DISTINCT duplicate hata deta hai."),
+        GateQuestion("ds_8", "Machine Learning (Data Science)", "DhiTekhne Original Drill", 2,
+            "Classification me precision ka matlab kya hai?",
+            listOf("Sahi positive / kul predicted positive", "Sahi positive / kul asal positive", "Kul sahi / kul", "Galat positive / kul"), 0,
+            "Precision = TP / (TP + FP)."),
+        GateQuestion("ds_9", "Python (Data Science)", "DhiTekhne Original Drill", 1,
+            "Dictionary {'a': 1} me 'b' ki value surakshit tareeke se lene ka code?",
+            listOf("d['b']", "d.get('b', 0)", "d.b", "d.find('b')"), 1,
+            "d.get('b', 0) key na ho to 0 deta hai, error nahi."),
+        GateQuestion("ds_10", "Statistics (Data Science)", "DhiTekhne Original Drill", 2,
+            "Correlation 0.95 ka matlab kya hai?",
+            listOf("Ek dusre ka kaaran pakka hai", "Mazboot sambandh hai, kaaran pakka nahi", "Koi sambandh nahi", "Data galat hai"), 1,
+            "Correlation sambandh batata hai, causation nahi."),
+        GateQuestion("ds_11", "Data Cleaning (Data Science)", "DhiTekhne Original Drill", 1,
+            "Train-test split se pehle scaling poore data par karne se kya hota hai?",
+            listOf("Kuch nahi", "Data leakage", "Model tez hota hai pakka", "Accuracy hamesha badhti hai"), 1,
+            "Test ki jaankari train me ghus jati hai — ye data leakage hai."),
+        GateQuestion("ds_12", "Visualization (Data Science)", "DhiTekhne Original Drill", 1,
+            "Do number columns ka sambandh dekhne ke liye behtar chart kaunsa hai?",
+            listOf("Pie chart", "Scatter plot", "Word cloud", "Gauge"), 1,
+            "Scatter plot do numbers ka sambandh saaf dikhata hai.")
+    )
+}

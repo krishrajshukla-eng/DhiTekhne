@@ -8,6 +8,12 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 - **Practice par analytics ka sanket**: topic-wise column graph Plans ke Premium/Pro tools me hai; ab Practice par bhi imaandar card dikhta hai jo wahi batata hai aur Plans ki taraf le jata hai — nakli aankda nahi, Premium seema waisi hi hai.
 - Greeting jaanch: samay-logic sahi hai (upkaran ke sthaniya samay se subah/dopahar/shaam, teeno bhasha) — UTC browser me raat 8 baje IST par "afternoon" dikhna browser timezone ka asar tha, code nahi badla; seema test me bandh di.
 
+## [2.0.10] - 2026-12-22
+- Professional profile (cover banner, gol photo, naam, XP/Modules/Problems card) app + web; "Cover photo" ki jagah user ka naam.
+- Aryabhata ki asal murti photo seedhe Wikimedia thumb link se (Welcome par Ay monogram ki jagah photo).
+- News card par channel/source ka banner headline ke upar, headline badi.
+- Practice me Data Science Problems section (12 original sawal: Python, SQL, Statistics, ML, Pandas); GATE aur Data Science me har slide par 3 sawal ek saath.
+
 ## [2.0.9] - 2026-12-22
 
 - **Ek hi login page (app + web)**: Welcome par captcha hata diya — Welcome sirf swagat, bhasha aur Explore hai. Bot jaanch aur login sirf ek asal login page par ek baar hota hai. Pehle Welcome captcha ke baad login captcha aata tha, do login page jaise lagte the.
