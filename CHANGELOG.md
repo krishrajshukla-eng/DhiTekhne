@@ -13,6 +13,7 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 - Reels section: 30-second original reels (Informative, Motivational, Industrial, GK, UPSC, SSC, Tricky, Incident), upar-neeche slide, jawab dekho.
 - Career me Branch Career: har engineering branch ka role, skill aur kadam-dar-kadam approach.
 - Gaano ke liye original cover picture (har category ka alag rang/chinh), official YouTube link waisa hi.
+- UPSC Civil Services locked upcoming section app + web: 5 AI avatar (Collector, IPS, DSP, SSP, Divisional Commissioner) professional dress ke saath, Coming Soon.
 
 ## [2.0.10] - 2026-12-22
 - Professional profile (cover banner, gol photo, naam, XP/Modules/Problems card) app + web; "Cover photo" ki jagah user ka naam.
