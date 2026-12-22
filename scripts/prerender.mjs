@@ -168,7 +168,7 @@ html = html.replace(/(<strong id="news-stat">)[^<]*(<\/strong>)/, "$1" + news.le
 const dom = new JSDOM(html, {
   runScripts: "dangerously",
   pretendToBeVisual: true,
-  url: "https://krishrajshukla-eng.github.io/DhiTekhne/",
+  url: "https://dhitekhne.pages.dev/",
   virtualConsole: vc,
   beforeParse(window) {
     // JSDOM lacks some browser APIs the page uses at startup; stub them so

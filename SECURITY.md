@@ -115,3 +115,34 @@ What is public by design, and why it still needs owner-side limits:
   the file is not enough — rotate/revoke it at the provider first, then
   clean the history. `npm run check:secrets` exists to catch it before
   commit.
+
+## Code private, download aur website public (muft bandobast)
+
+- Asal source code wala repo **private** rakho. Logon ko code nahi dikhega.
+- Website Cloudflare Pages se chalti hai (muft). Cloudflare ka GitHub
+  connection private repo ko padh sakta hai, isliye website update hoti
+  rahegi. Dhyaan: jo HTML/CSS/JavaScript browser me khulta hai woh
+  takneeki roop se visitor ko dikhta hai — ye har website ke saath hota
+  hai. App ka Kotlin code, backend niyam aur baaki source band rahenge.
+- App download website se hota hai:
+  https://dhitekhne.pages.dev/DhiTekhne-Android.apk — signed APK
+  `docs/DhiTekhne-Android.apk` me rakhi jati hai. Poora bandobast aur
+  owner ke aakhiri kadam `docs/startup/Code-Private-Bandobast.md` me
+  hain.
+- GitHub Pages mirror band kar diya gaya hai (private repo par ye muft
+  nahi hai). Sirf dhitekhne.pages.dev asal website hai.
+- Private repo par GitHub Actions ke muft minute seemit hain (mahine ke
+  lagbhag 2,000 minute). Isliye bekaar workflow chalane se bacho.
+- Imaandaar seema: repo pehle public tha, isliye purani copy ya fork
+  kisi ke paas ho sakti hai; private karne se woh purani copy wapas
+  nahi aati. Naya code band rahega, aur bina anumati istemal par
+  DhiTekhne Proprietary License lagu hai. APK ko bhi koi takneeki roop
+  se khol kar dekh sakta hai — ye har Android app ke saath hota hai.
+
+### Owner ke aakhiri kadam (ek baar)
+
+1. Cloudflare Pages me dekho ki DhiTekhne project ka GitHub connection
+   is repo ko chun sakta hai (private repo ki anumati samet).
+2. GitHub repo Settings me jaakar visibility **Private** karo.
+3. Settings > Pages me purana GitHub Pages site band/unpublish karo.
+4. Website khol kar download button aur login jaancho.
