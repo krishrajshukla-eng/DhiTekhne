@@ -138,6 +138,14 @@ fun AuthScreen(
     }
     var robotCheckboxChecked by remember { mutableStateOf(false) }
     var challengeInput by remember(challengeSeed) { mutableStateOf("") }
+    // Aasan puzzle: sahi aakar chuno — sum se zyada user-friendly.
+    val puzzleShapes = listOf("●" to "Gola", "■" to "Chaukor", "▲" to "Trikon", "★" to "Taara")
+    val puzzleTarget = remember(challengeSeed) { puzzleShapes[challengeSeed % puzzleShapes.size] }
+    val puzzleOptions = remember(challengeSeed) {
+        (listOf(puzzleTarget) + puzzleShapes.filter { it != puzzleTarget }.shuffled(
+            kotlin.random.Random(challengeSeed))).shuffled(kotlin.random.Random(challengeSeed * 31))
+    }
+    var puzzlePicked by remember(challengeSeed) { mutableStateOf<String?>(null) }
     var humanVerified by remember { mutableStateOf(false) }
     var botError by remember { mutableStateOf<String?>(null) }
     var challengeIssuedAt by remember(challengeSeed) { mutableLongStateOf(System.currentTimeMillis()) }
@@ -270,98 +278,41 @@ fun AuthScreen(
                                     checked = humanVerified || robotCheckboxChecked,
                                     onCheckedChange = { checked ->
                                         if (!humanVerified) {
-                                            robotCheckboxChecked = checked
-                                            botError = null
-                                            if (checked && challengeInput.trim().toIntOrNull() == expectedSum && lockLeftSec == 0) {
-                                                humanVerified = true; botFails = 0; errorMessage = null
-                                            }
-                                        }
-                                    },
-                                    colors = CheckboxDefaults.colors(
-                                        checkedColor = if (humanVerified) TrackDaAccent else CyanPrimaryDark,
-                                        uncheckedColor = SlateTextSecondary
-                                    ),
-                                    modifier = Modifier.testTag("not_a_robot_checkbox")
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Column {
-                                    Text(
-                                        text = tr(if (humanVerified) "I am not a robot ✓" else "I am not a robot"),
-                                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = if (humanVerified) TrackDaAccent else SlateTextPrimary
-                                    )
-                                    Text(
-                                        text = tr("Please tick the box and solve the sum to continue."),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = SlateTextSecondary
-                                    )
-                                }
-                            }
-                            Icon(
-                                imageVector = if (humanVerified) Icons.Rounded.VerifiedUser else Icons.Rounded.Shield,
-                                contentDescription = tr("Bot protection shield"),
-                                tint = if (humanVerified) TrackDaAccent else CyanPrimaryDark,
-                                modifier = Modifier.size(26.dp)
+                            Text(
+                                text = trf("Puzzle: %1\$s %2\$s chuno", puzzleTarget.first, tr(puzzleTarget.second)),
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = SlateTextPrimary
                             )
-                        }
-
-                        if (!humanVerified) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                OutlinedTextField(
-                                    value = challengeInput,
-                                    onValueChange = {
-                                        val newValue = it.filter { ch -> ch.isDigit() }.take(3)
-                                        challengeInput = newValue
-                                        botError = null
-                                        // Tick aur sum kisi bhi kram me — sahi jawab likhte hi jaanch poori.
-                                        if (robotCheckboxChecked && newValue.trim().toIntOrNull() == expectedSum && lockLeftSec == 0) {
-                                            humanVerified = true
-                                            botFails = 0
-                                            errorMessage = null
-                                        }
-                                    },
-                                    label = { Text(trf("Sum: %1\$s = ?", sumLabel)) },
-                                    singleLine = true,
-                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                    colors = OutlinedTextFieldDefaults.colors(
-                                        focusedTextColor = SlateTextPrimary,
-                                        unfocusedTextColor = SlateTextPrimary,
-                                        focusedBorderColor = CyanPrimaryDark,
-                                        unfocusedBorderColor = Color(0xFF475569)
-                                    ),
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .testTag("bot_challenge_input")
-                                )
-                                OutlinedButton(
-                                    onClick = {
-                                        when {
-                                            lockLeftSec > 0 ->
+                                puzzleOptions.forEach { (shape, name) ->
+                                    OutlinedButton(
+                                        onClick = {
+                                            if (lockLeftSec > 0) {
                                                 botError = trf("Ruko, %1\$s second baki hain.", lockLeftSec)
-                                            challengeInput.trim().toIntOrNull() == expectedSum -> {
+                                            } else if (shape == puzzleTarget.first) {
+                                                puzzlePicked = shape
+                                                robotCheckboxChecked = true
                                                 humanVerified = true
                                                 botFails = 0
                                                 botError = null
                                                 errorMessage = null
-                                            }
-                                            else -> {
+                                            } else {
+                                                puzzlePicked = shape
                                                 botFails++
-                                                botError = trf("Incorrect answer. A new sum has been generated. (%1\$s/3)", botFails)
+                                                botError = trf("Galat aakar. Naya puzzle aa gaya hai. (%1\$s/3)", botFails)
                                                 if (botFails >= 3) lockedUntilMs = System.currentTimeMillis() + minOf(120, 30 * (1 shl (botFails - 3))) * 1000L
                                                 regenerateChallenge()
                                             }
-                                        }
-                                    },
-                                    enabled = lockLeftSec == 0,
-                                    modifier = Modifier
-                                        .height(50.dp)
-                                        .testTag("verify_human_button")
-                                ) {
-                                    Text(tr("Verify"))
+                                        },
+                                        enabled = lockLeftSec == 0,
+                                        modifier = Modifier.weight(1f).height(56.dp)
+                                            .testTag("puzzle_option_" + name.lowercase())
+                                    ) {
+                                        Text(shape, style = MaterialTheme.typography.headlineMedium)
+                                    }
                                 }
                                 IconButton(
                                     onClick = { regenerateChallenge() },
@@ -395,7 +346,7 @@ fun AuthScreen(
 
                         if (lockLeftSec > 0) {
                             Text(
-                                text = trf("Too many incorrect attempts. Please wait %1\$s seconds for a new sum.", lockLeftSec),
+                                text = trf("Too many incorrect attempts. Please wait %1\$s seconds for a new puzzle.", lockLeftSec),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TrackResearchAccent
                             )

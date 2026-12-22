@@ -1,0 +1,44 @@
+package com.example.data.catalog
+
+/** Har engineering branch ke liye career approach — original, genuine guidance. */
+data class BranchCareer(
+    val id: String, val branch: String, val emoji: String,
+    val roles: String, val skills: String, val approach: List<String>
+)
+
+object BranchCareerCatalog {
+    val branches: List<BranchCareer> = listOf(
+        BranchCareer("cse", "Computer Science (CSE/IT)", "💻",
+            "Software Engineer, Data Scientist, Product Engineer",
+            "DSA, ek language gehri, SQL, Git, system design ki neev",
+            listOf("Pehle DSA + ek language pakki karo", "2 asal project banao aur GitHub par rakho", "Internship/freelance se saboot jama karo", "Interview ke liye system design + HR taiyaari")),
+        BranchCareer("ece", "Electronics (ECE)", "📡",
+            "Embedded Engineer, VLSI Engineer, IoT Engineer",
+            "Digital electronics, C, microcontrollers, signals",
+            listOf("Circuit + digital ki neev pakki karo", "Arduino/ESP32 par 2 hardware project banao", "Embedded C aur RTOS seekho", "Core companies + GATE dono ka raasta khula rakho")),
+        BranchCareer("ee", "Electrical (EE)", "⚡",
+            "Power Engineer, Control Engineer, EV Engineer",
+            "Machines, power systems, control, MATLAB",
+            listOf("Machines aur power system gehrai se padho", "EV/renewable ka ek project karo", "PSU/GATE aur private core dono ki taiyaari", "Safety aur standards ki samajh banao")),
+        BranchCareer("mech", "Mechanical", "⚙️",
+            "Design Engineer, Manufacturing, Robotics",
+            "Thermodynamics, CAD (SolidWorks), manufacturing",
+            listOf("CAD me maharat lao, portfolio banao", "Workshop/internship ka asal anubhav lo", "Robotics/EV ki taraf ek skill jodo", "GATE/PSU ka option bhi rakho")),
+        BranchCareer("civil", "Civil", "🏗️",
+            "Site Engineer, Structural Engineer, Govt Engineer",
+            "Structures, AutoCAD, estimation, surveying",
+            listOf("Site par asal kaam samjho, sirf theory nahi", "AutoCAD + estimation pakka karo", "SSC JE/GATE ki taiyaari saath rakho", "Safety aur quality par kabhi samjhota nahi")),
+        BranchCareer("ds", "Data Science / AI", "📊",
+            "Data Scientist, ML Engineer, Data Analyst",
+            "Python, SQL, statistics, ML, dashboard",
+            listOf("Python + SQL + statistics ki neev", "Asal data par 3 project, graph ke saath", "ML model ko deploy karke dikhao", "Business samajh ke saath jawab do")),
+        BranchCareer("chem", "Chemical", "🧪",
+            "Process Engineer, Plant Engineer, Safety Engineer",
+            "Mass/heat transfer, process control, safety",
+            listOf("Process ki neev aur safety pehle", "Plant internship ka anubhav lo", "Simulation tool (Aspen) seekho", "PSU/GATE ka raasta khula rakho")),
+        BranchCareer("biotech", "Biotechnology", "🧬",
+            "Research Associate, Bioinformatician, QA",
+            "Molecular biology, bioinformatics, lab skills",
+            listOf("Lab skills haath se seekho", "Bioinformatics (Python) jodo", "Research paper padhna aadat banao", "Higher study ka plan pehle se rakho"))
+    )
+}

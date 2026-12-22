@@ -110,6 +110,13 @@
       <div class="bot" id="bot">
         <label class="bot-row" for="bot-tick"><input type="checkbox" id="bot-tick" /> <span id="bot-text">I am not a robot</span> <span class="shield" aria-hidden="true">🛡️</span></label>
         <button type="button" class="bot-refresh" id="bot-refresh">↻ <span id="bot-refresh-text">New sum</span></button>
+        <div class="bot-puzzle" id="bot-puzzle" aria-label="Easy puzzle: tap the star">
+          <span>Puzzle: ★ Taara chuno</span>
+          <button type="button" data-puzzle="wrong">●</button>
+          <button type="button" data-puzzle="right">★</button>
+          <button type="button" data-puzzle="wrong">■</button>
+          <button type="button" data-puzzle="wrong">▲</button>
+        </div>
         <div class="bot-sum">
           <label for="bot-answer" id="bot-label">Sum: 3 + 4 = ?</label>
           <input id="bot-answer" type="number" inputmode="numeric" autocomplete="off" />
@@ -415,6 +422,10 @@ $("reset").addEventListener("click", async () => {
 });
 $("age").addEventListener("input", () => { const a = parseInt($("age").value, 10) || 0; $("guardian-row").hidden = !(a >= 5 && a < 18); });
 initFirebase().catch(() => { /* click par dobara try hoga, saaf sandesh ke saath */ });
+document.querySelectorAll("[data-puzzle]").forEach(function(btn){btn.addEventListener("click",function(){
+  if(btn.dataset.puzzle==="right"){$("bot-tick").checked=true;$("bot-answer").value=String(minus ? a - b : a + b);tryPass();}
+  else{$("bot-msg").textContent=t().captchaWrong;newSum();}
+});});
 </script>
 </body>
 </html>

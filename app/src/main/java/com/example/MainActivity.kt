@@ -165,6 +165,8 @@ import com.example.ui.screens.LibraryScreen
 import com.example.ui.screens.NotebookScreen
 import com.example.ui.screens.OwnerDashboardScreen
 import com.example.ui.screens.PracticeScreen
+import com.example.ui.screens.ReelsScreen
+import com.example.ui.screens.UpscScreen
 import com.example.ui.screens.ProgressReportScreen
 import com.example.ui.screens.ResearchFeedScreen
 import com.example.ui.screens.ReviewsSection
@@ -198,6 +200,8 @@ private enum class MainTab(
     AI_HELPER("ai-helper", "AI Helper", "AI_HELPER", Icons.Filled.SmartToy, Icons.Outlined.SmartToy),
     NEWS("news", "News", "NEWS", Icons.Filled.Newspaper, Icons.Outlined.Newspaper),
     HACKATHON("hackathon", "Hackathon", "HACKATHON", Icons.Filled.EmojiEvents, Icons.Outlined.EmojiEvents),
+    REELS("reels", "Reels", "REELS", Icons.Filled.SmartToy, Icons.Outlined.SmartToy),
+    UPSC("upsc", "UPSC 🔒", "UPSC", Icons.Filled.School, Icons.Outlined.School),
     HELP("help", "Help & Feedback", "HELP", Icons.Filled.Help, Icons.Outlined.HelpOutline)
 }
 
@@ -945,13 +949,15 @@ private fun DhiTekhneMainShell(
                                         },
                                         modifier = contentModifier,
                                         initialTab = when (currentTab) {
-                                            MainTab.AI_HELPER -> 5
-                                            MainTab.NEWS -> 6
-                                            else -> 4
+                                            MainTab.AI_HELPER -> 6
+                                            MainTab.NEWS -> 7
+                                            else -> 5
                                         }
                                     )
                                 }
                             }
+                            MainTab.REELS -> ReelsScreen(modifier = contentModifier)
+                            MainTab.UPSC -> UpscScreen(modifier = contentModifier)
                             MainTab.HELP -> HelpSection(
                                 onOpenPlans = { currentTab = MainTab.PLANS },
                                 modifier = contentModifier
