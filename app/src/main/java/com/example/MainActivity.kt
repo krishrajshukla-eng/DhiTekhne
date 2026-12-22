@@ -35,6 +35,7 @@ import com.example.ui.components.rememberLogoBlinkAlpha
 import com.example.ui.screens.HackathonDemoScreen
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -289,7 +290,7 @@ private fun AppNavigation(
 
     var welcomeDone by rememberSaveable { mutableStateOf(false) }
     if (!welcomeDone) {
-        // Ek hi Welcome parda: swagat, Legend, bot jaanch aur Explore sab ek saath.
+        // Welcome parda: swagat, Legend aur Explore. Login/captcha sirf ek login page par.
         // Bhasha L10n se aati hai — yahan badalna poore app par laagu hota hai.
         WelcomeScreen(
             lang = L10n.lang,
@@ -307,22 +308,45 @@ private fun AppNavigation(
         val gateContext = androidx.compose.ui.platform.LocalContext.current
         var profileState by remember(user.uid) { mutableStateOf("checking") }
         LaunchedEffect(user.uid) {
-            val pending = pendingPersonalProfile(gateContext, user.uid)
-            if (pending != null) {
-                savePersonalProfile(gateContext, pending.first, pending.second) { profileState = "done" }
-            } else if (personalProfileDoneLocally(gateContext, user.uid)) {
-                profileState = "done"
-            } else {
-                try {
-                    val snap = com.google.firebase.firestore.FirebaseFirestore.getInstance()
-                        .collection("users").document(user.uid).get().await()
-                    val age = snap.getLong("age") ?: 0L
-                    val name = snap.getString("displayName").orEmpty()
-                    profileState = if (snap.exists() && age in 5..120 && name.isNotBlank()) "done" else "needed"
-                } catch (e: Exception) {
-                    profileState = "needed"
+            // Umar baar-baar mat maango: register/login ke turant baad
+            // auth listener pehle jaag sakta hai, jabki naam/umar abhi
+            // save ho hi rahi hoti hai. Thodi der dobara-dobara jaancho,
+            // phir hi profile page dikhao.
+            var decided = false
+            for (attempt in 0 until 6) {
+                val pending = pendingPersonalProfile(gateContext, user.uid)
+                if (pending != null) {
+                    savePersonalProfile(gateContext, pending.first, pending.second) { profileState = "done" }
+                    decided = true
+                    break
                 }
+                if (personalProfileDoneLocally(gateContext, user.uid)) {
+                    profileState = "done"
+                    decided = true
+                    break
+                }
+                if (attempt == 2 || attempt == 5) {
+                    try {
+                        val snap = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                            .collection("users").document(user.uid).get().await()
+                        val age = snap.getLong("age") ?: 0L
+                        val name = snap.getString("displayName").orEmpty()
+                            .ifBlank { user.displayName.orEmpty() }
+                        if (snap.exists() && age in 5..120 && name.isNotBlank()) {
+                            // Account me umar pehle se hai (web/app kahin se bhi):
+                            // local me bhi yaad kar lo, dobara kabhi mat maango.
+                            savePersonalProfile(gateContext, name, age.toInt()) { profileState = "done" }
+                            decided = true
+                            break
+                        }
+                    } catch (e: Exception) {
+                        // Internet band ho to bhi umar dobara nahi maangenge:
+                        // local pending/done upar jaanch liya gaya hai.
+                    }
+                }
+                if (attempt < 5) kotlinx.coroutines.delay(600)
             }
+            if (!decided) profileState = "needed"
         }
         if (profileState == "checking") {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -1191,29 +1215,48 @@ private fun DhiTekhneMainShell(
                                 contentDescription = tr("Meri profile photo"),
                                 contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                                 modifier = Modifier.size(84.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                                    .clickable { photoPicker.launch("image/*") }
                                     .testTag("profile_photo_avatar")
                             )
                         } else {
+                            // KR wale gole par hi "Cover photo" likha hai;
+                            // gola dabate hi photo chuni jati hai.
                             Box(
                                 modifier = Modifier.size(84.dp).clip(androidx.compose.foundation.shape.CircleShape)
                                     .background(MaterialTheme.colorScheme.primaryContainer)
+                                    .clickable { photoPicker.launch("image/*") }
                                     .testTag("profile_photo_avatar"),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(
-                                    text = (profile?.displayName ?: userDisplayName).trim()
-                                        .split(" ").mapNotNull { it.firstOrNull() }.take(2)
-                                        .joinToString("").uppercase().ifBlank { "DT" },
-                                    style = MaterialTheme.typography.headlineMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer
-                                )
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Text(
+                                        text = (profile?.displayName ?: userDisplayName).trim()
+                                            .split(" ").mapNotNull { it.firstOrNull() }.take(2)
+                                            .joinToString("").uppercase().ifBlank { "DT" },
+                                        style = MaterialTheme.typography.headlineMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                                    )
+                                    Text(
+                                        text = tr("Cover photo"),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                                    )
+                                }
                             }
                         }
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Button(onClick = { photoPicker.launch("image/*") }, modifier = Modifier.testTag("profile_photo_change")) {
-                                Text(tr(if (photoData.isBlank()) "Apni photo lagao" else "Photo badlo"))
-                            }
+                            Text(
+                                tr("Cover photo"),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                tr("Gola dabakar photo lagao ya badlo."),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                             if (photoData.isNotBlank()) {
                                 OutlinedButton(onClick = { savePhoto("") }, modifier = Modifier.testTag("profile_photo_remove")) {
                                     Text(tr("Photo hatao"))
@@ -1795,16 +1838,17 @@ private fun TabEntranceBox(currentTab: MainTab, content: @Composable () -> Unit)
    Khali jagah bhari lagti hai, halki harkat, reduced-motion par sthir. */
 @Composable
 private fun TopicDecorStrip(currentTab: MainTab) {
+    // Chinh ke saath naam bhi: branch/column saaf dikhe, sirf emoji nahi.
     val scene = when (currentTab) {
-        MainTab.LEARN -> listOf("🎓", "📚", "💻", "☕", "🌱")
-        MainTab.PRACTICE -> listOf("🧩", "⌨️", "🤖", "🔁", "🏆")
-        MainTab.CAREER -> listOf("💼", "📈", "🏢", "🎯", "🤝")
-        MainTab.WELLNESS -> listOf("🧘", "🎵", "🍵", "🌸", "😌")
-        MainTab.PLANS -> listOf("💳", "🎓", "⭐", "📜", "🤝")
-        MainTab.AI_HELPER -> listOf("🤖", "🧠", "✨", "🛠️", "📚")
-        MainTab.NEWS -> listOf("📰", "📡", "🌍", "💹", "🔴")
-        MainTab.HACKATHON -> listOf("🏆", "⏰", "👥", "💻", "🎉")
-        MainTab.HELP -> listOf("💬", "📩", "🙏", "🛠️", "❤️")
+        MainTab.LEARN -> listOf("🎓" to "College", "🐍" to "Python", "📊" to "Data", "☕" to "Chai", "🌱" to "Growth")
+        MainTab.PRACTICE -> listOf("🧩" to "DSA", "⌨️" to "Coding", "🤖" to "AI", "🔁" to "Revision", "🏆" to "GATE")
+        MainTab.CAREER -> listOf("💼" to "Job", "📈" to "Growth", "🏢" to "Company", "🎯" to "Target", "🤝" to "Network")
+        MainTab.WELLNESS -> listOf("🧘" to "Dhyaan", "🎵" to "Geet", "🍵" to "Chai", "🌸" to "Phool", "😌" to "Aaram")
+        MainTab.PLANS -> listOf("💳" to "Payment", "🎓" to "Seekh", "⭐" to "Premium", "📜" to "Certificate", "🤝" to "Bharosa")
+        MainTab.AI_HELPER -> listOf("🤖" to "AI Tools", "🧠" to "Buddhi", "✨" to "Naya", "🛠️" to "Kaam", "📚" to "Guide")
+        MainTab.NEWS -> listOf("📰" to "News", "📡" to "Live", "🌍" to "Duniya", "💹" to "Trading", "🏢" to "Business")
+        MainTab.HACKATHON -> listOf("🏆" to "Jeet", "⏰" to "Samay", "👥" to "Team", "💻" to "Demo", "🎉" to "Khushi")
+        MainTab.HELP -> listOf("💬" to "Baat", "📩" to "Email", "🙏" to "Dhanyavaad", "🛠️" to "Sudhaar", "❤️" to "Saath")
     }
     val reducedMotion = rememberReducedMotion()
     val bob = remember { Animatable(0f) }
@@ -1833,16 +1877,25 @@ private fun TopicDecorStrip(currentTab: MainTab) {
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        scene.forEachIndexed { i, emoji ->
+        scene.forEachIndexed { i, (emoji, label) ->
             val lift = if (i % 2 == 0) bob.value else 1f - bob.value
-            Text(
-                tr(emoji),
-                fontSize = if (i == 2) 30.sp else 23.sp,
-                modifier = Modifier.graphicsLayer {
-                    translationY = -lift * 7f
-                    rotationZ = (lift - 0.5f) * 5f
-                }
-            )
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    tr(emoji),
+                    fontSize = if (i == 2) 28.sp else 22.sp,
+                    modifier = Modifier.graphicsLayer {
+                        translationY = -lift * 7f
+                        rotationZ = (lift - 0.5f) * 5f
+                    }
+                )
+                Text(
+                    tr(label),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = androidx.compose.ui.graphics.Color.White,
+                    maxLines = 1
+                )
+            }
         }
     }
 }

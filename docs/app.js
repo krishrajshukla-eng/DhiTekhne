@@ -2079,7 +2079,19 @@
         var totalSolved = stats.reduce(function (a, t) { return a + t.solved; }, 0);
         var total = stats.reduce(function (a, t) { return a + t.total; }, 0);
         var weakest = stats.slice().sort(function (a, b) { return (a.solved / a.total) - (b.solved / b.total); }).slice(0, 3);
-        out.innerHTML = "<p><strong>Kul:</strong> " + totalSolved + " / " + total + " solved (" + Math.round(totalSolved / total * 100) + "%)</p>" +
+        // Column graph: har topic ki asal pragati, nakli aankda nahi.
+        var chartW = Math.max(320, stats.length * 54), chartH = 150, base = 118;
+        var cols = stats.map(function (t, i) {
+          var pct = Math.round(t.solved / t.total * 100);
+          var h = Math.max(2, pct / 100 * 96), x = 14 + i * 54;
+          return '<rect x="' + x + '" y="' + (base - h) + '" width="34" height="' + h + '" rx="6" fill="#0b4fd6"></rect>' +
+            '<text x="' + (x + 17) + '" y="' + (base - h - 5) + '" text-anchor="middle" font-size="11" font-weight="700">' + pct + '%</text>' +
+            '<text x="' + (x + 17) + '" y="' + (base + 16) + '" text-anchor="middle" font-size="9">' + esc(String(t.topic).slice(0, 9)) + '</text>';
+        }).join("");
+        var graph = '<svg class="analytics-graph" viewBox="0 0 ' + chartW + ' ' + chartH + '" role="img" aria-label="DSA topic analytics graph" style="width:100%;height:auto;display:block;margin:8px 0">' +
+          '<line x1="8" y1="' + base + '" x2="' + (chartW - 8) + '" y2="' + base + '" stroke="#94a3b8" stroke-width="1.5"></line>' + cols + '</svg>';
+        out.innerHTML = "<p><strong>📈 Analytics graph — tumhari growth</strong></p>" + graph +
+          "<p><strong>Kul:</strong> " + totalSolved + " / " + total + " solved (" + Math.round(totalSolved / total * 100) + "%)</p>" +
           stats.map(function (t) {
             var pct = Math.round(t.solved / t.total * 100);
             return "<div>" + esc(t.topic) + " — " + t.solved + "/" + t.total + " (" + pct + "%)" +
@@ -4389,9 +4401,8 @@
         var name = ($("#prof-name") && $("#prof-name").value) || "";
         try { if (!name) name = localStorage.getItem("df-user-name") || ""; } catch (e) {}
         var initials = name.trim().split(/\s+/).map(function (w) { return w[0] || ""; }).slice(0, 2).join("").toUpperCase() || "DT";
-        box.innerHTML = (photo && photo.indexOf("data:image/") === 0) ? '<img alt="Meri profile photo" src="' + esc(photo) + '" />' : '<span>' + esc(initials) + "</span>";
+        box.innerHTML = (photo && photo.indexOf("data:image/") === 0) ? '<img alt="Cover photo" src="' + esc(photo) + '" />' : '<span>' + esc(initials) + '<small class="prof-cover-in">Cover photo</small></span>';
         var rm = $("#prof-photo-remove"); if (rm) rm.hidden = !photo;
-        var ch = $("#prof-photo-change"); if (ch) ch.textContent = photo ? "Photo badlo" : "Apni photo lagao";
       }
       window.__dfRenderAvatar = renderAvatar;
       function savePhotoEverywhere(dataUrl) {
@@ -4504,26 +4515,26 @@
       /* Har section me sambandhit original drawing sajawat (emoji drishya, koi copy tasveer nahi) */
       function initTopicDecor() {
         var scenes = {
-          "top": ["🎓", "📚", "💻", "☕", "🌱"],
-          "field-lab": ["🏭", "⚙️", "🔬", "🧪", "🛠️"],
-          "coding-lab": ["💻", "⌨️", "🤖", "🔁", "🚀"],
-          "dsa-practice": ["🧩", "🌳", "🔢", "⏱️", "🏆"],
-          "pathfinder": ["🗺️", "🧭", "🎯", "🪜", "🌄"],
-          "people-perspective": ["🌿", "📖", "🕯️", "🤝", "💭"],
-          "refreshment": ["🧘", "🎵", "🍵", "🌸", "😌"],
-          "startup-opportunities": ["💼", "📈", "🏢", "💡", "🤝"],
-          "hackathon-news": ["🏆", "⏰", "👥", "💻", "🎉"],
-          "ai-helper": ["🤖", "🧠", "✨", "🛠️", "📚"],
-          "news-live": ["📰", "📡", "🌍", "💹", "🔴"],
-          "plans": ["💳", "🎓", "⭐", "📜", "🤝"],
-          "help-feedback": ["💬", "📩", "🙏", "🛠️", "❤️"]
+          "top": [["🎓","College"],["🐍","Python"],["📊","Data"],["☕","Chai"],["🌱","Growth"]],
+          "field-lab": [["🏭","Factory"],["⚙️","Machine"],["🔬","Shodh"],["🧪","Test"],["🛠️","Kaam"]],
+          "coding-lab": [["💻","Coding"],["⌨️","Type"],["🤖","AI"],["🔁","Revision"],["🚀","Launch"]],
+          "dsa-practice": [["🧩","DSA"],["🌳","Tree"],["🔢","Number"],["⏱️","Samay"],["🏆","Jeet"]],
+          "pathfinder": [["🗺️","Raasta"],["🧭","Disha"],["🎯","Target"],["🪜","Seedhi"],["🌄","Subah"]],
+          "people-perspective": [["🌿","Shanti"],["📖","Kitaab"],["🕯️","Roshni"],["🤝","Saath"],["💭","Soch"]],
+          "refreshment": [["🧘","Dhyaan"],["🎵","Geet"],["🍵","Chai"],["🌸","Phool"],["😌","Aaram"]],
+          "startup-opportunities": [["💼","Job"],["📈","Growth"],["🏢","Company"],["💡","Idea"],["🤝","Network"]],
+          "hackathon-news": [["🏆","Jeet"],["⏰","Samay"],["👥","Team"],["💻","Demo"],["🎉","Khushi"]],
+          "ai-helper": [["🤖","AI Tools"],["🧠","Buddhi"],["✨","Naya"],["🛠️","Kaam"],["📚","Guide"]],
+          "news-live": [["📰","News"],["📡","Live"],["🌍","Duniya"],["💹","Trading"],["🏢","Business"]],
+          "plans": [["💳","Payment"],["🎓","Seekh"],["⭐","Premium"],["📜","Certificate"],["🤝","Bharosa"]],
+          "help-feedback": [["💬","Baat"],["📩","Email"],["🙏","Dhanyavaad"],["🛠️","Sudhaar"],["❤️","Saath"]]
         };
         Object.keys(scenes).forEach(function (id) {
           var sec = document.getElementById(id);
           if (!sec || sec.querySelector(".topic-decor")) return;
           var d = document.createElement("div");
           d.className = "topic-decor"; d.setAttribute("aria-hidden", "true");
-          d.innerHTML = scenes[id].map(function (e) { return "<span>" + e + "</span>"; }).join("");
+          d.innerHTML = scenes[id].map(function (e) { return "<span>" + e[0] + "<small>" + e[1] + "</small></span>"; }).join("");
           sec.appendChild(d);
         });
       }
@@ -4592,10 +4603,10 @@
         try {
           if (sessionStorage.getItem("df-welcome-done")) $("#welcome-overlay").hidden = true;
         } catch (e) {}
-        var wBot = makeBotChecker({
-          tick: "#welcome-bot-tick", sum: "#welcome-bot-sum", label: "#welcome-bot-label",
-          msg: "#welcome-bot-msg", verify: "#welcome-bot-verify"
-        }, function () {
+        // Ek hi login page: Welcome par captcha nahi, sirf Explore.
+        // Bot jaanch sirf asal login page (login.html) par ek baar.
+        var exploreBtn = $("#welcome-explore");
+        if (exploreBtn) exploreBtn.addEventListener("click", function () {
           $("#welcome-overlay").hidden = true;
           try { sessionStorage.setItem("df-welcome-done", "1"); } catch (e) {}
         });
@@ -5115,7 +5126,7 @@
         });
         var photoInput = $("#prof-photo-input");
         if (photoInput) {
-          $("#prof-photo-change").addEventListener("click", function () { photoInput.click(); });
+          var avatarBtn = $("#prof-avatar"); if (avatarBtn) avatarBtn.addEventListener("click", function () { photoInput.click(); });
           $("#prof-photo-remove").addEventListener("click", function () {
             savePhotoEverywhere("");
             $("#prof-photo-status").textContent = "Photo hata di gayi — ab naam ke akshar wala avatar dikhega.";

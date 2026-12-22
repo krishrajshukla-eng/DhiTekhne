@@ -10,6 +10,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.interaction.InteractionSource
@@ -33,6 +34,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -183,24 +189,61 @@ fun rememberLogoBlinkAlpha(): Float {
     return alpha
 }
 
-/** Chhota DT logo nishan jo halka blink karta hai. */
+/**
+ * Ek hi DT logo har jagah — website ke docs/logo.svg jaisa hi chinh:
+ * gehra gola-kona chaukor, D (Dhi) rang-biranga, T (Techne) narangi,
+ * upar Lumiere ka roshni bindu, neeche Marg ki bindiyaan.
+ * App header, Welcome, login aur website — sab par yahi dikhta hai.
+ */
 @Composable
 fun DtLogoMark(modifier: Modifier = Modifier, size: Dp = 34.dp) {
     val alpha = rememberLogoBlinkAlpha()
-    Box(
+    Canvas(
         modifier = modifier
             .size(size)
             .graphicsLayer { this.alpha = alpha }
-            .clip(RoundedCornerShape(12.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFF0B4FD6), Color(0xFF38BDF8))))
-            .semantics { contentDescription = tr("DhiTekhne DT logo") },
-        contentAlignment = Alignment.Center
+            .semantics { contentDescription = tr("DhiTekhne DT logo") }
     ) {
-        Text(
-            text = tr("DT"),
-            color = Color.White,
-            fontWeight = FontWeight.Black,
-            fontSize = 13.sp
-        )
+        // logo.svg ka 64x64 naksha, size ke hisaab se bada-chhota.
+        val k = this.size.minDimension / 64f
+        withTransform({ scale(k, k, pivot = Offset.Zero) }) {
+            drawRoundRect(
+                color = Color(0xFF0B1220),
+                size = Size(64f, 64f),
+                cornerRadius = CornerRadius(14f, 14f)
+            )
+            // D = Dhi (buddhi)
+            val dOuter = Path().apply {
+                moveTo(12f, 12f); lineTo(25f, 12f)
+                cubicTo(35f, 12f, 42f, 20f, 42f, 32f)
+                cubicTo(42f, 44f, 35f, 52f, 25f, 52f)
+                lineTo(12f, 52f); close()
+            }
+            drawPath(
+                dOuter,
+                brush = Brush.linearGradient(
+                    listOf(Color(0xFF22C55E), Color(0xFF0EA5E9), Color(0xFFF97316)),
+                    start = Offset(12f, 12f), end = Offset(42f, 52f)
+                )
+            )
+            val dInner = Path().apply {
+                moveTo(20f, 20f); lineTo(20f, 44f); lineTo(24f, 44f)
+                cubicTo(30f, 44f, 34f, 39f, 34f, 32f)
+                cubicTo(34f, 25f, 30f, 20f, 24f, 20f); close()
+            }
+            drawPath(dInner, color = Color(0xFF0B1220))
+            // T = Techne (kala aur kaushal)
+            val tPath = Path().apply {
+                moveTo(36f, 18f); lineTo(56f, 18f); lineTo(56f, 25f)
+                lineTo(49.5f, 25f); lineTo(49.5f, 52f); lineTo(42.5f, 52f)
+                lineTo(42.5f, 25f); lineTo(36f, 25f); close()
+            }
+            drawPath(tPath, color = Color(0xFFF97316))
+            // Lumiere ka bindu: roshni ki taraf
+            drawCircle(Color(0xFFFACC15), radius = 3f, center = Offset(53f, 11f))
+            // Marg: raaste ki bindiyaan
+            listOf(18f to 0xFF22C55E, 27f to 0xFF0EA5E9, 36f to 0xFFC0C7D1, 45f to 0xFFF97316)
+                .forEach { (x, c) -> drawCircle(Color(c), radius = 1.8f, center = Offset(x, 57f)) }
+        }
     }
 }

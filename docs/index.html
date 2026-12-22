@@ -55,17 +55,8 @@
           <p id="welcome-legend-line">Sapne, mehnat aur rocket vigyaan</p>
           <p class="welcome-legend-credit" id="welcome-legend-credit"></p>
         </div>
-        <p class="subnote">Tick aur chhota sa sum karke Explore Now dabao — seedha andar, koi dusra parda nahi.</p>
-        <div class="bot-check" id="welcome-bot">
-          <label class="bot-row" for="welcome-bot-tick"><input type="checkbox" id="welcome-bot-tick" /> I am not a robot <span class="bot-shield" aria-hidden="true">🛡️</span></label>
-          <div class="bot-sum">
-            <label for="welcome-bot-sum" id="welcome-bot-label">Sum: 3 + 4 = ?</label>
-            <input class="field-input" id="welcome-bot-sum" type="number" inputmode="numeric" autocomplete="off" aria-label="Sum ka jawab" />
-            <button type="button" class="btn-primary" id="welcome-bot-verify">Explore Now</button>
-          </div>
-          <p class="bot-msg" id="welcome-bot-msg" role="status" aria-live="polite"></p>
-          <p class="subnote">Ye jaanch casual bots ko dheema karti hai, asal suraksha nahi hai. Asal suraksha Firebase rules se aati hai; App Check abhi enforced nahi hai — imaandari se.</p>
-        </div>
+        <p class="subnote">Ek hi login page hai — bot jaanch aur login wahi ek saath hoga, do baar nahi.</p>
+        <button type="button" class="btn-primary" id="welcome-explore">Explore Now</button>
       </div>
       <p style="margin-top:20px;color:#c0c7d1;">Developed and Designed by Krishraj Shukla</p>
     </div>
@@ -1264,10 +1255,12 @@
       <button type="button" class="modal-close" id="account-close" aria-label="Close profile">✕</button>
       <h2 id="account-title">Mera Profile</h2>
       <div class="prof-avatar-row">
-        <div class="prof-avatar" id="prof-avatar" aria-label="Meri profile photo"><span id="prof-avatar-initials">DT</span></div>
+        <div>
+          <button type="button" class="prof-avatar" id="prof-avatar" aria-label="Cover photo lagao ya badlo"><span id="prof-avatar-initials">DT</span></button>
+          <p class="prof-cover-label">Cover photo</p>
+        </div>
         <div>
           <div class="modal-actions" style="justify-content:flex-start;">
-            <button type="button" class="btn-primary" id="prof-photo-change">Apni photo lagao</button>
             <button type="button" class="btn-ghost" id="prof-photo-remove" hidden>Photo hatao</button>
           </div>
           <p class="subnote">Telegram jaisa gol avatar. Photo chhoti karke sirf tumhare account me rehti hai — web par lagao to app me bhi dikhegi. Share karne par photo nahi jati.</p>
@@ -1392,7 +1385,7 @@
         <p><strong>No job guarantee:</strong> DhiTekhne seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Core learning free hai; Premium ₹199/month aur Pro ₹499/month hai. Premium payment manual UPI se hota hai — sign in karke transaction / UTR ID jama karte hi 72 ghante ka provisional access account par milta hai (web + app), aur owner ke bhugtan verify karke approve karne par poore 30 din usi account par sakriya hote hain. Naye grahak ko activation code nahi chahiye; purana code sirf legacy website unlock hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 2.0.12</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · DhiTekhne Proprietary License — All Rights Reserved · <span id="site-build">Web build 2.0.13</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 

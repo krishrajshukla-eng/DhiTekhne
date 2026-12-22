@@ -6,6 +6,7 @@ import com.example.ui.trf
 import android.content.Intent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -47,6 +48,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -153,6 +157,7 @@ fun ProgressReportScreen(
                 }
             } else {
                 item { StarCard(report) }
+                item { AnalyticsGraphCard(report) }
                 item { SummaryCard(report) }
                 report.weakestTopic?.let { weak ->
                     if (report.topics.size > 1 && weak.accuracyPercent < 70) {
@@ -316,6 +321,56 @@ private fun SummaryLine(label: String, value: String) {
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.SemiBold
         )
+    }
+}
+
+/**
+ * Analytics graph: asal quiz/interview aankdo ka bar graph.
+ * Koi nakli number nahi — jo attempt diya, wahi dikhta hai.
+ */
+@Composable
+private fun AnalyticsGraphCard(report: ProgressReport) {
+    val bars = buildList {
+        report.quizAccuracyPercent?.let { add(tr("Quiz accuracy") to it) }
+        report.bestQuizPercent?.let { add(tr("Sabse best quiz") to it) }
+        report.interviewAverage?.let { add(tr("Interview average") to it) }
+        report.topics.take(4).forEach { add(tr(it.topicTitle) to it.accuracyPercent) }
+    }
+    if (bars.isEmpty()) return
+    val barColor = MaterialTheme.colorScheme.primary
+    val trackColor = MaterialTheme.colorScheme.surfaceVariant
+    Card(modifier = Modifier.fillMaxWidth().testTag("analytics_graph_card")) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Text(
+                tr("📈 Analytics graph — tumhari growth"),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                tr("Ye graph tumhare asal quiz aur interview se banta hai. Jitni practice, utna saaf graph."),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Canvas(modifier = Modifier.fillMaxWidth().height((bars.size * 34).dp)) {
+                val rowH = size.height / bars.size
+                val barH = rowH * 0.52f
+                bars.forEachIndexed { i, (_, pct) ->
+                    val y = i * rowH + (rowH - barH) / 2f
+                    drawRoundRect(trackColor, Offset(0f, y), Size(size.width, barH), CornerRadius(barH / 2, barH / 2))
+                    val w = size.width * (pct.coerceIn(0, 100) / 100f)
+                    if (w > 0f) drawRoundRect(barColor, Offset(0f, y), Size(w, barH), CornerRadius(barH / 2, barH / 2))
+                }
+            }
+            bars.forEach { (label, pct) ->
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    Text(label, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                    Text("$pct%", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold, color = barColor)
+                }
+            }
+        }
     }
 }
 

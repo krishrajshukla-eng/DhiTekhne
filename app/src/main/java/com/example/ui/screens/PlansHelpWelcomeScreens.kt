@@ -876,29 +876,6 @@ internal fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart
     val tertiaryColor = MaterialTheme.colorScheme.tertiary
     val colors = listOf(primaryColor, secondaryColor, tertiaryColor, secondaryColor)
     val legend = legends.getOrNull(index)
-    var botTick by rememberSaveable { mutableStateOf(false) }
-    var botInput by rememberSaveable { mutableStateOf("") }
-    var botMsg by rememberSaveable { mutableStateOf<String?>(null) }
-    var botSeed by rememberSaveable { mutableIntStateOf(kotlin.random.Random.nextInt(1000, 99999)) }
-    var botIssuedAt by rememberSaveable { mutableLongStateOf(System.currentTimeMillis()) }
-    var botFails by rememberSaveable { mutableIntStateOf(0) }
-    var botLockedUntil by rememberSaveable { mutableLongStateOf(0L) }
-    var botLockLeft by rememberSaveable { mutableIntStateOf(0) }
-    androidx.compose.runtime.LaunchedEffect(botLockedUntil) {
-        while (System.currentTimeMillis() < botLockedUntil) {
-            botLockLeft = ((botLockedUntil - System.currentTimeMillis() + 999) / 1000).toInt()
-            kotlinx.coroutines.delay(500)
-        }
-        botLockLeft = 0
-    }
-    val botNumA = (botSeed % 9) + 3
-    val botNumB = ((botSeed / 7) % 8) + 2
-    val botMinus = botSeed % 2 == 0
-    val botBig = maxOf(botNumA, botNumB)
-    val botSmall = minOf(botNumA, botNumB)
-    val botAnswer = if (botMinus) botBig - botSmall else botNumA + botNumB
-    val botLabel = if (botMinus) "$botBig − $botSmall" else "$botNumA + $botNumB"
-
     @Composable
     fun WelcomeContent(modifier: Modifier = Modifier, scrollable: Boolean = true) {
         Column(
@@ -906,14 +883,8 @@ internal fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            val logoAlpha = rememberLogoBlinkAlpha()
-            Text(
-                tr("DT"),
-                style = MaterialTheme.typography.displayLarge,
-                color = colors[index % colors.size],
-                fontWeight = FontWeight.Black,
-                modifier = Modifier.graphicsLayer { alpha = logoAlpha }
-            )
+            // Wahi DT logo jo header, login aur website par hai.
+            DtLogoMark(size = 84.dp)
             Spacer(modifier = Modifier.height(8.dp))
                 Text(tr("Welcome to DhiTekhne"), style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onBackground, textAlign = TextAlign.Center)
                 Text(
@@ -1001,97 +972,20 @@ internal fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart
                         }
                     }
                 }
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(18.dp))
+                // Ek hi login page: Welcome par koi captcha/login nahi.
+                // Bot jaanch sirf asal login page par ek baar hoti hai.
+                Button(
+                    onClick = onStart,
+                    modifier = Modifier.fillMaxWidth().height(56.dp).testTag("welcome_start_button")
+                ) { Text(tr("Explore Now"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
+                Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    tr("Please confirm you are human and solve the short sum to continue."),
+                    tr("Aage ek hi login page khulega — wahi par bot jaanch aur login ek saath hoga."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
-                Spacer(modifier = Modifier.height(8.dp))
-                run {
-                    // Bot checker: tick + jod-ghata sum + samay jaanch + galat koshish par rukawat.
-                    Surface(
-                        shape = RoundedCornerShape(18.dp),
-                        color = MaterialTheme.colorScheme.surface,
-                        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Checkbox(
-                                    checked = botTick,
-                                    onCheckedChange = {
-                                        botTick = it; botMsg = null
-                                        if (it && botInput.trim().toIntOrNull() == botAnswer && botLockLeft == 0) onStart()
-                                    },
-                                    modifier = Modifier.testTag("welcome_not_robot_tick")
-                                )
-                                Text(
-                                    tr("I am not a robot"),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Spacer(modifier = Modifier.weight(1f))
-                                Text(tr("🛡️"), fontSize = 24.sp)
-                            }
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                OutlinedTextField(
-                                    value = botInput,
-                                    onValueChange = {
-                                        val newValue = it.filter { ch -> ch.isDigit() }.take(3)
-                                        botInput = newValue; botMsg = null
-                                        // Tick aur sum kisi bhi kram me — sahi jawab + tick = turant aage.
-                                        if (botTick && newValue.trim().toIntOrNull() == botAnswer && botLockLeft == 0) onStart()
-                                    },
-                                    label = { Text(trf("Sum: %1\$s = ?", botLabel)) },
-                                    singleLine = true,
-                                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
-                                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
-                                    ),
-                                    modifier = Modifier.weight(1f).testTag("welcome_bot_sum_input")
-                                )
-                                Button(
-                                    onClick = {
-                                        when {
-                                            botLockLeft > 0 -> botMsg = trf("Ruko, %1\$s second baki hain.", botLockLeft)
-                                            !botTick -> botMsg = "Please tick \u201cI am not a robot\u201d first."
-                                            botInput.trim().toIntOrNull() == botAnswer -> onStart()
-                                            else -> {
-                                                botFails++
-                                                botMsg = trf("Incorrect answer. A new sum has been generated. (%1\$s/3)", botFails)
-                                                if (botFails >= 3) botLockedUntil = System.currentTimeMillis() + minOf(120, 30 * (1 shl (botFails - 3))) * 1000L
-                                                botSeed = kotlin.random.Random.nextInt(1000, 99999); botTick = false; botInput = ""; botIssuedAt = System.currentTimeMillis()
-                                            }
-                                        }
-                                    },
-                                    enabled = botLockLeft == 0,
-                                    modifier = Modifier.height(52.dp).testTag("welcome_start_button")
-                                ) { Text(tr("Explore Now")) }
-                            }
-                            if (botLockLeft > 0) {
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Text(
-                                    trf("⏳ Bahut galat koshish ho gayi. %1\$s second ruko, phir naya sum milega.", botLockLeft),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.error
-                                )
-                            }
-                            if (botMsg != null) {
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Text(tr(botMsg!!), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-                            }
-                            Spacer(modifier = Modifier.height(6.dp))
-                            Text(
-                                tr("This check deters automated access. Account security is enforced by Firebase Authentication and Firestore rules."),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
             Spacer(modifier = Modifier.height(18.dp))
             Text(
                 tr("Developed and designed by Krishraj Shukla"),
