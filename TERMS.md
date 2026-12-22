@@ -4,7 +4,7 @@ _Last updated: 18 December 2026. Ye shartein DhiTekhne website aur Android app d
 
 ## 1. DhiTekhne kya hai
 
-DhiTekhne ek practical engineering aur career-learning platform hai — college students, fresh graduates aur early-career engineers ke liye. Isme Field Lab problems, DSA practice, Career Pathway, Refreshment aur Wanda AI helper shamil hain. DhiTekhne open source hai (MIT License); code GitHub par hai.
+DhiTekhne ek practical engineering aur career-learning platform hai — college students, fresh graduates aur early-career engineers ke liye. Isme Field Lab problems, DSA practice, Career Pathway, Refreshment aur Wanda AI helper shamil hain. DhiTekhne ka code proprietary hai (All Rights Reserved); bina likhit anumati ke code copy, badal, baant ya bech nahi sakte.
 
 ## 2. Free aur paid plans
 

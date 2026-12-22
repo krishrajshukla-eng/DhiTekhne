@@ -1,21 +1,22 @@
-MIT License
+DhiTekhne Proprietary License
 
-Copyright (c) 2026 Krish Raj Shukla (krishrajshukla-eng)
+Copyright (c) 2026 Krish Raj Shukla (krishrajshukla-eng). All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This software, including its source code, design, content, documentation,
+name, logo and associated files (the "Software"), is the exclusive property
+of Krish Raj Shukla.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+No permission is granted to any person to copy, reproduce, modify, adapt,
+translate, distribute, publish, sublicense, sell, rent, lease, or create
+derivative works from the Software, in whole or in part, or to use the
+Software to build, operate or offer any competing or similar product or
+service, except with the prior written permission of the copyright holder.
+
+Viewing this repository, or using the official DhiTekhne app and website as
+an end user under their terms, does not grant any right in the Software
+itself. Third-party libraries and content included in or used by the
+Software remain under their own respective licenses.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
