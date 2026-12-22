@@ -184,6 +184,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
 import kotlin.math.roundToInt
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PlansSection(
     onOpenProfile: () -> Unit,
@@ -334,7 +335,7 @@ internal fun PlansSection(
         // Premium Notes: ₹199 engineering field notes, ₹499 banking notes.
         run {
             val live = entitlement?.isLive() == true
-            val proLive = live && entitlement.plan.contains("PRO", ignoreCase = true)
+            val proLive = live && entitlement?.plan?.contains("PRO", ignoreCase = true) == true
             var noteField by rememberSaveable { mutableStateOf(com.example.data.catalog.NotesCatalog.engineering.first().field) }
             val chosen = com.example.data.catalog.NotesCatalog.engineering.firstOrNull { it.field == noteField }
                 ?: com.example.data.catalog.NotesCatalog.engineering.first()
