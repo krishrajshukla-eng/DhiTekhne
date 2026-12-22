@@ -100,6 +100,7 @@ import androidx.compose.material.icons.outlined.ZoomIn
 import androidx.compose.material.icons.outlined.ZoomOut
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Button
@@ -308,8 +309,8 @@ internal fun PlansSection(
         }
         listOf(
             Triple("Free ₹0", "Learn, Practice, Career, Refreshment, AI Helper, News, Hackathon aur Help — core learning free.", "Hamesha free"),
-            Triple(if (couponApplied) "Premium ₹149/month" else "Premium ₹199/month", "Weekly planner, DSA analytics, offline pack and Progress Certificate.", "Share your profile for the certificate"),
-            Triple(if (couponApplied) "Pro ₹399" else "Pro ₹499", "Premium sab kuch + Field Lab deep playbooks aur evaluation checklist.", "Gehri engineering soch ke liye")
+            Triple(if (couponApplied) "Premium ₹149/month" else "Premium ₹199/month", "Weekly planner, DSA analytics, offline pack, Progress Certificate aur chuni engineering field ke Premium Notes.", "Field chuno, notes padho"),
+            Triple(if (couponApplied) "Pro ₹399" else "Pro ₹499", "Premium sab kuch + Banking Notes, Field Lab deep playbooks aur evaluation checklist.", "Banking + engineering dono ke liye")
         ).forEach { (title, body, note) ->
             Surface(
                 modifier = Modifier.fillMaxWidth(),
@@ -326,6 +327,45 @@ internal fun PlansSection(
                     }
                     if (title.startsWith("Pro")) {
                         Button(onClick = { checkoutPlan = "Pro"; checkoutMethod = "UPI"; showPaymentPage = true }, modifier = Modifier.fillMaxWidth().testTag("open_payment_pro")) { Text(tr("Pro payment page kholo")) }
+                    }
+                }
+            }
+        }
+        // Premium Notes: ₹199 engineering field notes, ₹499 banking notes.
+        run {
+            val live = entitlement?.isLive() == true
+            val proLive = live && entitlement.plan.contains("PRO", ignoreCase = true)
+            var noteField by rememberSaveable { mutableStateOf(com.example.data.catalog.NotesCatalog.engineering.first().field) }
+            val chosen = com.example.data.catalog.NotesCatalog.engineering.firstOrNull { it.field == noteField }
+                ?: com.example.data.catalog.NotesCatalog.engineering.first()
+            Surface(
+                modifier = Modifier.fillMaxWidth().testTag("premium_notes"),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(tr("Premium Notes — engineering field chuno (₹199)"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(tr("Apne shabdon me genuine revision notes. Pehla point sample free hai; poore notes Premium se, Banking Notes Pro (₹499) se khulte hain."),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        items(com.example.data.catalog.NotesCatalog.engineering) { fn ->
+                            FilterChip(selected = noteField == fn.field, onClick = { noteField = fn.field },
+                                label = { Text(fn.emoji + " " + tr(fn.field)) })
+                        }
+                    }
+                    chosen.points.forEachIndexed { i, point ->
+                        Text(
+                            if (i == 0 || live) "• " + tr(point) else "🔒 " + tr("Premium se khulega"),
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                    Text(tr("🏦 Banking Notes — Pro ₹499"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    com.example.data.catalog.NotesCatalog.banking.points.forEachIndexed { i, point ->
+                        Text(
+                            if (i == 0 || proLive) "• " + tr(point) else "🔒 " + tr("Pro se khulega"),
+                            style = MaterialTheme.typography.bodyMedium
+                        )
                     }
                 }
             }

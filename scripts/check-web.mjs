@@ -43,6 +43,7 @@ const loginHtml = fs.readFileSync(path.join(docs, "login.html"), "utf8");
 check("login branches AIML AIFS", (loginHtml.match(/AIML/g) || []).length >= 2 && (loginHtml.match(/>AIFS</g) || []).length >= 2);
 check("login core save profileComplete par nahi rukta", !loginHtml.includes("guardianConsent: merged.guardianConsent, profileComplete: true"));
 check("login pakka username effective hai", loginHtml.includes("claimedUsername") && loginHtml.includes("effectiveUsername"));
+check("premium notes 199 engineering 499 banking", html.includes('id="premium-notes"') && html.includes("Banking Notes — Pro ₹499") && js.includes("FIELD_NOTES_SAMPLE"));
 check("news trending SSC UPSC banking categories", js.includes('"SSC"') && js.includes('"UPSC"') && js.includes('"Banking"') && js.includes('"Income Tax"'));
 check("civil services recruitment official sources", html.includes("Civil Services & Recruitment") && html.includes("https://upsc.gov.in") && html.includes("https://www.ibps.in"));
 check("news channel legal name badge hai", js.includes("newsSourceBadge") && css.includes(".news-source-badge"));

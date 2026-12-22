@@ -4357,6 +4357,23 @@
         var initials = String(name || "").split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join("");
         return '<span class="news-source-badge"><span class="news-source-mark" aria-hidden="true">' + esc(initials) + '</span><span class="news-source-name">' + esc(name) + '</span></span>';
       }
+      var FIELD_NOTES_SAMPLE = {
+        "CSE / IT": "DSA: array/string ke baad hashmap, two-pointer aur sliding window sabse zyada kaam aate hain.",
+        "AIML / AIFS": "ML ki neev: data saaf karo, train/test alag rakho, phir hi model par bharosa karo.",
+        "ECE": "Digital: Boolean algebra aur K-map se circuit chhota aur sasta banta hai.",
+        "Electrical": "Kirchhoff: node par current ka yog zero (KCL), band loop me voltage ka yog zero (KVL).",
+        "Mechanical": "Thermodynamics: urja banti-bigadti nahi, sirf roop badalti hai (pehla niyam).",
+        "Civil": "Concrete dabav me majboot, khinchav me kamzor — isiliye sariya (steel) lagta hai.",
+        "Data Science": "Pehle data samjho, phir graph, phir model — ulta kram galti deta hai."
+      };
+      function initPremiumNotes() {
+        var sel = document.getElementById("notes-field"), out = document.getElementById("notes-output");
+        if (!sel || !out) return;
+        function show() {
+          out.innerHTML = "<p>• " + esc(FIELD_NOTES_SAMPLE[sel.value] || "") + "</p><p>🔒 Baaki notes Premium (₹199) se khulenge.</p>";
+        }
+        sel.addEventListener("change", show); show();
+      }
       function renderNews() {
         var all = newsItems();
         var list = all.filter(function (n) { return newsCat === "Sab" || n.cat === newsCat; });
@@ -5236,7 +5253,7 @@
       initAvatarGreeting();
       initTimeGreeting();
       initAiHelper();
-      initNews();
+      initPremiumNotes(); initNews();
       initNewsSubmit();
       initProfile();
       initSectionSlides();
