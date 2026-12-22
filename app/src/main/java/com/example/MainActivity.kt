@@ -1767,6 +1767,8 @@ private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
                 MainTab.AI_HELPER -> androidx.compose.ui.graphics.Color(0xFF6D4BD8)
                 MainTab.NEWS -> androidx.compose.ui.graphics.Color(0xFF2563EB)
                 MainTab.HACKATHON -> androidx.compose.ui.graphics.Color(0xFFEA580C)
+                MainTab.REELS -> androidx.compose.ui.graphics.Color(0xFFDB2777)
+                MainTab.UPSC -> androidx.compose.ui.graphics.Color(0xFF334155)
                 MainTab.HELP -> androidx.compose.ui.graphics.Color(0xFF0B4FD6)
             }
             Box(
@@ -1901,6 +1903,8 @@ private fun TopicDecorStrip(currentTab: MainTab) {
         MainTab.AI_HELPER -> listOf("🤖" to "AI Tools", "🧠" to "Buddhi", "✨" to "Naya", "🛠️" to "Kaam", "📚" to "Guide")
         MainTab.NEWS -> listOf("📰" to "News", "📡" to "Live", "🌍" to "Duniya", "💹" to "Trading", "🏢" to "Business")
         MainTab.HACKATHON -> listOf("🏆" to "Jeet", "⏰" to "Samay", "👥" to "Team", "💻" to "Demo", "🎉" to "Khushi")
+        MainTab.REELS -> listOf("🎬" to "Reels", "💡" to "Seekh", "🔥" to "Josh", "🌍" to "GK", "🧩" to "Tricky")
+        MainTab.UPSC -> listOf("🏛️" to "UPSC", "👮" to "IPS", "🧑‍💼" to "Collector", "🎖️" to "SSP", "🔒" to "Jald")
         MainTab.HELP -> listOf("💬" to "Baat", "📩" to "Email", "🙏" to "Dhanyavaad", "🛠️" to "Sudhaar", "❤️" to "Saath")
     }
     val reducedMotion = rememberReducedMotion()
