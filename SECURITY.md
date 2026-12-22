@@ -125,10 +125,10 @@ What is public by design, and why it still needs owner-side limits:
   takneeki roop se visitor ko dikhta hai — ye har website ke saath hota
   hai. App ka Kotlin code, backend niyam aur baaki source band rahenge.
 - App download website se hota hai:
-  https://dhitekhne.pages.dev/DhiTekhne-Android.apk — release workflow
-  signed APK ko `docs/DhiTekhne-Android.apk` me rakh deta hai. Naya
-  release: `release-request.txt` me tag badlo aur merge commit me
-  `[release-apk]` likho, ya workflow haath se chalao.
+  https://dhitekhne.pages.dev/DhiTekhne-Android.apk — signed APK
+  `docs/DhiTekhne-Android.apk` me rakhi jati hai. Poora bandobast aur
+  owner ke aakhiri kadam `docs/startup/Code-Private-Bandobast.md` me
+  hain.
 - GitHub Pages mirror band kar diya gaya hai (private repo par ye muft
   nahi hai). Sirf dhitekhne.pages.dev asal website hai.
 - Private repo par GitHub Actions ke muft minute seemit hain (mahine ke
