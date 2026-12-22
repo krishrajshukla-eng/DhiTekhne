@@ -15,5 +15,5 @@
     "test:rules": "firebase emulators:exec --only firestore \"node --test firestore.test.js\"",
     "check:secrets": "node scripts/check-secrets.mjs"
   },
-  "version": "2.0.8"
+  "version": "2.0.9"
 }

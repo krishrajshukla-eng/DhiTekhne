@@ -2071,3 +2071,8 @@
 #hackathon-path h4 { margin: 16px 0 6px; }
 #hackathon-path .check-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; cursor: pointer; }
 #hackathon-path .check-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: #1d6fb8; flex: none; cursor: pointer; }
+
+.prof-avatar{border:0;cursor:pointer;font:inherit}
+.prof-avatar span{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.prof-cover-in{font-size:11px;font-weight:800;letter-spacing:.02em}
+.prof-cover-label{text-align:center;font-weight:800;margin:6px 0 0}

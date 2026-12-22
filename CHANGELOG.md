@@ -4,6 +4,16 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
+## [2.0.9] - 2026-12-22
+
+- **Ek hi login page (app + web)**: Welcome par captcha hata diya — Welcome sirf swagat, bhasha aur Explore hai. Bot jaanch aur login sirf ek asal login page par ek baar hota hai. Pehle Welcome captcha ke baad login captcha aata tha, do login page jaise lagte the.
+- **Umar baar-baar nahi maangegi**: register/login ke turant baad profile jaanch kabhi naam/umar save hone se pehle jaag jaati thi, isliye umar dobara maangti thi. Ab jaanch thodi der dobara-dobara hoti hai, account me umar pehle se ho to wahi yaad kar leti hai, aur web register me bhi umar (18 se kam par abhibhavak anumati tick ke saath) account me save hoti hai — app/web dono me ek baar hi maangi jayegi.
+- **Ek hi DT logo har jagah**: app header, Welcome, login aur website par wahi DT chinh (website ke logo.svg jaisa). Login page ka purana alag cube logo hata diya.
+- **Profile cover photo**: KR wale gole par "Cover photo" likha hai, gola dabate hi photo lagti/badli hai. "Apni photo lagao" button hata diya (app + web).
+- **Analytics graph**: app Progress Report me asal quiz/interview aankdo ka bar graph, web DSA analytics me topic column graph. Nakli aankda nahi — jo practice ki, wahi dikhta hai.
+- **Branch sajawat me naam**: har section ki chinh-patti me chinh ke neeche naam bhi (Python, Data, News, Trading, Business aadi), app + web.
+- Website footer ka purana MIT daava sahi kiya: DhiTekhne Proprietary License. Web build 2.0.13.
+
 ## [2.0.8] - 2026-12-21
 
 - **Firestore rules suraksha sudhaar (bahari line-by-line review ke baad)**: upvote ginati doc ke saath bandhi (akele doc bana/hata kar ginati ghumana band), ek account ek username (`user_usernames` record, squatting band, profile se juda), premium me ek samay par ek pending request + transaction ID registry (ek ID duniya bhar me ek baar, request doc account se juda), public naam account ke token naam se bandha (nakli naam band), roz ka ek visit doc aur har section ka roz ek activity doc (spam seema), quiz score correctCount se bandha, list item ki type/lambai jaanch, 18 se kam umar par mata-pita/abhibhavak anumati ka tick lazmi (app me tick joda). Comment ginati create par bandhi. **Owner ko nayi `firestore.rules` Firebase console me publish karni hongi tabhi ye suraksha live hogi** — app/web naye niyamo ke hisaab se bhejta hai, isliye rules aur naya version saath-saath aana chahiye. App Check abhi bhi enforced nahi hai; ye daava nahi hai ki sab suraksha poori ho gayi.

@@ -50,15 +50,9 @@ async function openSite(page) {
   });
   await page.goto(base + "/");
   await expect(page).toHaveTitle(/DhiTekhne/);
-  // Welcome captcha: tick + sum, phir Explore Now.
-  const tick = page.locator("#welcome-bot-tick");
-  if (await tick.isVisible().catch(() => false)) {
-    const label = await page.locator("#welcome-bot-label").innerText();
-    const nums = label.match(/\d+/g).map(Number);
-    await tick.check();
-    await page.locator("#welcome-bot-sum").fill(String(nums[0] + nums[1]));
-    await page.locator("#welcome-bot-verify").click();
-  }
+  // Welcome par captcha nahi: sirf Explore Now. Login/captcha ek hi login page par.
+  const explore = page.locator("#welcome-explore");
+  if (await explore.isVisible().catch(() => false)) await explore.click();
 }
 
 test("home khulta hai aur 8 section dikhte hain", async ({ page }) => {

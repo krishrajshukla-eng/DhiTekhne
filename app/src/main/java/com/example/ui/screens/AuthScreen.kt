@@ -78,6 +78,7 @@ import androidx.credentials.CredentialManager
 import com.example.R
 import com.example.data.firebase.attemptAutoSignIn
 import com.example.data.firebase.onGoogleSignInClicked
+import com.example.ui.components.DtLogoMark
 import com.example.ui.theme.CyanPrimaryDark
 import com.example.ui.theme.MidnightBackground
 import com.example.ui.theme.MidnightSurface
@@ -207,13 +208,8 @@ fun AuthScreen(
                 Spacer(modifier = Modifier.height(20.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Image(
-                        painter = painterResource(id = R.drawable.ic_dataforge_mark_1797012787510),
-                        contentDescription = tr("DhiTekhne logo"),
-                        modifier = Modifier
-                            .size(56.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                    )
+                    // Wahi DT logo jo app header, Welcome aur website par hai.
+                    DtLogoMark(size = 56.dp)
                     Spacer(modifier = Modifier.width(14.dp))
                     Column {
                         Text(
@@ -711,7 +707,7 @@ private fun GoogleGMark() {
 fun savePendingPersonalProfile(context: android.content.Context, uid: String, name: String, age: Int, guardianConsent: Boolean = false) {
     context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
         .edit().putString("name_$uid", name).putInt("age_$uid", age)
-        .putBoolean("guardian_consent_$uid", guardianConsent).apply()
+        .putBoolean("guardian_consent_$uid", guardianConsent).commit()
 }
 
 fun pendingGuardianConsent(context: android.content.Context, uid: String): Boolean =
@@ -787,12 +783,12 @@ fun savePersonalProfile(
         }
         task.addOnCompleteListener {
             context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
-                .edit().putBoolean("done_" + user.uid, true).apply()
+                .edit().putBoolean("done_" + user.uid, true).commit()
             onDone()
         }
     }.addOnFailureListener {
         context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
-            .edit().putBoolean("done_" + user.uid, true).apply()
+            .edit().putBoolean("done_" + user.uid, true).commit()
         onDone()
     }
 }
@@ -804,8 +800,13 @@ fun savePersonalProfile(
 @Composable
 fun ProfileSetupScreen(initialName: String, onDone: () -> Unit) {
     val context = LocalContext.current
-    var name by remember { mutableStateOf(initialName) }
-    var ageText by remember { mutableStateOf("") }
+    // Pehle di gayi naam/umar dobara mat maango: pending profile se bhar do.
+    val pending = remember {
+        com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid
+            ?.let { pendingPersonalProfile(context, it) }
+    }
+    var name by remember { mutableStateOf(pending?.first ?: initialName) }
+    var ageText by remember { mutableStateOf(pending?.second?.toString() ?: "") }
     var guardianConsent by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
