@@ -30,3 +30,14 @@ app/google-services.json
 # Prerender build output and script dependencies
 dist/
 node_modules/
+
+# Secrets: kabhi commit mat karo (bill aur account dono ka khatra).
+# .env.example sirf khaali namuna hai, usme asal value kabhi mat likho.
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+**/google-services.json
+*service-account*.json
+*service_account*.json

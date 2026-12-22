@@ -64,3 +64,54 @@ Please **do not** open a public GitHub issue for a security problem. Email
 
 We aim to acknowledge reports within 48 hours. Never send passwords, OTPs,
 keystores or other secrets in a report.
+
+## Bill protection (API-key abuse)
+
+Audited 2026-12-22: no private API key, password, private key, service
+account file, keystore or payment-gateway secret is committed in this
+repository. `npm run check:secrets` (part of `npm test`) scans the tree and
+fails if one appears; it reports only file/line/pattern, never the value.
+
+What is public by design, and why it still needs owner-side limits:
+
+- The Firebase **web apiKey** (`docs/firebase-config.js`) and the reCAPTCHA
+  **site key** are identifiers every visitor's browser receives; they are
+  not passwords. But an unrestricted Google API key can be copied and used
+  against other Google APIs enabled on the same project, which can create
+  usage and, on a paid plan, a bill. The owner should restrict that key in
+  Google Cloud Console (APIs & Services > Credentials): HTTP-referrer
+  restriction to the DhiTekhne domains, and API restriction to only the
+  Firebase APIs the website uses.
+- The Firebase project is on the free Spark plan, so Firebase itself does
+  not bill; usage stops at quota instead. Before ever upgrading to Blaze,
+  set a budget alert in Google Cloud Billing and enforce App Check first.
+- AI calls use Firebase AI Logic (app) and free keyless endpoints or the
+  visitor's own key (web); no owner-paid AI key ships in client code. The
+  optional Cloudflare Worker reads its Gemini key from a Worker secret
+  (`wrangler secret put`), never from this repo, and rate-limits per IP.
+- GitHub Actions secrets (signing keystore, passwords, Firebase config)
+  live only in GitHub's secret store; workflows never echo them, and no
+  workflow runs on `pull_request_target`.
+
+## Lifetime-free and user-document safety
+
+- **Free by design:** hosting (Cloudflare Pages / GitHub Pages), Firebase
+  Spark plan, GitHub Actions for this public repo, and free/keyless AI
+  endpoints with a local fallback. Nothing in the code requires a paid
+  plan, a paid API key, or a card on file. If a free quota is ever
+  exhausted, features degrade (AI falls back to on-device answers, Firebase
+  stops at quota) instead of billing the owner. Do not upgrade any service
+  to a paid plan without first setting a budget alert (see above).
+- **User documents:** each user's profile, progress, devices, reviews and
+  premium requests live under their own account in Firestore and are
+  protected by the rules above — another signed-in user cannot read or
+  write them, and signed-out visitors get nothing. Passwords never reach
+  DhiTekhne (Firebase Auth only), Wanda questions are not stored in the
+  owner view, profile photos stay in the owner's own account document, and
+  "Delete My Data" removes the user's documents. The owner queue shows
+  only what moderation needs (name/email/activity/premium request/review),
+  never passwords or AI question text.
+- **Leak response:** if a real secret ever appears in this repo, removing
+  the file is not enough — rotate/revoke it at the provider first, then
+  clean the history. `npm run check:secrets` exists to catch it before
+  commit.
