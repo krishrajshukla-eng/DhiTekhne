@@ -51,7 +51,7 @@ Koi taiyaar-shuda screenshot/video daava nahi hai — asal product khud kholkar 
 4. **Practice** me ek DSA sawal tick karo, page band karke dobara kholo — progress browser me save rehta hai.
 5. Android app ke liye [latest release](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest) se **DhiTekhne-Android.apk** lo.
 
-![DhiTekhne share image](docs/og-image.png)
+![DhiTekhne share image](docs/og-image.svg)
 
 *Upar wali tasveer share/OG image hai, app ka screenshot nahi. Asal phone screenshot aur 90-second demo video tabhi jode jayenge jab ve asal device par liye jayenge — nakli ya taiyaar ki hui tasveer ko screenshot kehkar nahi lagaya jayega.*
 
