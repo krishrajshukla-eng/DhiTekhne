@@ -128,7 +128,7 @@ object WandaLocalKnowledge {
         return when {
             // Greeting ke saath asal sawal ho to sirf greeting par mat ruko.
             q.length < 60 && containsAny(q, "how are you", "how r u", "how's it going", "kya haal", "kaise ho", "kaisi ho", "क्या हाल", "कैसे हो", "कैसी हो") &&
-                !containsAny(q, "what can you", "how can you help", "kya kar sakti", "kya madad", "madad", "मदद", "क्या कर सकती", "python", "पायथन", "gate", "data science", "डेटा साइंस", "machine learning", "मशीन लर्निंग", "kya hai", "क्या है", "what is", "explain", "samjhao") ->
+                !containsAny(q, "what can you", "how can you help", "kya kar sakti", "kya madad", "madad", "मदद", "क्या कर सकती", "python", "पायथन", "gate", "data science", "डेटा साइंस", "data engineer", "डेटा इंजीनियर", "machine learning", "मशीन लर्निंग", "premium", "man nahi", "kya hai", "क्या है", "what is", "explain", "samjhao") ->
                 pick("I'm doing well, thank you! How are you$namePart?",
                     "मैं ठीक हूँ, धन्यवाद! आप कैसे हैं$namePart?",
                     "Main theek hu, dhanyavaad! Aap kaise hain$namePart?")
@@ -136,6 +136,12 @@ object WandaLocalKnowledge {
                 pick("Hello$namePart! I'm Wanda. How are you$namePart?",
                     "नमस्ते$namePart! मैं Wanda हूँ। आप कैसे हैं$namePart?",
                     "Hello$namePart! Main Wanda hu. Aap kaise hain$namePart?")
+            // "Thank you Wanda, bye!" — shukriya ke saath vidaai ka jawab bhi do.
+            q.length < 60 && containsAny(q, "thank", "shukriya", "dhanyavaad", "धन्यवाद", "शुक्रिया") &&
+                containsAny(q, "bye", "goodbye", "see you", "alvida", "अलविदा", "good night", "शुभ रात्रि") ->
+                pick("You're welcome! Bye — see you soon, take care!",
+                    "आपका स्वागत है! अलविदा — फिर मिलेंगे, अपना ख्याल रखिए!",
+                    "Dhanyavaad! Bye — phir milenge, apna khayal rakhna!")
             q.length < 30 && (q.startsWith("thank") || q.startsWith("shukriya") || q.startsWith("dhanyavaad") || q.startsWith("धन्यवाद") || q.startsWith("शुक्रिया")) && !containsAny(q, "samjhao", "batao", "explain", "seekhna") ->
                 pick("You're welcome! Happy to help.", "आपका स्वागत है! मदद करके खुशी हुई।", "Dhanyavaad! Madad karke khushi hui.")
             q.trimEnd('.', '!', ' ') in listOf("bye", "goodbye", "see you", "alvida", "अलविदा", "good night", "शुभ रात्रि") ->
@@ -170,7 +176,14 @@ object WandaLocalKnowledge {
                 "Core learning hamesha free hai. Premium ₹199/month aur Pro ₹499/month Plans section se UPI se hota hai. " +
                     "Sign in karke payment ke baad transaction / UTR ID bhejo: 72 ghante ka provisional access " +
                     "turant account par shuru hoga, jaanch approve hone par poora 30 din sakriya hoga. " +
+                    "Premium me weekly practice planner, DSA topic analytics, printable progress certificate aur offline pack milta hai; " +
+                    "Pro me iske saath Field Lab deep playbooks, advanced evaluation checklist aur portfolio write-up ki roop-rekha. " +
                     "Premium tools website par account se khulte hain; app me account status dikhta hai. Naye grahak ko activation code nahi chahiye."
+            containsAny(q, "data engineer", "data engineering", "डेटा इंजीनियर") ->
+                "Data engineer woh pipeline banata hai jo kaccha data ikattha, saaf aur vyavasthit karti hai, " +
+                    "taaki analyst aur data scientist uska bharosemand use kar sakein. Aam tools SQL aur Python hain. " +
+                    "Sahi shuruaat: pehle SQL, phir Python, phir ye samajhna ki data source se table tak kaise pahunchta hai."
+
             containsAny(q, "roadmap", "shuru", "start", "kaise seekhu", "study plan", "padhai plan") ->
                 "Chhota plan rakho: pehle ek track chuno (Data Science, Data Engineering ya Analyst), " +
                     "phir roz ek topic aur ek coding problem. Home screen ke Roadmap section me " +
@@ -248,10 +261,11 @@ object WandaLocalKnowledge {
         containsAny(q, "dsa", "leetcode", "coding", "problem") -> "For DSA: start with arrays and strings, then two pointers and sliding window, then trees and graphs. Two problems a day, understood properly."
         containsAny(q, "job", "interview", "career") -> "For a job: one strong skill, a project you can show, and interview practice. The Career Hub helps with mock interviews and portfolio."
         containsAny(q, "roadmap", "start", "plan", "learn") -> "Keep a small plan: pick one track, then one topic and one coding problem daily. Your week-wise plan is in the Roadmap section."
-        containsAny(q, "motivat", "tired", "stress") -> "Feeling tired is fine; stopping is not. Rest two minutes, breathe, then pick one small task for today. I'm right here."
+        containsAny(q, "data engineer", "data engineering") -> "A data engineer builds the pipelines that collect, clean and organise raw data so analysts and data scientists can use it reliably. The usual tools are SQL and Python — learn SQL first, then Python."
+        containsAny(q, "motivat", "tired", "stress", "can't focus", "cannot focus", "no motivation") -> "Feeling tired is fine; stopping is not. Rest two minutes, breathe, then pick one small task for today. I'm right here."
         containsAny(q, "python", "data science", "machine learning", "ml") -> "Start with Python, then statistics, then machine learning. Learn by running code in the Notebook section."
         containsAny(q, "sql", "database") -> "SQL order: SELECT and WHERE, then JOIN, then GROUP BY, then window functions. Write five queries by hand daily."
-        containsAny(q, "premium", "plan", "payment", "upi") -> "Core learning is always free. Premium is ₹199 and Pro is ₹499, paid by UPI from the Plans section. Sign in and submit your transaction / UTR ID after payment: 72-hour provisional access starts on your account immediately, and after verification the full 30 days are activated on the same account. New customers do not need an activation code."
+        containsAny(q, "premium", "plan", "payment", "upi") -> "Core learning is always free. Premium is ₹199 and Pro is ₹499, paid by UPI from the Plans section. Premium adds a weekly practice planner, DSA topic analytics, a printable progress certificate and an offline pack; Pro adds Field Lab deep playbooks, an advanced evaluation checklist and a portfolio write-up outline. Sign in and submit your transaction / UTR ID after payment: 72-hour provisional access starts on your account immediately, and after verification the full 30 days are activated on the same account. New customers do not need an activation code."
         else -> "Got it. Let me answer directly: break the question into small parts and do the most important part today. Tell me a little more — is this about studies, coding, career, or daily life?"
     }
 
@@ -261,10 +275,11 @@ object WandaLocalKnowledge {
         containsAny(q, "dsa", "coding", "कोडिंग") -> "DSA के लिए: पहले array और string, फिर two-pointer और sliding window, फिर tree और graph। रोज़ 2 सवाल, समझकर।"
         containsAny(q, "job", "interview", "career", "नौकरी") -> "नौकरी के लिए: एक मज़बूत skill, दिखाने लायक project, और interview अभ्यास। Career Hub में mock interview की मदद मिलेगी।"
         containsAny(q, "roadmap", "शुरू", "plan", "सीख") -> "छोटा plan रखो: पहले एक track चुनो, फिर रोज़ एक topic और एक coding सवाल। हफ़्ते-वार plan Roadmap हिस्से में बनेगा।"
-        containsAny(q, "motivat", "थक", "stress") -> "थकना गलत नहीं है, रुक जाना गलत है। 2 minute आराम करो, फिर आज का एक छोटा काम चुनो। मैं यहीं हूँ।"
+        containsAny(q, "data engineer", "डेटा इंजीनियर") -> "डेटा इंजीनियर वह pipeline बनाता है जो कच्चा डेटा इकट्ठा, साफ़ और व्यवस्थित करती है, ताकि analyst और data scientist उसका भरोसेमंद उपयोग कर सकें। आम औज़ार SQL और Python हैं — पहले SQL, फिर Python सीखिए।"
+        containsAny(q, "motivat", "थक", "stress", "मन नहीं", "ध्यान नहीं") -> "थकना गलत नहीं है, रुक जाना गलत है। फ़ोन दूर रखकर सिर्फ़ 25 minute एक छोटा विषय पढ़िए, फिर 5 minute आराम कीजिए — छोटी शुरुआत ही मन को वापस लाती है। मैं यहीं हूँ।"
         containsAny(q, "python", "पायथन", "data science") -> "पहले Python, फिर statistics, फिर machine learning। Notebook हिस्से में code चलाकर सीखो।"
         containsAny(q, "sql", "database") -> "SQL का क्रम: SELECT और WHERE, फिर JOIN, फिर GROUP BY, फिर window function। रोज़ 5 query हाथ से लिखो।"
-        containsAny(q, "premium", "plan", "payment", "upi", "योजना", "भुगतान") -> "मुख्य पढ़ाई हमेशा मुफ़्त है। Premium ₹199 और Pro ₹499 Plans हिस्से से UPI से होते हैं। साइन इन करके भुगतान के बाद लेनदेन / UTR ID भेजिए: आपके खाते पर तुरंत 72 घंटे की अस्थायी पहुँच शुरू होगी, और जाँच स्वीकृत होने पर उसी खाते पर पूरे 30 दिन सक्रिय होंगे। नए ग्राहक को सक्रियण कोड नहीं चाहिए।"
+        containsAny(q, "premium", "plan", "payment", "upi", "योजना", "भुगतान") -> "मुख्य पढ़ाई हमेशा मुफ़्त है। Premium ₹199 और Pro ₹499 Plans हिस्से से UPI से होते हैं। Premium में weekly practice planner, DSA topic analytics, छपने योग्य progress certificate और offline pack मिलता है; Pro में इसके साथ Field Lab deep playbooks, advanced evaluation checklist और portfolio write-up की रूपरेखा मिलती है। साइन इन करके भुगतान के बाद लेनदेन / UTR ID भेजिए: आपके खाते पर तुरंत 72 घंटे की अस्थायी पहुँच शुरू होगी, और जाँच स्वीकृत होने पर उसी खाते पर पूरे 30 दिन सक्रिय होंगे। नए ग्राहक को सक्रियण कोड नहीं चाहिए।"
         else -> "समझ गई। सीधा जवाब यह है: सवाल को छोटे हिस्सों में बाँटो और सबसे ज़रूरी हिस्सा आज करो। थोड़ा और बताइए — यह पढ़ाई, coding, career या रोज़ की ज़िंदगी से जुड़ा है?"
     }
 

@@ -2739,10 +2739,14 @@
            help me with?") to sirf greeting par mat ruko — core jawab
            greeting jodkar dega (2026-12-22 11:20 jaanch). */
         if ((/^(how are (you|u)|how r u|how'?s it going|how is it going|kya haal( hai)?|kaise ho|kaisi ho|क्या हाल( है)?|कैसे हो|कैसी हो)[\s?!.]*$/.test(t) || /\b(how are you|kya haal hai|kaise ho|क्या हाल है|कैसे हो)\b/.test(t) && t.length < 40)
-            && !/(what can you|how (can|do) you help|kya kar sakti|kya madad|madad|मदद|क्या कर सकती|python|पायथन|\bgate\b|data science|डेटा साइंस|machine learning|मशीन लर्निंग|kya hai|क्या है|what is|explain|samjhao)/.test(t))
+            && !/(what can you|how (can|do) you help|kya kar sakti|kya madad|madad|मदद|क्या कर सकती|python|पायथन|\bgate\b|data science|डेटा साइंस|data engineer|डेटा इंजीनियर|machine learning|मशीन लर्निंग|premium|man nahi|mann nahi|kya hai|क्या है|what is|explain|samjhao)/.test(t))
           return { html: "<p>" + pick("I'm doing well, thank you! How are you" + namePart + "?", "मैं ठीक हूँ, धन्यवाद! आप कैसे हैं" + namePart + "?", "Main theek hu, shukriya! Tum kaise ho" + namePart + "?") + "</p>", suggestions: sug };
-        if (/^(hi|hello|hey|namaste|नमस्ते|hola|yo|good (morning|afternoon|evening|night)|suprabhat|shubh (subah|dopahar|sandhya))\b/.test(t) && t.length < 40 && !/(what can you|kya kar sakti|madad|मदद|help)/.test(t))
+        if (/^(hi|hello|hey|namaste|नमस्ते|hola|yo|good (morning|afternoon|evening|night)|suprabhat|shubh (subah|dopahar|sandhya))\b/.test(t) && t.length < 40 && !/(what can you|kya kar sakti|madad|मदद|help|data engineer|डेटा इंजीनियर|premium|man nahi|mann nahi|kya hai|क्या है|what is)/.test(t))
           return { html: "<p>" + pick("Hello" + namePart + "! I'm Wanda. How are you" + namePart + "?", "नमस्ते" + namePart + "! मैं Wanda हूँ। आप कैसे हैं" + namePart + "?", "Hello" + namePart + "! Main Wanda hu. Tum kaise ho" + namePart + "?") + "</p>", suggestions: sug };
+        /* "Thank you Wanda, bye!" — shukriya ke saath vidaai ka jawab bhi
+           do, sirf "you're welcome" par mat ruko (2026-12-22 17:20 jaanch). */
+        if (/(thank|shukriya|dhanyavaad|धन्यवाद|शुक्रिया)/.test(t) && /(bye|goodbye|see you|alvida|अलविदा|good night|शुभ रात्रि)/.test(t) && t.length < 60)
+          return { html: "<p>" + pick("You're welcome! Bye — see you soon, take care!", "आपका स्वागत है! अलविदा — फिर मिलेंगे, अपना ख्याल रखिए!", "Shukriya tumhara! Bye — phir milenge, apna khayal rakhna!") + "</p>", suggestions: [] };
         if (/^(thanks|thank you|thx|shukriya|dhanyavaad|धन्यवाद|शुक्रिया|great|awesome|cool|bahut badhiya|बढ़िया)\b/.test(t) && t.length < 40)
           return { html: "<p>" + pick("You're welcome! Happy to help.", "आपका स्वागत है! मदद करके खुशी हुई।", "Shukriya tumhara! Madad karke khushi hui.") + "</p>", suggestions: sug };
         if (/^(bye|goodbye|see you|alvida|अलविदा|good night|shubh ratri|शुभ रात्रि)\b/.test(t) && t.length < 40)
@@ -3055,6 +3059,24 @@
             "<p>" + wandaGreet + "<strong>Machine learning</strong> ka matlab hai computer ko har rule haath se dene ke bajaye examples se pattern seekhna sikhana — jaise bahut si photos dikhakar billi pehchanna sikhana.</p>" + (wandaOneLine ? "" : "<p>Iska use recommendations, spam filter, price prediction aur photo pehchan me hota hai. Pehla kadam aam taur par Python hai; <a href='#coding-lab'>Coding Library</a> dekhiye.</p>")),
             suggestions: wandaLocalSuggestions("coding") };
         }
+        /* "डेटा इंजीनियर क्या करता है?" par online jawab "samajh nahi aaya"
+           keh gaya tha — ye pakka local core sawal hai (2026-12-22 17:20). */
+        if (/(data engineer|data engineering|डेटा इंजीनियर|डेटा इंजीनियरिंग)/.test(t)) {
+          return { html: wandaPick(
+            "<p>" + wandaGreet + "A <strong>data engineer</strong> builds the pipelines that collect, clean and organise raw data so analysts and data scientists can use it reliably.</p>" + (wandaOneLine ? "" : "<p>The usual tools are SQL and Python, with databases and cloud storage. A good start: learn SQL first, then Python, then how data moves from a source to a table.</p>"),
+            "<p>" + wandaGreet + "<strong>डेटा इंजीनियर</strong> वह pipeline बनाता है जो कच्चा डेटा इकट्ठा, साफ़ और व्यवस्थित करती है, ताकि analyst और data scientist उसका भरोसेमंद उपयोग कर सकें।</p>" + (wandaOneLine ? "" : "<p>आम औज़ार SQL और Python हैं, साथ में database और cloud storage। सही शुरुआत: पहले SQL, फिर Python, फिर यह समझना कि डेटा source से table तक कैसे पहुँचता है।</p>"),
+            "<p>" + wandaGreet + "<strong>Data engineer</strong> woh pipeline banata hai jo kaccha data ikattha, saaf aur vyavasthit karti hai, taaki analyst aur data scientist uska bharosemand use kar sakein.</p>" + (wandaOneLine ? "" : "<p>Aam tools SQL aur Python hain, saath me database aur cloud storage. Sahi shuruaat: pehle SQL, phir Python, phir ye samajhna ki data source se table tak kaise pahunchta hai.</p>")),
+            suggestions: wandaLocalSuggestions("coding") };
+        }
+        /* "Padhai me man nahi lagta" par generic uljha jawab aaya tha —
+           seedha, dost-jaisa chhota kadam do (2026-12-22 17:20 jaanch). */
+        if (/(man nahi lagta|mann nahi lagta|मन नहीं लगता|पढ़ाई में मन|पढ़ाई में ध्यान|dhyaan nahi lagta|focus nahi ho|padhai me man|can't focus|cannot focus|no motivation to study|motivation nahi)/.test(t)) {
+          return { html: wandaPick(
+            "<p>That happens to everyone — don't fight it with a big target. Put the phone away, pick one small topic, and study just 25 minutes; then take a 5-minute break. Starting small is what brings the mind back.</p><p>Tell me the subject and I'll pick the first small topic with you.</p>",
+            "<p>यह सबके साथ होता है — बड़े लक्ष्य से मत लड़िए। फ़ोन दूर रखिए, एक छोटा विषय चुनिए और सिर्फ़ 25 minute पढ़िए; फिर 5 minute का विराम लीजिए। छोटी शुरुआत ही मन को वापस लाती है।</p><p>विषय बताइए, पहला छोटा topic हम साथ चुनते हैं।</p>",
+            "<p>Ye sabke saath hota hai — bade target se mat lado. Phone door rakho, ek chhota topic chuno aur sirf 25 minute padho; phir 5 minute ka break lo. Chhoti shuruaat hi man ko wapas laati hai.</p><p>Subject batao, pehla chhota topic hum saath chunte hain.</p>"),
+            suggestions: wandaDefaultSuggestions() };
+        }
         if (/(data science|डेटा साइंस|data scientist)/.test(t)) {
           var dsGreet = /(कैसी हैं|कैसे हैं|how are you|kaise ho|kaisi ho)/.test(t)
             ? wandaPick("I'm doing well, thank you! ", "मैं ठीक हूँ, धन्यवाद! ", "Main theek hu, shukriya! ") : "";
@@ -3100,9 +3122,9 @@
         }
         if (/(price|pricing|cost|paid|premium|\bpro\b|subscription|checkout|payment|₹|rupees?|how much|upgrade|kitne ka|keemat|मूल्य|कितने का|भुगतान)/.test(t) || (/\bfree\b/.test(t) && /(plan|tier)/.test(t))) {
           var plansHtml = wandaPick(
-            "<p>Core learning is free. <strong>Premium</strong> is ₹199/month and <strong>Pro</strong> is ₹499/month.</p><p><strong>How payment works:</strong> sign in, pay by manual UPI in the <a href='#plans'>Plans section</a>, then submit your transaction / UTR ID. 72-hour provisional access starts on your account immediately (web + app). After the owner verifies the payment and approves, the full 30 days are activated on the same account. New customers do not need an activation code; an old code is only a legacy website unlock. No automatic charge, and no card checkout yet.</p>",
-            "<p>मुख्य सीख मुफ़्त है। <strong>Premium</strong> ₹199/महीना और <strong>Pro</strong> ₹499/महीना है।</p><p><strong>भुगतान कैसे होता है:</strong> साइन इन कीजिए, <a href='#plans'>योजना अनुभाग</a> में manual UPI से भुगतान कीजिए, फिर अपना transaction / UTR ID जमा कीजिए। 72 घंटे की अस्थायी पहुँच आपके खाते पर तुरंत शुरू हो जाती है (web + app)। मालिक के भुगतान जाँचकर approve करने पर पूरे 30 दिन उसी खाते पर सक्रिय हो जाते हैं। नए ग्राहक को activation code नहीं चाहिए; पुराना code सिर्फ़ legacy website unlock है। कोई अपने आप कटौती नहीं, और अभी card checkout नहीं है।</p>",
-            "<p>Core learning free hai. <strong>Premium</strong> ₹199/month aur <strong>Pro</strong> ₹499/month hai.</p><p><strong>Bhugtan kaise hota hai:</strong> sign in kijiye, <a href='#plans'>Plans section</a> me manual UPI se bhugtan kijiye, phir apna transaction / UTR ID jama kijiye. 72 ghante ka provisional access account par turant shuru ho jata hai (web + app). Owner ke bhugtan verify karke approve karne par poore 30 din usi account par sakriya ho jate hain. Naye grahak ko activation code nahi chahiye; purana code sirf legacy website unlock hai. Koi auto-charge nahi, aur abhi card checkout nahi hai.</p>");
+            "<p>Core learning is free. <strong>Premium</strong> is ₹199/month and <strong>Pro</strong> is ₹499/month.</p><p><strong>What you get:</strong> Premium adds a weekly practice planner, DSA topic analytics, a printable progress certificate and an offline pack. Pro adds everything in Premium plus Field Lab deep playbooks, an advanced evaluation checklist and a portfolio write-up outline.</p><p><strong>How payment works:</strong> sign in, pay by manual UPI in the <a href='#plans'>Plans section</a>, then submit your transaction / UTR ID. 72-hour provisional access starts on your account immediately (web + app). After the owner verifies the payment and approves, the full 30 days are activated on the same account. New customers do not need an activation code; an old code is only a legacy website unlock. No automatic charge, and no card checkout yet.</p>",
+            "<p>मुख्य सीख मुफ़्त है। <strong>Premium</strong> ₹199/महीना और <strong>Pro</strong> ₹499/महीना है।</p><p><strong>क्या मिलता है:</strong> Premium में weekly practice planner, DSA topic analytics, छपने योग्य progress certificate और offline pack मिलता है। Pro में Premium की सब सुविधाओं के साथ Field Lab deep playbooks, advanced evaluation checklist और portfolio write-up की रूपरेखा मिलती है।</p><p><strong>भुगतान कैसे होता है:</strong> साइन इन कीजिए, <a href='#plans'>योजना अनुभाग</a> में manual UPI से भुगतान कीजिए, फिर अपना transaction / UTR ID जमा कीजिए। 72 घंटे की अस्थायी पहुँच आपके खाते पर तुरंत शुरू हो जाती है (web + app)। मालिक के भुगतान जाँचकर approve करने पर पूरे 30 दिन उसी खाते पर सक्रिय हो जाते हैं। नए ग्राहक को activation code नहीं चाहिए; पुराना code सिर्फ़ legacy website unlock है। कोई अपने आप कटौती नहीं, और अभी card checkout नहीं है।</p>",
+            "<p>Core learning free hai. <strong>Premium</strong> ₹199/month aur <strong>Pro</strong> ₹499/month hai.</p><p><strong>Kya milta hai:</strong> Premium me weekly practice planner, DSA topic analytics, printable progress certificate aur offline pack milta hai. Pro me Premium ki sab suvidhaon ke saath Field Lab deep playbooks, advanced evaluation checklist aur portfolio write-up ki roop-rekha milti hai.</p><p><strong>Bhugtan kaise hota hai:</strong> sign in kijiye, <a href='#plans'>Plans section</a> me manual UPI se bhugtan kijiye, phir apna transaction / UTR ID jama kijiye. 72 ghante ka provisional access account par turant shuru ho jata hai (web + app). Owner ke bhugtan verify karke approve karne par poore 30 din usi account par sakriya ho jate hain. Naye grahak ko activation code nahi chahiye; purana code sirf legacy website unlock hai. Koi auto-charge nahi, aur abhi card checkout nahi hai.</p>");
           return { html: plansHtml, suggestions: wandaLocalSuggestions("plans") };
         }
         if (dl !== "english") return wandaLocalAnswerLocalized(t, dl);
@@ -3804,7 +3826,14 @@
           || /(what can you (do|help)|how (can|do) you help|tum kya kar sakti|aap kya kar sakti|kya madad kar sakti|madad kar sakti ho|तुम क्या कर सकती|आप क्या कर सकती|क्या मदद कर सकती|मदद कर सकती हैं)/i.test(text)
           /* "Machine learning kya hai / in simple words" par roadmap
              lecture nahi, seedhi paribhasha (2026-12-22 11:20 jaanch). */
-          || /(machine learning|मशीन लर्निंग)/i.test(text) && /(what is|simple|kya hai|क्या है|samjhao|explain|asaan|आसान)/i.test(text);
+          || /(machine learning|मशीन लर्निंग)/i.test(text) && /(what is|simple|kya hai|क्या है|samjhao|explain|asaan|आसान)/i.test(text)
+          /* Data engineer, Premium keemat/kya milega aur "man nahi lagta"
+             bhi pakke local: online jawab in par "samajh nahi aaya",
+             payment lecture ya generic uljha jawab deta tha, saath me
+             fallback note bhi (2026-12-22 17:20 jaanch). */
+          || /(data engineer|data engineering|डेटा इंजीनियर|डेटा इंजीनियरिंग)/i.test(text)
+          || /(premium|pro plan|kitne ka hai|keemat|कितने का है|pricing|price of)/i.test(text)
+          || /(man nahi lagta|mann nahi lagta|मन नहीं लगता|पढ़ाई में मन|dhyaan nahi lagta|focus nahi ho|padhai me man|can't focus|cannot focus|no motivation to study)/i.test(text);
         var local = wandaCasualAnswer(text) || ((isSiteAction || isCoreTopic) ? wandaLocalAnswer(text) : null);
         if (local) {
           wandaDelay(260).then(function () {

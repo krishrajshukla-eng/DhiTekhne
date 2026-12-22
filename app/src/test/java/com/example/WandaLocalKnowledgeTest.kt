@@ -88,6 +88,26 @@ class WandaLocalKnowledgeTest {
     }
 
     @Test
+    fun dataEngineerQuestion_getsDirectAnswerInEveryLanguage() {
+        assertTrue(WandaLocalKnowledge.answer("What does a data engineer do?", "english").contains("pipelines"))
+        assertTrue(WandaLocalKnowledge.answer("Data engineer kya karta hai?", "hinglish").contains("pipeline"))
+        assertTrue(WandaLocalKnowledge.answer("डेटा इंजीनियर क्या करता है?", "hindi").contains("pipeline"))
+    }
+
+    @Test
+    fun premiumAnswer_saysWhatIsIncluded() {
+        assertTrue(WandaLocalKnowledge.answer("Premium kitne ka hai aur kya milega", "hinglish").contains("weekly practice planner"))
+        assertTrue(WandaLocalKnowledge.answer("What is in Premium?", "english").contains("weekly practice planner"))
+        assertTrue(WandaLocalKnowledge.answer("Premium में क्या मिलता है", "hindi").contains("weekly practice planner"))
+    }
+
+    @Test
+    fun thanksAndBye_getsBothReplies() {
+        val answer = WandaLocalKnowledge.answer("Thank you Wanda, bye!", "english")
+        assertTrue(answer.contains("welcome", ignoreCase = true) && answer.contains("Bye"))
+    }
+
+    @Test
     fun sqlQuestion_getsSqlAnswer() {
         assertTrue(WandaLocalKnowledge.answer("SQL database samjhao").contains("SQL"))
     }
