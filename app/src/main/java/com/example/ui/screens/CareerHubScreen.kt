@@ -1129,8 +1129,20 @@ private fun LiveNewsSection(openUrl: (String) -> Unit) {
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text("📺 " + item.source, style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.Color.White, maxLines = 1)
+                            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                                Surface(shape = RoundedCornerShape(6.dp), color = androidx.compose.ui.graphics.Color.White) {
+                                    Text(
+                                        item.source.split(Regex("\\s+")).filter { it.isNotBlank() }.take(2)
+                                            .mapNotNull { it.firstOrNull()?.uppercaseChar() }.joinToString(""),
+                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold, color = TrackDeAccent, maxLines = 1
+                                    )
+                                }
+                                Spacer(Modifier.width(8.dp))
+                                Text(item.source, style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.Color.White, maxLines = 1)
+                            }
                             Text(tr(item.category), style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.Color.White)
                         }

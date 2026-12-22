@@ -43,6 +43,7 @@ const loginHtml = fs.readFileSync(path.join(docs, "login.html"), "utf8");
 check("login branches AIML AIFS", (loginHtml.match(/AIML/g) || []).length >= 2 && (loginHtml.match(/>AIFS</g) || []).length >= 2);
 check("login core save profileComplete par nahi rukta", !loginHtml.includes("guardianConsent: merged.guardianConsent, profileComplete: true"));
 check("login pakka username effective hai", loginHtml.includes("claimedUsername") && loginHtml.includes("effectiveUsername"));
+check("news channel legal name badge hai", js.includes("newsSourceBadge") && css.includes(".news-source-badge"));
 check("welcome Explore ka suraksha jaal hai", html.includes('getElementById("welcome-explore")'));
 check("welcome Kalam photo pehle se lagi hai", html.includes('id="welcome-legend-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/A._P._J._Abdul_Kalam'));
 check("legend photo gol barabar hai", css.includes(".welcome-legend-photo { display:block; margin:0 auto; width:112px; height:112px; aspect-ratio:1/1;"));

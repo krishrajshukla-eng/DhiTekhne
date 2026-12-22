@@ -4342,13 +4342,19 @@
           renderNews();
         });
       }
+      function newsSourceBadge(name) {
+        // Legal name badge: channel ka asal logo copy nahi (trademark) —
+        // apna monogram (naam ke pehle akshar) + poora channel naam.
+        var initials = String(name || "").split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join("");
+        return '<span class="news-source-badge"><span class="news-source-mark" aria-hidden="true">' + esc(initials) + '</span><span class="news-source-name">' + esc(name) + '</span></span>';
+      }
       function renderNews() {
         var all = newsItems();
         var list = all.filter(function (n) { return newsCat === "Sab" || n.cat === newsCat; });
         var per = 10, pages = Math.max(1, Math.ceil(list.length / per));
         newsPage = Math.max(0, Math.min(newsPage, pages - 1));
         $("#news-grid").innerHTML = list.slice(newsPage * per, newsPage * per + per).map(function (n) {
-          return '<article class="card"><span class="pill-label">' + (newsCat === "Sab" && newsPage === 0 ? "🔥 Trending · " : "") + esc(n.cat) + '</span><h3>' + esc(n.title) + '</h3><p>' + esc(n.source) + (n.date ? " · " + esc(n.date) : "") + '</p><a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">Poori khabar official site par ↗</a></article>';
+          return '<article class="card"><div class="news-banner">' + newsSourceBadge(n.source) + '<span class="news-cat">' + (newsCat === "Sab" && newsPage === 0 ? "🔥 Trending · " : "") + esc(n.cat) + '</span></div><h3>' + esc(n.title) + '</h3><p>' + (n.date ? esc(n.date) : "") + '</p><a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">Poori khabar official site par ↗</a></article>';
         }).join("");
         $("#news-status").textContent = all.length ? ("🔥 Trending taaza khabar · " + list.length + " khabar · srot ka naam har card par hai") : "Taaza khabar official sroto se aa rahi hai…";
         var statEl = document.getElementById("news-stat");
