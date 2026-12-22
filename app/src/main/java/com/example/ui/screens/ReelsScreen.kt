@@ -72,7 +72,9 @@ import kotlinx.coroutines.withContext
  */
 @Composable
 fun ReelsScreen(modifier: Modifier = Modifier) {
-    val reels = ReelsCatalog.dailyReels(java.time.LocalDate.now().toEpochDay())
+    val reels = ReelsCatalog.dailyReels(
+        (System.currentTimeMillis() + java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis())) / 86400000L
+    )
     val pagerState = rememberPagerState(pageCount = { reels.size })
     var secondsLeft by remember { mutableIntStateOf(30) }
     var paused by remember { mutableStateOf(false) }

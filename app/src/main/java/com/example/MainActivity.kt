@@ -208,7 +208,7 @@ private enum class MainTab(
     NEWS("news", "News", "NEWS", Icons.Filled.Newspaper, Icons.Outlined.Newspaper),
     HACKATHON("hackathon", "Hackathon", "HACKATHON", Icons.Filled.EmojiEvents, Icons.Outlined.EmojiEvents),
     REELS("reels", "Reels", "REELS", Icons.Filled.SmartToy, Icons.Outlined.SmartToy),
-    UPSC("upsc", "UPSC 🔒", "UPSC", Icons.Filled.School, Icons.Outlined.School),
+    UPSC("upsc", "Civil Services", "CIVIL", Icons.Filled.School, Icons.Outlined.School),
     HELP("help", "Help & Feedback", "HELP", Icons.Filled.Help, Icons.Outlined.HelpOutline)
 }
 
@@ -2032,7 +2032,7 @@ private fun TopicDecorStrip(currentTab: MainTab) {
         MainTab.NEWS -> listOf("📰" to "News", "📡" to "Live", "🌍" to "Duniya", "💹" to "Trading", "🏢" to "Business")
         MainTab.HACKATHON -> listOf("🏆" to "Jeet", "⏰" to "Samay", "👥" to "Team", "💻" to "Demo", "🎉" to "Khushi")
         MainTab.REELS -> listOf("🎬" to "Reels", "💡" to "Seekh", "🔥" to "Josh", "🌍" to "GK", "🧩" to "Tricky")
-        MainTab.UPSC -> listOf("🏛️" to "UPSC", "👮" to "IPS", "🧑‍💼" to "Collector", "🎖️" to "SSP", "🔒" to "Jald")
+        MainTab.UPSC -> listOf("🏛️" to "Civil", "👮" to "IPS", "🧑‍💼" to "Collector", "🏦" to "Banking", "📝" to "SSC")
         MainTab.HELP -> listOf("💬" to "Baat", "📩" to "Email", "🙏" to "Dhanyavaad", "🛠️" to "Sudhaar", "❤️" to "Saath")
     }
     val reducedMotion = rememberReducedMotion()

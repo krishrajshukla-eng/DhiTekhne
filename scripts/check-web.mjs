@@ -43,6 +43,8 @@ const loginHtml = fs.readFileSync(path.join(docs, "login.html"), "utf8");
 check("login branches AIML AIFS", (loginHtml.match(/AIML/g) || []).length >= 2 && (loginHtml.match(/>AIFS</g) || []).length >= 2);
 check("login core save profileComplete par nahi rukta", !loginHtml.includes("guardianConsent: merged.guardianConsent, profileComplete: true"));
 check("login pakka username effective hai", loginHtml.includes("claimedUsername") && loginHtml.includes("effectiveUsername"));
+check("news trending SSC UPSC banking categories", js.includes('"SSC"') && js.includes('"UPSC"') && js.includes('"Banking"') && js.includes('"Income Tax"'));
+check("civil services recruitment official sources", html.includes("Civil Services & Recruitment") && html.includes("https://upsc.gov.in") && html.includes("https://www.ibps.in"));
 check("news channel legal name badge hai", js.includes("newsSourceBadge") && css.includes(".news-source-badge"));
 check("welcome Explore ka suraksha jaal hai", html.includes('getElementById("welcome-explore")'));
 check("welcome Kalam photo pehle se lagi hai", html.includes('id="welcome-legend-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/A._P._J._Abdul_Kalam'));

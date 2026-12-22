@@ -4184,9 +4184,18 @@
         $("#ai-next").addEventListener("click", function () { aiPage += 1; renderAi(); });
         renderAi();
       }
-      var NEWS_CATS = ["Sab", "AI Launch", "Trading", "Business", "Technology", "Engineering", "Finance"];
+      var NEWS_CATS = ["Sab", "Trending", "SSC", "UPSC", "Interview", "DSA", "Engineering", "Govt Jobs", "Income Tax", "HR", "Banking", "AI Launch", "Trading", "Business", "Technology", "Finance"];
       var newsCat = "Sab", newsPage = 0;
       var NEWS_FEEDS = [
+        ["Trending", "Google News India", "https://news.google.com/rss/search?q=India+trending+students+jobs&hl=en-IN&gl=IN&ceid=IN:en"],
+        ["SSC", "Google News SSC", "https://news.google.com/rss/search?q=SSC+exam+recruitment+India&hl=en-IN&gl=IN&ceid=IN:en"],
+        ["UPSC", "Google News UPSC", "https://news.google.com/rss/search?q=UPSC+civil+services+exam&hl=en-IN&gl=IN&ceid=IN:en"],
+        ["Interview", "Google News Interview", "https://news.google.com/rss/search?q=job+interview+tips+India&hl=en-IN&gl=IN&ceid=IN:en"],
+        ["DSA", "Google News DSA", "https://news.google.com/rss/search?q=data+structures+algorithms+coding+interview&hl=en-IN&gl=IN&ceid=IN:en"],
+        ["Govt Jobs", "Google News Govt Jobs", "https://news.google.com/rss/search?q=government+jobs+recruitment+India&hl=en-IN&gl=IN&ceid=IN:en"],
+        ["Income Tax", "Google News Income Tax", "https://news.google.com/rss/search?q=income+tax+India+update&hl=en-IN&gl=IN&ceid=IN:en"],
+        ["HR", "Google News HR", "https://news.google.com/rss/search?q=HR+hiring+recruitment+India&hl=en-IN&gl=IN&ceid=IN:en"],
+        ["Banking", "Google News Banking", "https://news.google.com/rss/search?q=banking+exam+IBPS+SBI+recruitment&hl=en-IN&gl=IN&ceid=IN:en"],
         ["AI Launch", "Gadgets 360", "https://feeds.feedburner.com/gadgets360-latest"],
         ["AI Launch", "Google AI Blog", "https://blog.google/technology/ai/rss/"],
         ["Trading", "Economic Times Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"],
