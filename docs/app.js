@@ -4468,13 +4468,14 @@
         if (!form) return;
         form.addEventListener("submit", function (e) {
           e.preventDefault();
+          var posterName = ($("#news-poster-name") ? $("#news-poster-name").value.trim() : "");
           var headline = $("#news-headline").value.trim();
           var source = $("#news-source").value.trim();
           var status = $("#news-submit-status");
           if (headline.length < 8) { status.textContent = "Headline thodi saaf likho (kam se kam 8 akshar)."; return; }
           if (!/^https:\/\/.+/.test(source)) { status.textContent = "Official source ka https link lazmi hai — bina source khabar approve nahi hoti."; return; }
           var subject = encodeURIComponent("DhiTekhne Khabar Jaanch: " + headline);
-          var body = encodeURIComponent("Shreni: " + $("#news-cat").value + "\nHeadline: " + headline + "\nSource: " + source + "\nVarnan: " + $("#news-desc").value.trim());
+          var body = encodeURIComponent("Post karne wale ka naam: " + (posterName || "(naam nahi diya)") + "\nShreni: " + $("#news-cat").value + "\nHeadline: " + headline + "\nSource: " + source + "\nVarnan: " + $("#news-desc").value.trim() + "\nPublish par poster ka naam dikhana hai.");
           window.location.href = "mailto:live79584@gmail.com?subject=" + subject + "&body=" + body;
           status.textContent = "Tumhara email app khul raha hai — wahan se bhejo. Khabar jaanch ke baad hi site par aayegi.";
         });

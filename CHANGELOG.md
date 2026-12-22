@@ -4,6 +4,8 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
+- **Header profile photo chhota + news post naam (v2.0.18 / web 2.0.23)**: profile header photo 84dp se 64dp chhota; khabar bhejne ke form me poster ka naam — jaanch ke baad publish par naam dikhega.
+
 - **Neeche tiranga photo customize (v2.0.17 / web 2.0.22)**: UPSC avatar photo ke neeche tiranga patti, aur jhanda ab dande ke saath lehrata hua customize — app aur web dono.
 
 - **Sab Legends photo bundle (v2.0.16 / web 2.0.21)**: jinki pakki legal photo hai un sab 24 Legends (Kalam ji samet, credit/license/source ke saath) ki photo ab app aur website ke andar hi rakhi hai — bahar ke Wikimedia link par nirbhar nahi, isliye Welcome aur Legends me bina network ruke dikhegi. Pehle link load na hone par "AK" jaisa monogram dikh raha tha. Jinki legal photo pakki nahi mili unka imaandaar monogram + kaaran rehta hai.

@@ -1356,14 +1356,14 @@ private fun DhiTekhneMainShell(
                                     bitmap = photoBitmap.asImageBitmap(),
                                     contentDescription = tr("Meri profile photo"),
                                     contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                                    modifier = Modifier.size(84.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                                    modifier = Modifier.size(64.dp).clip(androidx.compose.foundation.shape.CircleShape)
                                         .background(MaterialTheme.colorScheme.primaryContainer)
                                         .clickable { photoPicker.launch("image/*") }
                                         .testTag("profile_photo_avatar")
                                 )
                             } else {
                                 Box(
-                                    modifier = Modifier.size(84.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                                    modifier = Modifier.size(64.dp).clip(androidx.compose.foundation.shape.CircleShape)
                                         .background(MaterialTheme.colorScheme.primaryContainer)
                                         .clickable { photoPicker.launch("image/*") }
                                         .testTag("profile_photo_avatar"),
