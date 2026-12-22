@@ -6,6 +6,7 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 - **Username har naam par atka sahi (v2.0.15 / web 2.0.20)**: pehla username pakka ho jata tha, phir profile save naye field (`profileComplete`) par purane publish hue Firestore rules se ruk jata tha — isliye har doosra naam bhi "liya hua" dikhta tha. Ab core save (naam/username/umar) purane rules par bhi chalta hai, naye field alag best-effort update me jate hain, account par pehle se pakka username khud bhara/effective hota hai, aur galti ka sandesh sach batata hai (liya hua vs save nahi hua). App + web dono.
 - **Practice slide upar tak**: Coding/GATE/Data Science tab sabse upar, header aur mastery card bhi slide ke andar — poora Practice page ungli se slide hota hai, upar kuch fixed nahi atakta.
+- **Reels roz 2, character sawal poochhta hai**: ek baar me zyada nahi — roz sirf 2 reels (tarih se badalti hain, kal nayi 2), background scene me student character haath utha kar speech-bubble me sawal poochhta hai, jawab neeche khulta hai. Jaankari genuine/jaanchi hui, koi nakli daava nahi.
 - **News channel legal name badge**: har khabar card ke banner par channel ka poora naam apne monogram badge (naam ke akshar) ke saath — channel ka asal logo copy nahi kiya (trademark), naam sach me dikhana legal hai. App + web dono.
 - **Branches AIML aur AIFS**: profile branch list (app + web) aur Branch Career me AIML (AI & ML) aur AIFS jode — pehle ye branch chunne ko milte hi nahi the.
 

@@ -72,7 +72,7 @@ import kotlinx.coroutines.withContext
  */
 @Composable
 fun ReelsScreen(modifier: Modifier = Modifier) {
-    val reels = ReelsCatalog.reels
+    val reels = ReelsCatalog.dailyReels(java.time.LocalDate.now().toEpochDay())
     val pagerState = rememberPagerState(pageCount = { reels.size })
     var secondsLeft by remember { mutableIntStateOf(30) }
     var paused by remember { mutableStateOf(false) }
@@ -100,6 +100,11 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(tr("Reels — 30 second seekh"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(
+                    tr("Aaj ki 2 reels — kal nayi 2, ek baar me zyada nahi"),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
                 Text(
                     tr(BrandSlogans.accountLine),
                     style = MaterialTheme.typography.bodySmall,
@@ -176,7 +181,7 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
                     .clip(RoundedCornerShape(20.dp))
                     .testTag("reel_scene_" + reel.id)
             ) {
-                ReelScene(progress = if (isCurrent) progress else 0f, emoji = reel.emoji)
+                ReelScene(progress = if (isCurrent) progress else 0f, emoji = reel.emoji, question = tr(reel.question))
             }
             Text(
                 tr(reel.title),
@@ -249,7 +254,7 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
 
 /** Animated scene: aasmaan, chalta sooraj/baadal, pahadi, raasta, student. */
 @Composable
-private fun ReelScene(progress: Float, emoji: String) {
+private fun ReelScene(progress: Float, emoji: String, question: String) {
     Box(modifier = Modifier.fillMaxSize()) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val w = size.width
@@ -308,7 +313,23 @@ private fun ReelScene(progress: Float, emoji: String) {
                     Offset(cx - w * 0.045f, h * 0.545f + bob), Size(w * 0.09f, h * 0.11f))
             }
             student(w * 0.34f, Color(0xFF0B4FD6), Color(0xFFC98A5E), Color(0xFF2D211B))
+            // Sawal poochhta character: ek haath upar uthaya hua.
+            drawLine(Color(0xFF0B4FD6), Offset(w * 0.34f, h * 0.72f + bob),
+                Offset(w * 0.43f, h * 0.52f + bob), strokeWidth = w * 0.035f, cap = StrokeCap.Round)
             student(w * 0.72f, Color(0xFFF97316), Color(0xFFBD7F4F), Color(0xFF3A241A))
+        }
+        Surface(
+            shape = RoundedCornerShape(14.dp),
+            color = Color.White.copy(alpha = 0.94f),
+            modifier = Modifier.align(Alignment.TopStart).padding(10.dp).fillMaxWidth(0.72f)
+        ) {
+            Text(
+                "❓ " + question,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF0A1F44),
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+            )
         }
         Text(
             emoji,
