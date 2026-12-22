@@ -26,6 +26,11 @@ check("email innerHTML me nahi jata", !html.includes('innerHTML = "<strong>Login
 check("hackathon raasta 15 kadam", (html.match(/data-hack-step=/g) || []).length === 15);
 check("munafe ki sachhai", html.includes("jeet pakki kabhi nahi"));
 check("photo sirf data:image se", js.includes('photo.indexOf("data:image/") === 0'));
+check("footer me MIT daava nahi", !html.includes("MIT License") && !js.includes("MIT License"));
+check("footer proprietary license kehta hai", html.includes("DhiTekhne Proprietary License"));
+check("greeting sthaniya samay se (subah<12, dopahar<17, shaam uske baad)",
+  js.includes("new Date().getHours()") && js.includes('h < 12 ? "morning" : h < 17 ? "afternoon"'));
+check("Practice par analytics ka imaandar sanket hai", html.includes('id="dsa-analytics-note"'));
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
