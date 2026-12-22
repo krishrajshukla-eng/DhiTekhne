@@ -99,7 +99,7 @@
         <input class="field" id="age" type="number" inputmode="numeric" min="5" max="120" autocomplete="off" />
         <label class="bot-row" id="guardian-row" hidden><input type="checkbox" id="guardian" /> <span id="guardian-text">I am under 18 and my parent/guardian has given permission.</span></label>
         <label for="branch" id="branch-label">Branch / field</label>
-        <select class="field" id="branch"><option value="">—</option><option>CSE/IT</option><option>Data Science/AI</option><option>ECE</option><option>Electrical</option><option>Mechanical</option><option>Civil</option><option>Chemical</option><option>Biotech</option><option>Other</option></select>
+        <select class="field" id="branch"><option value="">—</option><option>CSE/IT</option><option>AIML (AI &amp; ML)</option><option>AIFS</option><option>Data Science/AI</option><option>ECE</option><option>Electrical</option><option>Mechanical</option><option>Civil</option><option>Chemical</option><option>Biotech</option><option>Other</option></select>
         <label for="status-select" id="status-label">Abhi aap kya kar rahe hain?</label>
         <select class="field" id="status-select"><option value="">—</option><option>Student</option><option>Working professional</option><option>Job seeker</option><option>Exam aspirant</option><option>Other</option></select>
         <label for="institute" id="institute-label">College / company (chaaho to)</label>
@@ -151,7 +151,7 @@
       <input class="field" id="pc-age" type="number" inputmode="numeric" min="5" max="120" />
       <label class="bot-row" id="pc-guardian-row" hidden><input type="checkbox" id="pc-guardian" /> <span id="pc-guardian-text">I am under 18 and my parent/guardian has given permission.</span></label>
       <label for="pc-branch" id="pc-branch-label">Branch / field</label>
-      <select class="field" id="pc-branch"><option value="">—</option><option>CSE/IT</option><option>Data Science/AI</option><option>ECE</option><option>Electrical</option><option>Mechanical</option><option>Civil</option><option>Chemical</option><option>Biotech</option><option>Other</option></select>
+      <select class="field" id="pc-branch"><option value="">—</option><option>CSE/IT</option><option>AIML (AI &amp; ML)</option><option>AIFS</option><option>Data Science/AI</option><option>ECE</option><option>Electrical</option><option>Mechanical</option><option>Civil</option><option>Chemical</option><option>Biotech</option><option>Other</option></select>
       <label for="pc-status" id="pc-status-label">Abhi aap kya kar rahe hain?</label>
       <select class="field" id="pc-status"><option value="">—</option><option>Student</option><option>Working professional</option><option>Job seeker</option><option>Exam aspirant</option><option>Other</option></select>
       <label for="pc-institute" id="pc-institute-label">College / company (chaaho to)</label>
@@ -327,9 +327,16 @@ async function ensureProfile(user, name, username, age, guardianConsent, extra) 
   const snap = await fsMod.getDoc(ref);
   const old = snap.exists() ? snap.data() : {};
   const displayName = (name || old.displayName || user.displayName || (user.email || "Learner").split("@")[0]).slice(0, 80);
+  // Account par pehle se pakka username ho to wahi effective hai —
+  // doosra naam likhne par user atakta nahi.
+  let claimedUsername = "";
+  try {
+    const mine = await fsMod.getDoc(fsMod.doc(db, "user_usernames", user.uid));
+    if (mine.exists()) claimedUsername = mine.data().username || "";
+  } catch (e) {}
   const merged = {
     displayName,
-    username: username || old.username || "",
+    username: claimedUsername || username || old.username || "",
     age: age || old.age || 0,
     guardianConsent: age ? !!guardianConsent : !!old.guardianConsent,
     branch: extra.branch || old.branch || "",
@@ -341,20 +348,21 @@ async function ensureProfile(user, name, username, age, guardianConsent, extra) 
     await fsMod.setDoc(ref, {
       userId: user.uid, displayName, email: (user.email || "").slice(0, 120),
       ...(merged.username ? { username: merged.username } : {}),
-      ...(merged.age ? { age: merged.age, guardianConsent: merged.guardianConsent, profileComplete: true } : {}),
+      ...(merged.age ? { age: merged.age, guardianConsent: merged.guardianConsent } : {}),
       track: "DATA_SCIENTIST", skillLevel: "BEGINNER", dailyMinutes: 45,
       xp: 0, streakDays: 0, completedTopicIds: [], solvedChallengeIds: [],
       bookmarkedResourceIds: [], upvotedPostIds: [],
       createdAt: fsMod.serverTimestamp(), updatedAt: fsMod.serverTimestamp()
     });
   } else {
-    await fsMod.updateDoc(ref, { displayName, email: (user.email || "").slice(0, 120), ...(merged.username ? { username: merged.username } : {}), ...(merged.age ? { age: merged.age, guardianConsent: merged.guardianConsent, profileComplete: true } : {}), updatedAt: fsMod.serverTimestamp() });
+    await fsMod.updateDoc(ref, { displayName, email: (user.email || "").slice(0, 120), ...(merged.username ? { username: merged.username } : {}), ...(merged.age ? { age: merged.age, guardianConsent: merged.guardianConsent } : {}), updatedAt: fsMod.serverTimestamp() });
   }
   // Professional details alag kadam: nayi rules publish na hui ho to bhi
   // naam/username/umar ka save upar ho chuka hai, ye rukawat nahi banega.
-  if (merged.branch || merged.professionalStatus || merged.careerGoal || merged.institute) {
+  if (merged.branch || merged.professionalStatus || merged.careerGoal || merged.institute || merged.age) {
     try {
       await fsMod.updateDoc(ref, {
+        profileComplete: true,
         branch: merged.branch.slice(0, 60),
         professionalStatus: merged.professionalStatus.slice(0, 60),
         careerGoal: merged.careerGoal.slice(0, 120),
@@ -541,21 +549,19 @@ $("pc-save").addEventListener("click", async () => {
   try {
     await initFirebase();
     // Username ek account, ek hi: apna pehle se ho to wahi chalega.
-    await fsMod.runTransaction(db, async (tx) => {
+    const effectiveUsername = await fsMod.runTransaction(db, async (tx) => {
       const uref = fsMod.doc(db, "usernames", username);
       const mineRef = fsMod.doc(db, "user_usernames", user.uid);
       const usnap = await tx.get(uref);
       const mineSnap = await tx.get(mineRef);
-      if (mineSnap.exists()) {
-        if (mineSnap.data().username !== username) throw new Error("username-taken");
-        return;
-      }
-      if (usnap.exists()) throw new Error("username-taken");
-      tx.set(uref, { uid: user.uid, createdAt: fsMod.serverTimestamp() });
+      if (mineSnap.exists() && mineSnap.data().username) return mineSnap.data().username;
+      if (usnap.exists() && usnap.data().uid !== user.uid) throw new Error("username-taken");
+      if (!usnap.exists()) tx.set(uref, { uid: user.uid, createdAt: fsMod.serverTimestamp() });
       tx.set(mineRef, { username: username, createdAt: fsMod.serverTimestamp() });
+      return username;
     });
     await authMod.updateProfile(user, { displayName: name }).catch(() => {});
-    await ensureProfile(user, name, username, age, $("pc-guardian").checked, {
+    await ensureProfile(user, name, effectiveUsername, age, $("pc-guardian").checked, {
       branch: $("pc-branch").value, status: $("pc-status").value,
       institute: $("pc-institute").value.trim(), goal: $("pc-goal").value.trim()
     });

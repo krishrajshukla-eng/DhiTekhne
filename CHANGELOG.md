@@ -4,6 +4,9 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
+- **Username har naam par atka sahi (v2.0.15 / web 2.0.20)**: pehla username pakka ho jata tha, phir profile save naye field (`profileComplete`) par purane publish hue Firestore rules se ruk jata tha — isliye har doosra naam bhi "liya hua" dikhta tha. Ab core save (naam/username/umar) purane rules par bhi chalta hai, naye field alag best-effort update me jate hain, account par pehle se pakka username khud bhara/effective hota hai, aur galti ka sandesh sach batata hai (liya hua vs save nahi hua). App + web dono.
+- **Branches AIML aur AIFS**: profile branch list (app + web) aur Branch Career me AIML (AI & ML) aur AIFS jode — pehle ye branch chunne ko milte hi nahi the.
+
 - **Chatkaare greetings (v2.0.14 / web 2.0.19)**: aate hi samay ke hisaab se chatkaara swagat naam ke saath, phir har 15 minute par naya hausla, 1 ghante par "lage raho malik, achha karoge", 2 ghante par "aaj to mood me hi ho, dhoom macha doge" — app aur web dono par, chuni bhasha (English/Hinglish/भाषा) me, taaki user special feel kare. App me band karne par sirf wahi sandesh band hota hai, agla samay wala phir aata hai.
 
 - **Welcome atka sahi (web 2.0.18)**: app.js ki ek syntax galti se poori website script ruk gayi thi — Explore Now aage nahi badh raha tha aur Kalam ji ki photo khaali dikh rahi thi. Galti sahi ki, Welcome button ka suraksha jaal joda (script ruke tab bhi aage badhega), Kalam photo pehle se gol barabar aakar me lagi hai.

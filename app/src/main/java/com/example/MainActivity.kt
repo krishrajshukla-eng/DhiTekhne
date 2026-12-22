@@ -343,7 +343,7 @@ private fun AppNavigation(
             val local = pendingPersonalProfileFull(gateContext, user.uid)
             if (local?.isComplete == true) {
                 // Account me bhi pakka kar do (chup-chaap, user ko roke bina).
-                savePersonalProfile(gateContext, local) { }
+                savePersonalProfile(gateContext, local) { _, _ -> }
                 profileState = "done"
                 return@LaunchedEffect
             }
