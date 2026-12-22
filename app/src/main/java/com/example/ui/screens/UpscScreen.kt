@@ -5,6 +5,7 @@ import com.example.ui.tr
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -28,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -41,31 +43,32 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.ui.components.AccentPill
 import com.example.ui.components.SectionHeader
+import com.example.ui.components.rememberUpscOfficer
 import com.example.ui.theme.TrackDeAccent
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
 private data class UpscAvatar(
-    val post: String, val kaam: String,
+    val id: String, val post: String, val kaam: String,
     val start: Color, val end: Color,
     val uniform: Boolean, val stars: Int, val coat: Color
 )
 
 private val UPSC_AVATARS = listOf(
-    UpscAvatar("Collector (DM)",
+    UpscAvatar("collector", "Collector (DM)",
         "Jile ka prashasan, vikas yojana aur aapda prabandhan",
         Color(0xFF1D4ED8), Color(0xFF0EA5E9), uniform = false, stars = 0, coat = Color(0xFF1E3A5F)),
-    UpscAvatar("IPS Officer",
+    UpscAvatar("ips", "IPS Officer",
         "Rajya ki kanoon-vyavastha aur police netritva",
         Color(0xFF065F46), Color(0xFF10B981), uniform = true, stars = 3, coat = Color(0xFF8A7B4F)),
-    UpscAvatar("DSP",
+    UpscAvatar("dsp", "DSP",
         "Up-jile me police ka kaam aur jaanch ki dekh-rekh",
         Color(0xFF7C3AED), Color(0xFFDB2777), uniform = true, stars = 2, coat = Color(0xFF8A7B4F)),
-    UpscAvatar("SSP",
+    UpscAvatar("ssp", "SSP",
         "Bade jile ki police vyavastha ki zimmedari",
         Color(0xFF9A3412), Color(0xFFF97316), uniform = true, stars = 3, coat = Color(0xFF7C6A42)),
-    UpscAvatar("Divisional Commissioner",
+    UpscAvatar("divisional", "Divisional Commissioner",
         "Kai jilon ke prashasan ki dekh-rekh aur samanvay",
         Color(0xFF334155), Color(0xFF64748B), uniform = false, stars = 0, coat = Color(0xFF2F3E55))
 )
@@ -168,6 +171,32 @@ fun UpscScreen(modifier: Modifier = Modifier) {
                 }
             }
         }
+        item {
+            // Formation: paanchon officer ek kataar me khade — ladka-ladki character hi officer dress me
+            Surface(
+                modifier = Modifier.fillMaxWidth().testTag("upsc_officer_formation"),
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow
+            ) {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(tr("Officer formation — kataar me khade prerna adhikari"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
+                        UPSC_AVATARS.forEach { avatar ->
+                            val bmp = rememberUpscOfficer(avatar.id)
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                if (bmp != null) {
+                                    Image(bitmap = bmp, contentDescription = tr(avatar.post),
+                                        modifier = Modifier.size(width = 58.dp, height = 148.dp), contentScale = ContentScale.Fit)
+                                }
+                                Text(tr(avatar.post), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                    Text(tr("Ye wahi ladka-ladki character hain, officer dress-up me — prerna ke liye, asal adhikariyon ki photo nahi."),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
         items(UPSC_AVATARS, key = { it.post }) { avatar ->
             Surface(
                 modifier = Modifier.fillMaxWidth().testTag("upsc_avatar_" + avatar.post.lowercase().replace(" ", "_")),
@@ -238,12 +267,16 @@ fun UpscScreen(modifier: Modifier = Modifier) {
 @Composable
 private fun OfficerAvatar(avatar: UpscAvatar) {
     Box(
-        modifier = Modifier.size(104.dp).clip(RoundedCornerShape(24.dp))
+        modifier = Modifier.size(width = 92.dp, height = 168.dp).clip(RoundedCornerShape(24.dp))
             .background(Brush.linearGradient(listOf(avatar.start, avatar.end)))
             .testTag("upsc_avatar_canvas_" + avatar.post.lowercase().replace(" ", "_")),
         contentAlignment = Alignment.Center
     ) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
+        val officerPhoto = rememberUpscOfficer(avatar.id)
+        if (officerPhoto != null) {
+            Image(bitmap = officerPhoto, contentDescription = tr(avatar.post),
+                modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+        } else Canvas(modifier = Modifier.fillMaxSize()) {
             val w = size.width
             val h = size.height
             val cx = w / 2f

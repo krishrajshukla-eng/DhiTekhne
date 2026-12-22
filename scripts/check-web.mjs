@@ -37,8 +37,8 @@ check("Practice par analytics ka imaandar sanket hai", html.includes('id="dsa-an
 check("welcome theme selector hai", html.includes('id="welcome-theme-select"'));
 check("DT slogan hai", html.includes("DT — Buddhi aur kaushal, apna raasta khud banao."));
 check("account banner me logo hai", html.includes('class="prof-cover-banner"><img src="logo.svg"'));
-check("UPSC avatar sidhe bane hain, dress paribhasha nahi", html.includes("upsc-avatar-svg") && !html.includes("Professional dress:"));
-check("web build 2.0.22", html.includes("Web build 2.0.23"));
+check("UPSC officer character replace + formation", html.includes("upsc-officer-formation") && html.includes("data-upsc-officer") && !html.includes("Professional dress:") && (fs.readFileSync(path.join(docs, "upsc-officers.js"), "utf8").match(/data:image\/jpeg;base64,/g) || []).length >= 5 && js.includes("DT_UPSC_OFFICERS"));
+check("web build 2.0.24", html.includes("Web build 2.0.24"));
 const loginHtml = fs.readFileSync(path.join(docs, "login.html"), "utf8");
 check("login branches AIML AIFS", (loginHtml.match(/AIML/g) || []).length >= 2 && (loginHtml.match(/>AIFS</g) || []).length >= 2);
 check("login core save profileComplete par nahi rukta", !loginHtml.includes("guardianConsent: merged.guardianConsent, profileComplete: true"));

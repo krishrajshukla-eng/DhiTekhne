@@ -4,6 +4,8 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
+- **UPSC officer character replace + formation (v2.0.19 / web 2.0.24)**: purane cartoon avatar hata kar levantine ke diye ladka-ladki character hi officer dress-up me — Collector/Divisional Commissioner suit-tie me, IPS/DSP/SSP vardi, topi aur sitaro ke saath. Upar paanchon officer kataar (formation) me khade dikhte hain. Photo app/website ke andar bundle hai. Prerna avatar hai, asal adhikariyon ki photo nahi.
+
 - **Header profile photo chhota + news post naam (v2.0.18 / web 2.0.23)**: profile header photo 84dp se 64dp chhota; khabar bhejne ke form me poster ka naam — jaanch ke baad publish par naam dikhega.
 
 - **Neeche tiranga photo customize (v2.0.17 / web 2.0.22)**: UPSC avatar photo ke neeche tiranga patti, aur jhanda ab dande ke saath lehrata hua customize — app aur web dono.

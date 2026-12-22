@@ -1913,7 +1913,11 @@
       }
       function renderLegends() {
         document.querySelectorAll("[data-hero-legend]").forEach(function (img) {
-          var src = (window.DT_LEGEND_PHOTOS || {})[img.getAttribute("data-hero-legend")];
+          document.querySelectorAll("[data-upsc-officer]").forEach(function (img) {
+        var officerSrc = (window.DT_UPSC_OFFICERS || {})[img.getAttribute("data-upsc-officer")];
+        if (officerSrc) img.src = officerSrc;
+      });
+      var src = (window.DT_LEGEND_PHOTOS || {})[img.getAttribute("data-hero-legend")];
           if (src) img.src = src;
         });
         var items = LEGENDS.filter(function (l) { return legendState.category === "Sab" || l.category === legendState.category; });

@@ -2124,3 +2124,9 @@ body[data-theme="dark"] .welcome-slogan { color:#7fb2ff; }
 .news-source-mark{background:#fff;color:#9b4e2f;font-weight:800;font-size:.78rem;border-radius:6px;padding:3px 7px;flex:none}
 .news-source-name{color:#fff;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .news-cat{color:#fff;font-size:.75rem;font-weight:700;flex:none}
+
+.upsc-formation-row { display:flex; justify-content:space-evenly; align-items:flex-end; gap:8px; flex-wrap:nowrap; }
+.upsc-formation-row figure { margin:0; text-align:center; flex:1 1 0; min-width:0; }
+.upsc-formation-row img { width:100%; max-width:120px; height:auto; display:block; margin:0 auto; }
+.upsc-formation-row figcaption { font-size:12px; font-weight:700; margin-top:4px; }
+.upsc-officer-photo { width:120px; height:auto; aspect-ratio:172/436; object-fit:contain; }
