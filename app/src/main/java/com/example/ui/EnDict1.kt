@@ -219,6 +219,8 @@ internal object EnDict1 {
         "Tencent ke sah-sansthapak" to "Co-founder of Tencent",
         "Terminal se code badlav, open source" to "Code changes from the terminal, open source",
         "Thak gaye ho? Saans lo, legend se seekho. Ungli se slide karo ya upar ke tab dabao." to "Feeling tired? Breathe, and learn from a legend. Swipe with your finger or tap a tab above.",
+        "Padhai ke beech professional reset" to "A professional reset between study sessions",
+        "51 Legends ki seekh, Mind Chill aur playlist — 2 minute ruko, phir taaza mann se wapas padho." to "Lessons from 51 Legends, Mind Chill and a playlist — pause for 2 minutes, then return to study with a fresh mind.",
         "Thak jao to Wellness section me saans aur motivation. Aur peeche privacy, bot protection aur signed release — production level ki neev, free/open-source par." to "When you are tired, the Wellness section offers breathing and motivation. Behind it all: privacy, bot protection and a signed release — a production-level foundation on free/open-source tools.",
         "Theme, zoom aur madad — sab yahin se." to "Theme, zoom and help — all from here.",
         "Tool aisa banao jo insaan ko khushi de. Achha design sirf tez nahi, istemal me aasan bhi hota hai." to "Build tools that make people happy. Good design is not only fast; it is also easy to use.",

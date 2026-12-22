@@ -5,6 +5,7 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 ## [Unreleased]
 
 - **Sab Legends photo bundle (v2.0.16 / web 2.0.21)**: jinki pakki legal photo hai un sab 24 Legends (Kalam ji samet, credit/license/source ke saath) ki photo ab app aur website ke andar hi rakhi hai — bahar ke Wikimedia link par nirbhar nahi, isliye Welcome aur Legends me bina network ruke dikhegi. Pehle link load na hone par "AK" jaisa monogram dikh raha tha. Jinki legal photo pakki nahi mili unka imaandaar monogram + kaaran rehta hai.
+- **Refreshment upar professional hero**: section ke upar hi Kalam, Ramanujan, Aryabhata aur Marie Curie ki bundle photo ke saath saaf professional maksad — app aur web dono par.
 - **Reels Save glitch sahi**: Saved tab me reel unsave karne ya tab badalne par pager purane page par atka/crash jaisa glitch hota tha — ab pager tab ke hisaab se naye sire se khulta hai, page seema ke andar rehta hai, aur Save turant pakka save (commit) hota hai, app band ho jaye tab bhi nahi udta.
 
 - **Username har naam par atka sahi (v2.0.15 / web 2.0.20)**: pehla username pakka ho jata tha, phir profile save naye field (`profileComplete`) par purane publish hue Firestore rules se ruk jata tha — isliye har doosra naam bhi "liya hua" dikhta tha. Ab core save (naam/username/umar) purane rules par bhi chalta hai, naye field alag best-effort update me jate hain, account par pehle se pakka username khud bhara/effective hota hai, aur galti ka sandesh sach batata hai (liya hua vs save nahi hua). App + web dono.

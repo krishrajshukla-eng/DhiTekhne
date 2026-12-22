@@ -119,6 +119,38 @@ fun WellnessMotivationScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            // Professional hero: upar hi Legends ki asal photo + saaf maksad.
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.primaryContainer,
+                modifier = Modifier.fillMaxWidth().testTag("refreshment_hero")
+            ) {
+                Row(
+                    modifier = Modifier.padding(14.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(horizontalArrangement = Arrangement.spacedBy((-14).dp)) {
+                        listOf("kalam", "ramanujan", "aryabhata", "marie_curie").forEach { id ->
+                            RefreshmentCatalog.legends.firstOrNull { it.id == id }?.let { legend ->
+                                LegendPhoto(legend = legend, sizeDp = 52)
+                            }
+                        }
+                    }
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            text = tr("Padhai ke beech professional reset"),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = tr("51 Legends ki seekh, Mind Chill aur playlist — 2 minute ruko, phir taaza mann se wapas padho."),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
             Spacer(Modifier.height(10.dp))
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                 SegmentedButton(selected = activeTab == 0, onClick = { scope.launch { pagerState.animateScrollToPage(0) } }, shape = SegmentedButtonDefaults.itemShape(0, 3), modifier = Modifier.weight(1f).testTag("refreshment_tab_legends")) { Text(tr("Legends"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }

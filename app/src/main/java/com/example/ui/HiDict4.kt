@@ -250,6 +250,8 @@ internal object HiDict4 {
         "Tencent ke sah-sansthapak" to "Tencent के सह-संस्थापक",
         "Terminal se code badlav, open source" to "टर्मिनल से कोड बदलाव, ओपन सोर्स",
         "Thak gaye ho? Saans lo, legend se seekho. Ungli se slide karo ya upar ke tab dabao." to "थक गए हैं? साँस लीजिए, लीजेंड से सीखिए। उंगली से स्लाइड कीजिए या ऊपर के टैब दबाइए।",
+        "Padhai ke beech professional reset" to "पढ़ाई के बीच पेशेवर विश्राम",
+        "51 Legends ki seekh, Mind Chill aur playlist — 2 minute ruko, phir taaza mann se wapas padho." to "51 लीजेंड की सीख, माइंड चिल और प्लेलिस्ट — 2 मिनट रुकिए, फिर ताज़ा मन से वापस पढ़िए।",
         "Thak jao to Wellness section me saans aur motivation. Aur peeche privacy, bot protection aur signed release — production level ki neev, free/open-source par." to "थक जाइए तो कल्याण खंड में साँस और प्रेरणा है। और पीछे गोपनीयता, बॉट सुरक्षा और हस्ताक्षरित रिलीज़ — प्रोडक्शन स्तर की नींव, मुफ़्त/ओपन-सोर्स पर।",
         "The Coin Change Problem (Dynamic Programming)" to "सिक्का बदलाव समस्या (डायनेमिक प्रोग्रामिंग)",
         "The L1 norm of the projected points" to "प्रक्षेपित बिंदुओं का L1 मानक",

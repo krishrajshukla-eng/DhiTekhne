@@ -1912,6 +1912,10 @@
         return l.photoNote ? '<p class="legend-credit">' + esc(l.photoNote) + '</p>' : '';
       }
       function renderLegends() {
+        document.querySelectorAll("[data-hero-legend]").forEach(function (img) {
+          var src = (window.DT_LEGEND_PHOTOS || {})[img.getAttribute("data-hero-legend")];
+          if (src) img.src = src;
+        });
         var items = LEGENDS.filter(function (l) { return legendState.category === "Sab" || l.category === legendState.category; });
         $("#legend-grid").innerHTML = items.map(function (l) {
           var open = !!legendState.open[l.id];
