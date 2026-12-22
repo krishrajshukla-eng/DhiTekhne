@@ -453,8 +453,30 @@ private fun PlaylistCard(category: PlaylistCategory, onOpen: () -> Unit) {
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            // Gaane ka cover picture: apna original design (kisi album
+            // cover ki copy nahi), har category ka alag rang aur chinh.
+            val cover = when (category.id) {
+                "focus" -> Triple("🎧", androidx.compose.ui.graphics.Color(0xFF1D4ED8), androidx.compose.ui.graphics.Color(0xFF0EA5E9))
+                "motivation" -> Triple("🔥", androidx.compose.ui.graphics.Color(0xFF9A3412), androidx.compose.ui.graphics.Color(0xFFF97316))
+                else -> Triple("🌿", androidx.compose.ui.graphics.Color(0xFF065F46), androidx.compose.ui.graphics.Color(0xFF10B981))
+            }
+            Box(
+                modifier = Modifier.fillMaxWidth().height(110.dp)
+                    .background(
+                        androidx.compose.ui.graphics.Brush.linearGradient(listOf(cover.second, cover.third)),
+                        RoundedCornerShape(14.dp)
+                    )
+                    .testTag("playlist_cover_${category.id}"),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(cover.first, style = MaterialTheme.typography.displaySmall)
+                    Text(tr(category.title), style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.Color.White)
+                }
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     Icons.Rounded.MusicNote,

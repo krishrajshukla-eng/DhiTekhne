@@ -1,0 +1,51 @@
+package com.example.data.catalog
+
+/**
+ * 30-second Reels: original likhi hui chhoti jaankari.
+ * Koi copy kiya video/gaana nahi — har reel apne shabdon me hai.
+ */
+data class ReelCard(
+    val id: String, val category: String, val emoji: String,
+    val title: String, val body: String, val question: String, val answer: String
+)
+
+object ReelsCatalog {
+    val reels: List<ReelCard> = listOf(
+        ReelCard("r1", "Motivational", "🔥", "Roz 1% sudhaar",
+            "Roz sirf 1% behtar bano to saal bhar me lagbhag 37 guna behtar ho jaoge. Bada badlav chhote roz ke kadam se aata hai.",
+            "Aaj ka tumhara 1% kadam kya hai?", "Jo bhi chuna, use aaj hi 25 minute karo."),
+        ReelCard("r2", "Informative", "💡", "Internet kaise chalta hai?",
+            "Tumhara phone pehle paas ke tower se, phir fiber cable se duniya bhar ke server se judta hai. Samundar ke neeche bhi cable bichhi hain.",
+            "Data sabse tez kis se jata hai — hawa ya fiber?", "Fiber, kyunki roshni ki raftaar se signal jata hai."),
+        ReelCard("r3", "Industrial", "🏭", "Factory me quality kaise banti hai?",
+            "Achhi factory me har step par jaanch hoti hai, aakhir me nahi. Galti jahan bane, wahi pakdo — yahi industrial quality ka raaz hai.",
+            "Galti aakhir me pakadne se kya nuksan?", "Poora batch kharab aur samay barbaad."),
+        ReelCard("r4", "GK", "🌍", "Bharat ka sabse lamba bandh",
+            "Hirakud bandh Odisha me Mahanadi par hai aur duniya ke sabse lambe mitti ke bandhon me se ek hai.",
+            "Hirakud kis nadi par hai?", "Mahanadi par."),
+        ReelCard("r5", "UPSC", "🏛️", "Samvidhan ki aatma",
+            "Prastavna (Preamble) samvidhan ki aatma kahlati hai — nyay, swatantrata, samanta aur bandhuta iske chaar stambh hain.",
+            "Prastavna me 'samajwadi' shabd kab juda?", "1976 ke 42ve sanshodhan se."),
+        ReelCard("r6", "SSC", "📝", "SSC ki taiyaari ka sach",
+            "SSC me speed hi jeet hai. Roz 50 sawal samay bandh kar lagao, galtiyon ki copy banao aur wahi dohrao.",
+            "SSC me sabse zyada number kahan se aate hain?", "Maths aur Reasoning ki practice se."),
+        ReelCard("r7", "Tricky Question", "🧩", "Tricky sawal",
+            "Ek train 60 km/h se ja rahi hai. 1 km lambi surang ko paar karne me kitna samay lagega, agar train ki lambai bhi 1 km hai?",
+            "Jawab socho…", "2 km doori, 60 km/h par 2 minute."),
+        ReelCard("r8", "Incident", "⚠️", "Ek asal ghatna se seekh",
+            "1984 ki Bhopal gas trasadi ne sikhaya ki industrial safety me laparwahi kitni bhari padti hai. Isiliye har plant me safety pehle hoti hai.",
+            "Safety ka pehla niyam kya hai?", "Khatra dikhe to kaam roko, pehle jaanch karo."),
+        ReelCard("r9", "Informative", "🤖", "AI asal me kya karta hai?",
+            "AI jaadu nahi hai — woh purane data se pattern seekhta hai aur naye sawal par sabse sambhav jawab deta hai.",
+            "AI galat jawab kyun de sakta hai?", "Kyunki woh pattern se andaza lagata hai, sach jaanchna tumhara kaam hai."),
+        ReelCard("r10", "Motivational", "🌱", "Asafalta matlab rukna nahi",
+            "Har bade engineer ke peeche kai asafal koshishein hain. Galti ko note karo, wajah samjho, phir dobara koshish karo.",
+            "Aaj ki galti se kya seekha?", "Use likh lo — wahi tumhari asal pragati hai."),
+        ReelCard("r11", "GK", "🚀", "Chandrayaan-3 ki jeet",
+            "2023 me Bharat Chand ke dakshin dhruv ke paas utarne wala pehla desh bana. Ye ISRO ke saalon ki mehnat ka natija tha.",
+            "Chandrayaan-3 kab utra tha?", "23 August 2023 ko."),
+        ReelCard("r12", "Tricky Question", "🔢", "Number ka khel",
+            "2, 6, 12, 20, 30… aage kya? Antar dekho: 4, 6, 8, 10… har baar 2 badh raha hai.",
+            "Agla number?", "42 (30 + 12).")
+    )
+}

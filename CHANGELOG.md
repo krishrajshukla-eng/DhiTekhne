@@ -8,6 +8,12 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 - **Practice par analytics ka sanket**: topic-wise column graph Plans ke Premium/Pro tools me hai; ab Practice par bhi imaandar card dikhta hai jo wahi batata hai aur Plans ki taraf le jata hai — nakli aankda nahi, Premium seema waisi hi hai.
 - Greeting jaanch: samay-logic sahi hai (upkaran ke sthaniya samay se subah/dopahar/shaam, teeno bhasha) — UTC browser me raat 8 baje IST par "afternoon" dikhna browser timezone ka asar tha, code nahi badla; seema test me bandh di.
 
+## [2.0.11] - 2026-12-22
+- Explore Now ke baad login par sum ki jagah aasan puzzle (sahi aakar chuno) — human verify user-friendly.
+- Reels section: 30-second original reels (Informative, Motivational, Industrial, GK, UPSC, SSC, Tricky, Incident), upar-neeche slide, jawab dekho.
+- Career me Branch Career: har engineering branch ka role, skill aur kadam-dar-kadam approach.
+- Gaano ke liye original cover picture (har category ka alag rang/chinh), official YouTube link waisa hi.
+
 ## [2.0.10] - 2026-12-22
 - Professional profile (cover banner, gol photo, naam, XP/Modules/Problems card) app + web; "Cover photo" ki jagah user ka naam.
 - Aryabhata ki asal murti photo seedhe Wikimedia thumb link se (Welcome par Ay monogram ki jagah photo).

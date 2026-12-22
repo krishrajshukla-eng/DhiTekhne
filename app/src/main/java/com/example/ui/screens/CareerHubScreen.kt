@@ -95,6 +95,7 @@ private val CAREER_TABS = listOf(
     "Interview & Recruiter",
     "Jobs & Companies",
     "Skills & Job/Biz",
+    "Branch Career",
     "Social Legends",
     "Hackathon",
     "AI Helper",
@@ -465,7 +466,7 @@ fun CareerHubScreen(
                 }
             }
 
-            4 -> {
+            5 -> {
                 // HACKATHON GUIDE & NEWS (official source links, no copied news)
                 item {
                     SectionHeader(
@@ -489,7 +490,7 @@ fun CareerHubScreen(
                 }
             }
 
-            5 -> {
+            6 -> {
                 item {
                     SectionHeader(
                         title = "AI Helper — kaunsa agent kis kaam ke liye",
@@ -499,7 +500,7 @@ fun CareerHubScreen(
                 item { AiHelperSection(openUrl = openUrl) }
             }
 
-            6 -> {
+            7 -> {
                 item {
                     SectionHeader(
                         title = "News — top khabar pakke srot se",
@@ -511,6 +512,33 @@ fun CareerHubScreen(
             }
 
             3 -> {
+                // HAR BRANCH KA CAREER APPROACH
+                item {
+                    SectionHeader(
+                        title = "Har Branch ka Career Approach",
+                        subtitle = "Apni branch chuno — role, skill aur kadam-dar-kadam raasta"
+                    )
+                }
+                items(com.example.data.catalog.BranchCareerCatalog.branches, key = { it.id }) { b ->
+                    Surface(
+                        modifier = Modifier.fillMaxWidth().testTag("branch_career_${b.id}"),
+                        shape = RoundedCornerShape(18.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(b.emoji + " " + tr(b.branch), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text(trf("Role: %1\$s", tr(b.roles)), style = MaterialTheme.typography.bodyMedium)
+                            Text(trf("Skill: %1\$s", tr(b.skills)), style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            b.approach.forEachIndexed { i, step ->
+                                Text("${i + 1}. " + tr(step), style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                    }
+                }
+            }
+            4 -> {
                 // LINKEDIN LEGENDS, INSTAGRAM & YOUTUBE MENTORS
                 item {
                     SectionHeader(
