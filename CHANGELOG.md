@@ -4,6 +4,8 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
+- **Welcome atka sahi (web 2.0.18)**: app.js ki ek syntax galti se poori website script ruk gayi thi — Explore Now aage nahi badh raha tha aur Kalam ji ki photo khaali dikh rahi thi. Galti sahi ki, Welcome button ka suraksha jaal joda (script ruke tab bhi aage badhega), Kalam photo pehle se gol barabar aakar me lagi hai.
+
 - **Ek baar chuno, har baar nahi (v2.0.13 / web 2.0.17)**: Welcome (bhasha + theme) sirf pehli baar — starting theme selector (Light safed default, Dark, Eye Comfort), pasand save, agli baar seedha login/app. Login/profile bhi light whitish same interface (theme ke rang), kaala parda hata.
 - **Age/username/professional details ek baar save**: Google ya email login ke baad username, umar, branch, status, college/company aur career lakshya ek baar bhare jate hain, account + phone dono me save — dobara nahi maange jate. Website par bhi Google login ke baad yahi poora karne ka option hai.
 - **UPSC avatar sidhe banaye**: dress ki paribhasha hata kar Collector/IPS/DSP/SSP/Divisional Commissioner ke asal drawn avatar (coat/vardi, topi, sitare, badge) app + web; prerna ke liye, asal adhikari ki photo nahi.

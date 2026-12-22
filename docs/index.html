@@ -57,7 +57,7 @@
         <p class="welcome-slogan">DT — Buddhi aur kaushal, apna raasta khud banao.</p>
         <p class="subnote">Bhasha aur theme ek baar chun lo — pasand save ho jayegi, har baar nahi poochhenge.</p>
         <div class="welcome-legend" id="welcome-legend">
-          <img class="welcome-legend-photo" id="welcome-legend-photo" alt="Dr. A.P.J. Abdul Kalam" width="112" height="112" />
+          <img class="welcome-legend-photo" id="welcome-legend-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/A._P._J._Abdul_Kalam_%28cropped%29.jpg?width=400" alt="Dr. A.P.J. Abdul Kalam" width="112" height="112" />
           <div class="welcome-mono" id="welcome-mono" hidden>AK</div>
           <h2 id="welcome-legend-name">Dr. A.P.J. Abdul Kalam</h2>
           <p id="welcome-legend-line">Sapne, mehnat aur rocket vigyaan</p>
@@ -1418,11 +1418,23 @@
         <p><strong>No job guarantee:</strong> DhiTekhne seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Core learning free hai; Premium ₹199/month aur Pro ₹499/month hai. Premium payment manual UPI se hota hai — sign in karke transaction / UTR ID jama karte hi 72 ghante ka provisional access account par milta hai (web + app), aur owner ke bhugtan verify karke approve karne par poore 30 din usi account par sakriya hote hain. Naye grahak ko activation code nahi chahiye; purana code sirf legacy website unlock hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · DhiTekhne Proprietary License — All Rights Reserved · <span id="site-build">Web build 2.0.17</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · DhiTekhne Proprietary License — All Rights Reserved · <span id="site-build">Web build 2.0.18</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
   <script type="application/json" id="news-data">[]</script>
+  <script>
+    // Welcome ka suraksha jaal: app.js kabhi ruk bhi jaye to Explore Now
+    // hamesha aage badhaye — user Welcome par atka na rahe.
+    (function () {
+      var btn = document.getElementById("welcome-explore");
+      if (btn) btn.addEventListener("click", function () {
+        var ov = document.getElementById("welcome-overlay");
+        if (ov) ov.hidden = true;
+        try { sessionStorage.setItem("df-welcome-done", "1"); localStorage.setItem("df-welcome-done", "1"); } catch (e) {}
+      });
+    })();
+  </script>
   <script src="app.js"></script>
 
   <!-- Firebase Auth: config docs/firebase-config.js me hai (ek hi jagah).

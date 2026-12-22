@@ -1917,7 +1917,7 @@
           var open = !!legendState.open[l.id];
           return '<article class="legend-card">' +
             (l.photo
-              ? '<img class="legend-photo" src="' + esc(l.photo) + '" alt="' + esc(l.name) + '" loading="lazy" width="84" height="84" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src+(this.src.indexOf('?')>=0?'&':'?')+'dt-retry=1';}else{this.hidden=true;this.nextElementSibling.hidden=false;}" /><span class="legend-mono" aria-hidden="true" hidden style="background:linear-gradient(135deg,' + esc(l.g1) + ',' + esc(l.g2) + ')">' + esc(l.initials) + '</span>' + legendCreditHtml(l)
+              ? '<img class="legend-photo" src="' + esc(l.photo) + '" alt="' + esc(l.name) + '" loading="lazy" width="84" height="84" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src+(this.src.indexOf(\'?\')>=0?\'&\':\'?\')+\'dt-retry=1\';}else{this.hidden=true;this.nextElementSibling.hidden=false;}" /><span class="legend-mono" aria-hidden="true" hidden style="background:linear-gradient(135deg,' + esc(l.g1) + ',' + esc(l.g2) + ')">' + esc(l.initials) + '</span>' + legendCreditHtml(l)
               : '<span class="legend-mono" aria-hidden="true" style="background:linear-gradient(135deg,' + esc(l.g1) + ',' + esc(l.g2) + ')">' + esc(l.initials) + '</span>' + legendCreditHtml(l)) +
             '<span class="legend-cat">Desh: ' + esc(l.country || '') + '</span>' +
             '<span class="legend-cat">' + esc(l.category) + '</span>' +
