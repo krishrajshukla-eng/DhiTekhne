@@ -104,6 +104,56 @@ fun UpscScreen(modifier: Modifier = Modifier) {
                 }
             }
         }
+        item {
+            // Bharat ka jhanda (apni drawing) + UPSC/SSC naam badge.
+            // Asal logo copy nahi — naam sach me dikhana legal hai.
+            Surface(
+                modifier = Modifier.fillMaxWidth().testTag("upsc_flag_badges"),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow
+            ) {
+                Row(
+                    modifier = Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    Canvas(modifier = Modifier.size(width = 72.dp, height = 48.dp)) {
+                        val fw = size.width; val fh = size.height
+                        drawRect(Color(0xFFF59E0B), Offset(0f, 0f), Size(fw, fh / 3f))
+                        drawRect(Color.White, Offset(0f, fh / 3f), Size(fw, fh / 3f))
+                        drawRect(Color(0xFF138808), Offset(0f, fh * 2f / 3f), Size(fw, fh / 3f))
+                        drawCircle(Color(0xFF000080), fh * 0.13f, Offset(fw / 2f, fh / 2f), style = Stroke(width = fh * 0.035f))
+                        for (i in 0 until 12) {
+                            val ang = i * PI / 6
+                            drawLine(Color(0xFF000080), Offset(fw / 2f, fh / 2f),
+                                Offset(fw / 2f + (fh * 0.13f * cos(ang)).toFloat(), fh / 2f + (fh * 0.13f * sin(ang)).toFloat()),
+                                strokeWidth = fh * 0.02f)
+                        }
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            AccentPill(text = "UPSC", accentColor = Color(0xFF1D4ED8))
+                            AccentPill(text = "SSC", accentColor = Color(0xFF138808))
+                            AccentPill(text = "IBPS", accentColor = Color(0xFFF59E0B))
+                        }
+                        Text(tr("Bharat ki seva, imaandaari ke saath"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
+        item {
+            Surface(
+                modifier = Modifier.fillMaxWidth().testTag("upsc_punctuality_manners"),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.primaryContainer
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(tr("Samay ki pabandi aur official manner"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(tr("1) Samay se 15 minute pehle pahuncho — der matlab pehla impression kharab. 2) Dress saaf aur official rakho, jute chamke hue. 3) File me kagaz kram se: photo, ID, certificate ki copy. 4) Phone silent, baat shaant aur saaf shabdo me. 5) Kataar ka samman karo, kisi se behes nahi. 6) Kaam khatm par dhanyavaad kaho — yahi adhikari wala vyavhaar hai."),
+                        style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
         items(UPSC_AVATARS, key = { it.post }) { avatar ->
             Surface(
                 modifier = Modifier.fillMaxWidth().testTag("upsc_avatar_" + avatar.post.lowercase().replace(" ", "_")),
@@ -212,6 +262,17 @@ private fun OfficerAvatar(avatar: UpscAvatar) {
                 drawCircle(gold, w * 0.018f, Offset(cx - w * 0.13f, h * (0.74f + i * 0.09f)))
                 drawCircle(gold, w * 0.018f, Offset(cx + w * 0.13f, h * (0.74f + i * 0.09f)))
             }
+            // Dress-up: kandhe ki patti (epaulette), jeb, belt aur collar
+            drawRect(gold, Offset(cx - w * 0.38f, h * 0.635f), Size(w * 0.20f, h * 0.035f))
+            drawRect(gold, Offset(cx + w * 0.18f, h * 0.635f), Size(w * 0.20f, h * 0.035f))
+            drawRect(avatar.coat.copy(alpha = 0.75f), Offset(cx - w * 0.34f, h * 0.80f), Size(w * 0.16f, h * 0.10f))
+            drawRect(avatar.coat.copy(alpha = 0.75f), Offset(cx + w * 0.18f, h * 0.80f), Size(w * 0.16f, h * 0.10f))
+            drawRect(Color(0xFF2B2118), Offset(w * 0.14f, h * 0.94f), Size(w * 0.72f, h * 0.045f))
+            drawRect(gold, Offset(cx - w * 0.05f, h * 0.935f), Size(w * 0.10f, h * 0.055f))
+            drawLine(Color.White, Offset(cx - w * 0.10f, h * 0.62f), Offset(cx, h * 0.70f),
+                strokeWidth = w * 0.03f, cap = StrokeCap.Round)
+            drawLine(Color.White, Offset(cx + w * 0.10f, h * 0.62f), Offset(cx, h * 0.70f),
+                strokeWidth = w * 0.03f, cap = StrokeCap.Round)
             // Naam plate aur badge
             drawRect(Color.White, Offset(cx + w * 0.16f, h * 0.72f), Size(w * 0.16f, h * 0.045f))
             drawCircle(gold, w * 0.035f, Offset(cx - w * 0.24f, h * 0.74f))
@@ -245,6 +306,7 @@ private fun OfficerAvatar(avatar: UpscAvatar) {
                 drawArc(avatar.coat, 180f, 180f, true,
                     Offset(cx - w * 0.21f, h * 0.10f), Size(w * 0.42f, h * 0.34f))
                 drawRect(avatar.coat, Offset(cx - w * 0.24f, h * 0.27f), Size(w * 0.48f, h * 0.045f))
+                drawRect(gold, Offset(cx - w * 0.24f, h * 0.255f), Size(w * 0.48f, h * 0.018f))
                 drawCircle(gold, w * 0.035f, Offset(cx, h * 0.20f))
             } else {
                 drawArc(hair, 180f, 180f, true,

@@ -7,6 +7,7 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
 import android.net.Uri
+import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +31,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -53,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.catalog.BrandSlogans
 import com.example.data.catalog.ReelCard
 import com.example.data.catalog.ReelsCatalog
+import com.example.ui.L10n
 import com.example.ui.components.AccentPill
 import com.example.ui.theme.TrackDeAccent
 import kotlin.math.PI
@@ -74,7 +77,7 @@ import kotlinx.coroutines.withContext
 fun ReelsScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("dhitekhne_reels", android.content.Context.MODE_PRIVATE) }
-    var savedIds by remember { mutableStateOf(prefs.getStringSet("saved_reel_ids", emptySet()) ?: emptySet()) }
+    var savedIds by remember { mutableStateOf((prefs.getStringSet("saved_reel_ids", emptySet()) ?: emptySet()).toSet()) }
     var showSaved by remember { mutableStateOf(false) }
     val daily = ReelsCatalog.dailyReels(
         (System.currentTimeMillis() + java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis())) / 86400000L
@@ -85,7 +88,12 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
     var secondsLeft by remember { mutableIntStateOf(30) }
     var paused by remember { mutableStateOf(false) }
 
-    LaunchedEffect(pagerState.currentPage) {
+    // Tab badalte hi pehle page par — purana page number chhoti Saved
+    // list par atke/crash na kare (Save glitch).
+    LaunchedEffect(showSaved) {
+        if (pagerState.currentPage != 0) pagerState.scrollToPage(0)
+    }
+    LaunchedEffect(pagerState.currentPage, showSaved) {
         secondsLeft = 30
         while (secondsLeft > 0) {
             if (!paused) {
@@ -151,17 +159,19 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
             state = pagerState,
             modifier = Modifier.fillMaxSize().testTag("reels_pager")
         ) { page ->
-            ReelPage(
-                reel = reels[page],
-                page = page,
+            val safePage = page.coerceIn(0, (reels.size - 1).coerceAtLeast(0))
+            if (reels.isNotEmpty()) ReelPage(
+                reel = reels[safePage],
+                page = safePage,
                 total = reels.size,
                 progress = 1f - secondsLeft / 30f,
                 isCurrent = pagerState.currentPage == page,
-                saved = reels[page].id in savedIds,
+                saved = reels[safePage].id in savedIds,
                 onToggleSave = {
-                    val id = reels[page].id
+                    val id = reels[safePage].id
                     savedIds = if (id in savedIds) savedIds - id else savedIds + id
-                    prefs.edit().putStringSet("saved_reel_ids", savedIds).apply()
+                    // commit: Save turant pakka, app band ho jaye tab bhi rahe.
+                    prefs.edit().putStringSet("saved_reel_ids", savedIds.toSet()).commit()
                 }
             )
         }
@@ -179,6 +189,23 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
         if (!isCurrent && songPlaying) {
             songJob?.cancel()
             songPlaying = false
+        }
+    }
+    // Ladka-ladki awaaz: baari-baari, phone ki apni muft TTS awaaz.
+    val girlVoice = (reel.id.removePrefix("r").toIntOrNull() ?: 0) % 2 == 1
+    var speaking by remember(reel.id) { mutableStateOf(false) }
+    var tts by remember(reel.id) { mutableStateOf<TextToSpeech?>(null) }
+    DisposableEffect(reel.id) {
+        onDispose {
+            tts?.stop()
+            tts?.shutdown()
+            tts = null
+        }
+    }
+    LaunchedEffect(isCurrent) {
+        if (!isCurrent && speaking) {
+            tts?.stop()
+            speaking = false
         }
     }
     val colors = listOf(
@@ -201,7 +228,7 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                AccentPill(text = reel.category, accentColor = Color.White)
+                AccentPill(text = tr(reel.category), accentColor = Color.White)
                 OutlinedButton(onClick = onToggleSave, modifier = Modifier.testTag("reel_save_" + reel.id)) {
                     Text(tr(if (saved) "★ Saved" else "☆ Save — hamesha"))
                 }
@@ -225,6 +252,34 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
                 color = Color.White
             )
             Text(tr(reel.body), style = MaterialTheme.typography.titleMedium, color = Color.White)
+            OutlinedButton(
+                onClick = {
+                    if (speaking) {
+                        tts?.stop()
+                        speaking = false
+                    } else {
+                        val text = tr(reel.title) + ". " + tr(reel.body) + " " + tr(reel.question)
+                        val existing = tts
+                        if (existing != null) {
+                            existing.language = if (L10n.lang == "english") java.util.Locale("en", "IN") else java.util.Locale("hi", "IN")
+                            existing.setPitch(if (girlVoice) 1.25f else 0.85f)
+                            existing.speak(text, TextToSpeech.QUEUE_FLUSH, null, "reel-" + reel.id)
+                        } else {
+                            tts = TextToSpeech(context) { status ->
+                                if (status == TextToSpeech.SUCCESS) {
+                                    tts?.language = if (L10n.lang == "english") java.util.Locale("en", "IN") else java.util.Locale("hi", "IN")
+                                    tts?.setPitch(if (girlVoice) 1.25f else 0.85f)
+                                    tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "reel-" + reel.id)
+                                }
+                            }
+                        }
+                        speaking = true
+                    }
+                },
+                modifier = Modifier.testTag("reel_voice_" + reel.id)
+            ) {
+                Text(tr(if (speaking) "⏹ Awaaz roko" else if (girlVoice) "🔊 Ladki awaaz suno" else "🔊 Ladka awaaz suno"))
+            }
             if (reel.id == "r0") {
                 Button(
                     onClick = {

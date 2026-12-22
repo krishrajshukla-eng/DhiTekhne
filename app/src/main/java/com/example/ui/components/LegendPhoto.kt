@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import com.example.ui.tr
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,7 +32,9 @@ import kotlinx.coroutines.delay
 
 /**
  * Legal Legend photo hi dikhegi — monogram sirf peeche ka sahara hai.
- * Photo load fail ho to 2 baar dobara try hota hai, taaki ek pal ki
+ * Sab Legends ki legal photo app ke andar bundle hai taaki bahar ka
+ * link na khule tab bhi monogram na dikhe. Bundle na ho to photo
+ * load fail par 2 baar dobara try hota hai, taaki ek pal ki
  * network dikkat se "SR" jaisa monogram chipka na reh jaye.
  */
 @Composable
@@ -63,8 +66,19 @@ fun LegendPhoto(legend: LegendCard, sizeDp: Int = 64, modifier: Modifier = Modif
                 color = Color.White
             )
         }
+        val bundled = rememberLegendPhoto(legend.id)
+        if (bundled != null) {
+            bundled.let { bitmap ->
+                Image(
+                    bitmap = bitmap,
+                    contentDescription = tr(legend.name),
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop
+                )
+            }
+        }
         val url = legend.photoUrl
-        if (url != null && showImage && attempt <= 2) {
+        if (bundled == null && url != null && showImage && attempt <= 2) {
             val model = if (attempt == 0) url
                 else url + (if (url.contains("?")) "&" else "?") + "dt-retry=" + attempt
             AsyncImage(

@@ -4,6 +4,13 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
+- **Sab Legends photo bundle (v2.0.16 / web 2.0.21)**: jinki pakki legal photo hai un sab 24 Legends (Kalam ji samet, credit/license/source ke saath) ki photo ab app aur website ke andar hi rakhi hai — bahar ke Wikimedia link par nirbhar nahi, isliye Welcome aur Legends me bina network ruke dikhegi. Pehle link load na hone par "AK" jaisa monogram dikh raha tha. Jinki legal photo pakki nahi mili unka imaandaar monogram + kaaran rehta hai.
+- **UPSC character dress-up + samay/manner + jhanda badge**: adhikari avatar ki dress aur official hui (kandhe ki patti, belt, jeb, topi ki sunehri kinari), Bharat ka jhanda apni drawing me, UPSC/SSC/IBPS naam badge (asal logo copy nahi), aur samay ki pabandi + official manner ki seekh — app aur web dono.
+- **Reels ladka-ladki awaaz + 4 nayi reel**: har reel par awaaz sunne ka button — baari-baari ladka/ladki awaaz (phone ki apni TTS, muft), bhasha chuni hui bhasha me. 4 nayi genuine reel jodi: GPS, percentage chaal, Article 21, STAR interview.
+- **Reels bhasha poori**: English chuna to Reels poori English (title, body, sawal, jawab, Save, gaana), भाषा chuni to poori Hindi — beech me Hinglish nahi bachega.
+- **Refreshment upar professional hero**: section ke upar hi Kalam, Ramanujan, Aryabhata aur Marie Curie ki bundle photo ke saath saaf professional maksad — app aur web dono par.
+- **Reels Save glitch sahi**: Saved tab me reel unsave karne ya tab badalne par pager purane page par atka/crash jaisa glitch hota tha — ab pager tab ke hisaab se naye sire se khulta hai, page seema ke andar rehta hai, aur Save turant pakka save (commit) hota hai, app band ho jaye tab bhi nahi udta.
+
 - **Username har naam par atka sahi (v2.0.15 / web 2.0.20)**: pehla username pakka ho jata tha, phir profile save naye field (`profileComplete`) par purane publish hue Firestore rules se ruk jata tha — isliye har doosra naam bhi "liya hua" dikhta tha. Ab core save (naam/username/umar) purane rules par bhi chalta hai, naye field alag best-effort update me jate hain, account par pehle se pakka username khud bhara/effective hota hai, aur galti ka sandesh sach batata hai (liya hua vs save nahi hua). App + web dono.
 - **Practice slide upar tak**: Coding/GATE/Data Science tab sabse upar, header aur mastery card bhi slide ke andar — poora Practice page ungli se slide hota hai, upar kuch fixed nahi atakta.
 - **Reels save hamesha + Aryabhata photo**: reel Save karne par woh phone me hamesha ke liye save rehti hai (Saved tab), kal ki nayi 2 aane par bhi nahi jaati. Aryabhata Legends photo ka toota thumbnail link sahi kiya (app + web) — murti ki legal photo ab load hogi. Naya version v2.0.15 / web 2.0.20.

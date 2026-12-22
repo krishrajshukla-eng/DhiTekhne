@@ -52,7 +52,19 @@ object ReelsCatalog {
             "Chandrayaan-3 kab utra tha?", "23 August 2023 ko."),
         ReelCard("r12", "Tricky Question", "🔢", "Number ka khel",
             "2, 6, 12, 20, 30… aage kya? Antar dekho: 4, 6, 8, 10… har baar 2 badh raha hai.",
-            "Agla number?", "42 (30 + 12).")
+            "Agla number?", "42 (30 + 12)."),
+        ReelCard("r13", "Informative", "🛰️", "GPS jagah kaise jaanta hai?",
+            "Phone upar ghoomte satellites se signal leta hai. Teen-chaar signal ke samay se hisaab lagakar woh tumhari jagah nikaal leta hai.",
+            "GPS ke liye kam se kam kitne satellite signal chahiye?", "Jagah ke liye 3, unchai aur sahi samay ke saath 4."),
+        ReelCard("r14", "SSC", "🧮", "Percentage ki chaal",
+            "20% of 50 mushkil lage to ulta karo: 50% of 20 = 10. Percentage me dono taraf se jawab ek hi aata hai — SSC me samay bachega.",
+            "8% of 25 kitna hoga?", "25% of 8 = 2."),
+        ReelCard("r15", "UPSC", "⚖️", "Article 21 kya kehta hai?",
+            "Samvidhan ka Article 21 har vyakti ko jeevan aur vyaktigat swatantrata ka adhikar deta hai — kanoon ki prakriya ke bina ye chheena nahi ja sakta.",
+            "Article 21 kis adhikar se juda hai?", "Jeevan aur vyaktigat swatantrata se."),
+        ReelCard("r16", "Interview", "🎤", "Interview me STAR tareeka",
+            "Jawab ko chaar hisso me rakho: Situation, Task, Action, Result. Chhoti asal kahani, saaf natija — HR ko yahi pasand aata hai.",
+            "STAR me A ka matlab kya hai?", "Action — tumne asal me kiya kya.")
     )
 
     /**

@@ -1656,6 +1656,13 @@
     .detail-grid { display: grid; gap: 8px; margin-top: 12px; font-size: 0.84rem; line-height: 1.55; }
     .detail-grid p { margin: 0; }
     .detail-grid strong { color: var(--brand-dark); }
+    .refreshment-hero { display: flex; gap: 18px; align-items: center; background: var(--warm); border: 1px solid rgba(155,78,47,0.16); border-radius: var(--radius-md); padding: 18px 20px; margin: 18px 0 6px; text-align: left; }
+    .refreshment-hero h3 { margin: 0 0 4px; font-family: var(--font-display); }
+    .refreshment-hero p { margin: 0; line-height: 1.55; }
+    .refreshment-hero-photos { display: flex; flex: none; }
+    .refreshment-hero-photos img { width: 64px; height: 64px; aspect-ratio: 1/1; object-fit: cover; object-position: center top; border-radius: 50%; border: 3px solid var(--card); background: var(--warm); margin-left: -16px; }
+    .refreshment-hero-photos img:first-child { margin-left: 0; }
+    @media (max-width: 560px) { .refreshment-hero { flex-direction: column; align-items: flex-start; } }
     .legend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
     .legend-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 18px; text-align: left; width: 100%; transition: transform .2s ease, box-shadow .2s ease; }
     .legend-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(122,54,28,0.13); }
