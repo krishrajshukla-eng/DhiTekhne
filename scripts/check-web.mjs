@@ -48,7 +48,7 @@ check("news trending SSC UPSC banking categories", js.includes('"SSC"') && js.in
 check("civil services recruitment official sources", html.includes("Civil Services & Recruitment") && html.includes("https://upsc.gov.in") && html.includes("https://www.ibps.in"));
 check("news channel legal name badge hai", js.includes("newsSourceBadge") && css.includes(".news-source-badge"));
 check("welcome Explore ka suraksha jaal hai", html.includes('getElementById("welcome-explore")'));
-check("welcome Kalam photo bundle hai (andar, bahar link nahi)", html.includes('<script src="kalam-photo.js"></script>') && js.includes("window.DT_KALAM_PHOTO") && fs.readFileSync(path.join(docs, "kalam-photo.js"), "utf8").includes("data:image/jpeg;base64,"));
+check("welcome Kalam photo bundle hai (andar, bahar link nahi)", html.includes('<script src="kalam-photo.js"></script>') && js.includes("window.DT_LEGEND_PHOTOS") && (fs.readFileSync(path.join(docs, "legends-photos.js"), "utf8").match(/data:image\/jpeg;base64,/g) || []).length >= 24 && fs.readFileSync(path.join(docs, "kalam-photo.js"), "utf8").includes("data:image/jpeg;base64,"));
 check("legend photo gol barabar hai", css.includes(".welcome-legend-photo { display:block; margin:0 auto; width:112px; height:112px; aspect-ratio:1/1;"));
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);

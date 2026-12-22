@@ -32,9 +32,9 @@ import kotlinx.coroutines.delay
 
 /**
  * Legal Legend photo hi dikhegi — monogram sirf peeche ka sahara hai.
- * Kalam ji ki photo app ke andar bundle hai (Government of India,
- * GODL-India) taaki bahar ka link na khule tab bhi "AK" na dikhe.
- * Baaki photo load fail ho to 2 baar dobara try hota hai, taaki ek pal ki
+ * Sab Legends ki legal photo app ke andar bundle hai taaki bahar ka
+ * link na khule tab bhi monogram na dikhe. Bundle na ho to photo
+ * load fail par 2 baar dobara try hota hai, taaki ek pal ki
  * network dikkat se "SR" jaisa monogram chipka na reh jaye.
  */
 @Composable
@@ -66,8 +66,9 @@ fun LegendPhoto(legend: LegendCard, sizeDp: Int = 64, modifier: Modifier = Modif
                 color = Color.White
             )
         }
-        if (legend.id == "kalam") {
-            rememberKalamPhoto()?.let { bitmap ->
+        val bundled = rememberLegendPhoto(legend.id)
+        if (bundled != null) {
+            bundled.let { bitmap ->
                 Image(
                     bitmap = bitmap,
                     contentDescription = tr(legend.name),
@@ -77,7 +78,7 @@ fun LegendPhoto(legend: LegendCard, sizeDp: Int = 64, modifier: Modifier = Modif
             }
         }
         val url = legend.photoUrl
-        if (legend.id != "kalam" && url != null && showImage && attempt <= 2) {
+        if (bundled == null && url != null && showImage && attempt <= 2) {
             val model = if (attempt == 0) url
                 else url + (if (url.contains("?")) "&" else "?") + "dt-retry=" + attempt
             AsyncImage(

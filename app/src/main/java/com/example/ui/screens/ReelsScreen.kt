@@ -74,7 +74,7 @@ import kotlinx.coroutines.withContext
 fun ReelsScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("dhitekhne_reels", android.content.Context.MODE_PRIVATE) }
-    var savedIds by remember { mutableStateOf(prefs.getStringSet("saved_reel_ids", emptySet()) ?: emptySet()) }
+    var savedIds by remember { mutableStateOf((prefs.getStringSet("saved_reel_ids", emptySet()) ?: emptySet()).toSet()) }
     var showSaved by remember { mutableStateOf(false) }
     val daily = ReelsCatalog.dailyReels(
         (System.currentTimeMillis() + java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis())) / 86400000L
@@ -85,7 +85,12 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
     var secondsLeft by remember { mutableIntStateOf(30) }
     var paused by remember { mutableStateOf(false) }
 
-    LaunchedEffect(pagerState.currentPage) {
+    // Tab badalte hi pehle page par — purana page number chhoti Saved
+    // list par atke/crash na kare (Save glitch).
+    LaunchedEffect(showSaved) {
+        if (pagerState.currentPage != 0) pagerState.scrollToPage(0)
+    }
+    LaunchedEffect(pagerState.currentPage, showSaved) {
         secondsLeft = 30
         while (secondsLeft > 0) {
             if (!paused) {
@@ -151,17 +156,19 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
             state = pagerState,
             modifier = Modifier.fillMaxSize().testTag("reels_pager")
         ) { page ->
-            ReelPage(
-                reel = reels[page],
-                page = page,
+            val safePage = page.coerceIn(0, (reels.size - 1).coerceAtLeast(0))
+            if (reels.isNotEmpty()) ReelPage(
+                reel = reels[safePage],
+                page = safePage,
                 total = reels.size,
                 progress = 1f - secondsLeft / 30f,
                 isCurrent = pagerState.currentPage == page,
-                saved = reels[page].id in savedIds,
+                saved = reels[safePage].id in savedIds,
                 onToggleSave = {
-                    val id = reels[page].id
+                    val id = reels[safePage].id
                     savedIds = if (id in savedIds) savedIds - id else savedIds + id
-                    prefs.edit().putStringSet("saved_reel_ids", savedIds).apply()
+                    // commit: Save turant pakka, app band ho jaye tab bhi rahe.
+                    prefs.edit().putStringSet("saved_reel_ids", savedIds.toSet()).commit()
                 }
             )
         }
