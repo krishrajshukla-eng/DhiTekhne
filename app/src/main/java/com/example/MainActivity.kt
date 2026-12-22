@@ -672,8 +672,17 @@ private fun DhiTekhneMainShell(
                                 LiveBadge()
                             }
                             Text(
-                                text = if (effectiveOwnerMode) trf("Owner Mode • %1\$s%%", zoomPercent)
-                                else trf("%1\$s • DhiTekhne • %2\$s%%", tr(currentTab.label), zoomPercent),
+                                // Website ki tarah login email upar header me
+                                // bhi dikhe, taaki user ko apna account saaf
+                                // pata rahe. Email na ho to purani line hi.
+                                text = when {
+                                    effectiveOwnerMode && userEmail.isNotBlank() ->
+                                        tr("Owner Mode") + " • " + userEmail + " • " + zoomPercent + "%"
+                                    effectiveOwnerMode -> trf("Owner Mode • %1\$s%%", zoomPercent)
+                                    userEmail.isNotBlank() ->
+                                        tr(currentTab.label) + " • " + userEmail + " • " + zoomPercent + "%"
+                                    else -> trf("%1\$s • DhiTekhne • %2\$s%%", tr(currentTab.label), zoomPercent)
+                                },
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (effectiveOwnerMode) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary,
                                 maxLines = 1,
@@ -1758,6 +1767,8 @@ private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
                 MainTab.AI_HELPER -> androidx.compose.ui.graphics.Color(0xFF6D4BD8)
                 MainTab.NEWS -> androidx.compose.ui.graphics.Color(0xFF2563EB)
                 MainTab.HACKATHON -> androidx.compose.ui.graphics.Color(0xFFEA580C)
+                MainTab.REELS -> androidx.compose.ui.graphics.Color(0xFFDB2777)
+                MainTab.UPSC -> androidx.compose.ui.graphics.Color(0xFF334155)
                 MainTab.HELP -> androidx.compose.ui.graphics.Color(0xFF0B4FD6)
             }
             Box(
@@ -1892,6 +1903,8 @@ private fun TopicDecorStrip(currentTab: MainTab) {
         MainTab.AI_HELPER -> listOf("🤖" to "AI Tools", "🧠" to "Buddhi", "✨" to "Naya", "🛠️" to "Kaam", "📚" to "Guide")
         MainTab.NEWS -> listOf("📰" to "News", "📡" to "Live", "🌍" to "Duniya", "💹" to "Trading", "🏢" to "Business")
         MainTab.HACKATHON -> listOf("🏆" to "Jeet", "⏰" to "Samay", "👥" to "Team", "💻" to "Demo", "🎉" to "Khushi")
+        MainTab.REELS -> listOf("🎬" to "Reels", "💡" to "Seekh", "🔥" to "Josh", "🌍" to "GK", "🧩" to "Tricky")
+        MainTab.UPSC -> listOf("🏛️" to "UPSC", "👮" to "IPS", "🧑‍💼" to "Collector", "🎖️" to "SSP", "🔒" to "Jald")
         MainTab.HELP -> listOf("💬" to "Baat", "📩" to "Email", "🙏" to "Dhanyavaad", "🛠️" to "Sudhaar", "❤️" to "Saath")
     }
     val reducedMotion = rememberReducedMotion()

@@ -4,6 +4,8 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
+- **App header me login email (v2.0.12)**: website ki tarah app ke upar wale header me bhi signed-in user ki email section aur zoom ke saath dikhti hai; email na ho to purani line hi rehti hai.
+
 - **License daava poora sahi (web build 2.0.14)**: footer Project links me bacha purana "MIT License" link ab "DhiTekhne Proprietary License" hai (wahi LICENSE file khulti hai), aur bhasha-shabdakosh ki purani "Open source under the MIT License" line bhi sahi ki. App me MIT daava tha hi nahi.
 - **Practice par analytics ka sanket**: topic-wise column graph Plans ke Premium/Pro tools me hai; ab Practice par bhi imaandar card dikhta hai jo wahi batata hai aur Plans ki taraf le jata hai — nakli aankda nahi, Premium seema waisi hi hai.
 - Greeting jaanch: samay-logic sahi hai (upkaran ke sthaniya samay se subah/dopahar/shaam, teeno bhasha) — UTC browser me raat 8 baje IST par "afternoon" dikhna browser timezone ka asar tha, code nahi badla; seema test me bandh di.

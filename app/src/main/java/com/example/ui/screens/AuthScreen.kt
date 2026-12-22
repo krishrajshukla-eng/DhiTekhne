@@ -265,65 +265,52 @@ fun AuthScreen(
                         modifier = Modifier.padding(14.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
+                        Text(
+                            text = trf("Puzzle: %1\$s %2\$s chuno", puzzleTarget.first, tr(puzzleTarget.second)),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = SlateTextPrimary
+                        )
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Checkbox(
-                                    checked = humanVerified || robotCheckboxChecked,
-                                    onCheckedChange = { checked ->
-                                        if (!humanVerified) {
-                            Text(
-                                text = trf("Puzzle: %1\$s %2\$s chuno", puzzleTarget.first, tr(puzzleTarget.second)),
-                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = SlateTextPrimary
-                            )
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                puzzleOptions.forEach { (shape, name) ->
-                                    OutlinedButton(
-                                        onClick = {
-                                            if (lockLeftSec > 0) {
-                                                botError = trf("Ruko, %1\$s second baki hain.", lockLeftSec)
-                                            } else if (shape == puzzleTarget.first) {
-                                                puzzlePicked = shape
-                                                robotCheckboxChecked = true
-                                                humanVerified = true
-                                                botFails = 0
-                                                botError = null
-                                                errorMessage = null
-                                            } else {
-                                                puzzlePicked = shape
-                                                botFails++
-                                                botError = trf("Galat aakar. Naya puzzle aa gaya hai. (%1\$s/3)", botFails)
-                                                if (botFails >= 3) lockedUntilMs = System.currentTimeMillis() + minOf(120, 30 * (1 shl (botFails - 3))) * 1000L
-                                                regenerateChallenge()
-                                            }
-                                        },
-                                        enabled = lockLeftSec == 0,
-                                        modifier = Modifier.weight(1f).height(56.dp)
-                                            .testTag("puzzle_option_" + name.lowercase())
-                                    ) {
-                                        Text(shape, style = MaterialTheme.typography.headlineMedium)
-                                    }
-                                }
-                                IconButton(
-                                    onClick = { regenerateChallenge() },
-                                    modifier = Modifier.testTag("refresh_bot_challenge_button")
+                            puzzleOptions.forEach { (shape, name) ->
+                                OutlinedButton(
+                                    onClick = {
+                                        if (lockLeftSec > 0) {
+                                            botError = trf("Ruko, %1\$s second baki hain.", lockLeftSec)
+                                        } else if (shape == puzzleTarget.first) {
+                                            puzzlePicked = shape
+                                            robotCheckboxChecked = true
+                                            humanVerified = true
+                                            botFails = 0
+                                            botError = null
+                                            errorMessage = null
+                                        } else {
+                                            puzzlePicked = shape
+                                            botFails++
+                                            botError = trf("Galat aakar. Naya puzzle aa gaya hai. (%1\$s/3)", botFails)
+                                            if (botFails >= 3) lockedUntilMs = System.currentTimeMillis() + minOf(120, 30 * (1 shl (botFails - 3))) * 1000L
+                                            regenerateChallenge()
+                                        }
+                                    },
+                                    enabled = lockLeftSec == 0,
+                                    modifier = Modifier.weight(1f).height(56.dp)
+                                        .testTag("puzzle_option_" + name.lowercase())
                                 ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Refresh,
-                                        contentDescription = tr("New bot challenge"),
-                                        tint = SlateTextSecondary
-                                    )
+                                    Text(shape, style = MaterialTheme.typography.headlineMedium)
                                 }
+                            }
+                            IconButton(
+                                onClick = { regenerateChallenge() },
+                                modifier = Modifier.testTag("refresh_bot_challenge_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Refresh,
+                                    contentDescription = tr("New bot challenge"),
+                                    tint = SlateTextSecondary
+                                )
                             }
                         }
 
@@ -386,7 +373,7 @@ fun AuthScreen(
                     onClick = {
                         if (!humanVerified) {
                             robotCheckboxChecked = true
-                            errorMessage = trf("Please complete the human verification above (tick the box and solve %1\$s).", sumLabel)
+                            errorMessage = tr("Please complete the human verification above (choose the correct shape).")
                             return@Button
                         }
                         errorMessage = null
