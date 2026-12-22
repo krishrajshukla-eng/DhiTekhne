@@ -6,6 +6,7 @@ import com.example.ui.trf
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -1090,14 +1091,26 @@ private fun LiveNewsSection(openUrl: (String) -> Unit) {
                     color = MaterialTheme.colorScheme.surface,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 ) {
-                    Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        AccentPill(text = tr(item.category), accentColor = TrackDeAccent)
-                        Text(item.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold) // Headline srot ki bhasha me hi rahe
-                        Text(
-                            item.source + if (item.date.isNotBlank()) " · ${item.date}" else "",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                    Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        // TV channel jaisa banner: jis srot/channel ki khabar hai,
+                        // uska naam headline ke upar saaf dikhe.
+                        Row(
+                            modifier = Modifier.fillMaxWidth()
+                                .background(TrackDeAccent, RoundedCornerShape(8.dp))
+                                .padding(horizontal = 10.dp, vertical = 6.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text("📺 " + item.source, style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.Color.White, maxLines = 1)
+                            Text(tr(item.category), style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.Color.White)
+                        }
+                        Text(item.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) // Headline srot ki bhasha me hi rahe
+                        if (item.date.isNotBlank()) {
+                            Text(item.date, style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                         Text(tr("Poori khabar official site par ↗"), style = MaterialTheme.typography.labelMedium, color = TrackDsAccent)
                     }
                 }

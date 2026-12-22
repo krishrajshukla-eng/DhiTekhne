@@ -68,6 +68,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.catalog.CareerAndWellnessCatalog
+import com.example.data.catalog.DataScienceProblemsCatalog
 import com.example.data.catalog.ChallengeValidationResult
 import com.example.data.catalog.NotebookAndChallengeCatalog
 import com.example.data.model.GateQuestion
@@ -117,7 +118,7 @@ fun PracticeScreen(
     onResetAiReview: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val pagerState = rememberPagerState(initialPage = 0, pageCount = { 2 }) // 0 = Coding, 1 = GATE
+    val pagerState = rememberPagerState(initialPage = 0, pageCount = { 3 }) // 0 = Coding, 1 = GATE, 2 = Data Science
     val scope = rememberCoroutineScope()
     val reducedMotion = rememberReducedMotion()
 
@@ -144,6 +145,8 @@ fun PracticeScreen(
     // GATE quiz selections
     val gateSelections = remember { mutableStateMapOf<String, Int>() }
     var gateSubmitted by remember { mutableStateOf(false) }
+    val dsSelections = remember { mutableStateMapOf<String, Int>() }
+    var dsSubmitted by remember { mutableStateOf(false) }
 
     LaunchedEffect(selectedChallenge.id) {
         onResetAiReview()
@@ -182,8 +185,8 @@ fun PracticeScreen(
 
     Column(modifier = modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             SectionHeader(
                 title = "All-Sources Coding & GATE Arena",
@@ -282,8 +285,8 @@ fun PracticeScreen(
             }
         }
         SlidingSectionPager(
-            tabs = listOf(trf("Coding (%1\$s)", allChallenges.size), trf("GATE CS & DA (%1\$s)", CareerAndWellnessCatalog.gateQuestions.size)),
-            tabTestTags = listOf("practice_tab_coding", "practice_tab_gate"),
+            tabs = listOf(trf("Coding (%1\$s)", allChallenges.size), trf("GATE CS & DA (%1\$s)", CareerAndWellnessCatalog.gateQuestions.size), trf("Data Science (%1\$s)", DataScienceProblemsCatalog.problems.size)),
+            tabTestTags = listOf("practice_tab_coding", "practice_tab_gate", "practice_tab_data_science"),
             pagerState = pagerState,
             modifier = Modifier.weight(1f)
         ) { page ->
@@ -819,7 +822,7 @@ fun PracticeScreen(
                     )
                 }
             }
-                } else {
+                } else if (page == 1) {
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
@@ -849,15 +852,28 @@ fun PracticeScreen(
                 }
             }
 
-            items(CareerAndWellnessCatalog.gateQuestions, key = { it.id }) { q ->
-                GateQuestionCard(
-                    question = q,
-                    selectedOption = gateSelections[q.id],
-                    submitted = gateSubmitted,
-                    onSelectOption = { idx ->
-                        if (!gateSubmitted) gateSelections[q.id] = idx
+            // Full-page slide: har slide par 3 sawal ek saath, taaki ek
+            // sawal aadha kata na dikhe aur user aaram se aage badhe.
+            items(CareerAndWellnessCatalog.gateQuestions.chunked(3), key = { it.first().id }) { chunk ->
+                val startIdx = CareerAndWellnessCatalog.gateQuestions.indexOf(chunk.first()) + 1
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = trf("Sawal %1\$s–%2\$s / %3\$s", startIdx, startIdx + chunk.size - 1, CareerAndWellnessCatalog.gateQuestions.size),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = TrackDsAccent
+                    )
+                    chunk.forEach { q ->
+                        GateQuestionCard(
+                            question = q,
+                            selectedOption = gateSelections[q.id],
+                            submitted = gateSubmitted,
+                            onSelectOption = { idx ->
+                                if (!gateSubmitted) gateSelections[q.id] = idx
+                            }
+                        )
                     }
-                )
+                }
             }
 
             item {
@@ -902,6 +918,59 @@ fun PracticeScreen(
                     }
                 }
             }
+                } else {
+            item {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = TrackDaAccent.copy(alpha = 0.12f),
+                    border = BorderStroke(1.dp, TrackDaAccent.copy(alpha = 0.35f))
+                ) {
+                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(tr("Data Science Problems"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text(tr("Python • SQL • Statistics • Machine Learning • Pandas — har slide par 3 sawal"),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+            items(DataScienceProblemsCatalog.problems.chunked(3), key = { it.first().id }) { chunk ->
+                val startIdx = DataScienceProblemsCatalog.problems.indexOf(chunk.first()) + 1
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = trf("Sawal %1\$s–%2\$s / %3\$s", startIdx, startIdx + chunk.size - 1, DataScienceProblemsCatalog.problems.size),
+                        style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = TrackDaAccent
+                    )
+                    chunk.forEach { q ->
+                        GateQuestionCard(
+                            question = q,
+                            selectedOption = dsSelections[q.id],
+                            submitted = dsSubmitted,
+                            onSelectOption = { idx -> if (!dsSubmitted) dsSelections[q.id] = idx }
+                        )
+                    }
+                }
+            }
+            item {
+                if (dsSubmitted) {
+                    val score = DataScienceProblemsCatalog.problems.count { dsSelections[it.id] == it.correctIndex }
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp),
+                        color = TrackDaAccent.copy(alpha = 0.14f),
+                        border = BorderStroke(1.dp, TrackDaAccent.copy(alpha = 0.45f))
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(trf("Data Science Score: %1\$s / %2\$s", score, DataScienceProblemsCatalog.problems.size),
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = TrackDaAccent)
+                            OutlinedButton(onClick = { dsSelections.clear(); dsSubmitted = false }) { Text(tr("Retake GATE Drill")) }
+                        }
+                    }
+                } else {
+                    Button(
+                        onClick = { dsSubmitted = true }, enabled = dsSelections.isNotEmpty(),
+                        modifier = Modifier.fillMaxWidth().height(48.dp).testTag("submit_ds_quiz_button")
+                    ) { Text(trf("Grade GATE Answers (%1\$s/%2\$s)", dsSelections.size, DataScienceProblemsCatalog.problems.size)) }
+                }
+            }
                 }
             }
         }
@@ -922,7 +991,7 @@ private fun GateQuestionCard(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(12.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -990,7 +1059,7 @@ private fun GateQuestionCard(
                     border = BorderStroke(1.dp, borderColor)
                 ) {
                     Row(
-                        modifier = Modifier.padding(12.dp),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(

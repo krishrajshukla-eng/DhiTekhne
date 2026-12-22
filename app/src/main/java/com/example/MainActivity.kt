@@ -1200,7 +1200,32 @@ private fun DhiTekhneMainShell(
                             }
                         }
                     }
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    // Professional profile header (WhatsApp/Insta jaisa):
+                    // upar cover banner, gol photo, uske saath user ka naam.
+                    val displayName = (profile?.displayName ?: userDisplayName).ifBlank { "DhiTekhne Learner" }
+                    Box(
+                        modifier = Modifier.fillMaxWidth().height(84.dp)
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(Brush.linearGradient(listOf(
+                                androidx.compose.ui.graphics.Color(0xFF1D4ED8),
+                                androidx.compose.ui.graphics.Color(0xFF0EA5E9),
+                                androidx.compose.ui.graphics.Color(0xFFF97316))))
+                            .testTag("profile_cover_banner"),
+                        contentAlignment = Alignment.CenterEnd
+                    ) {
+                        Text(
+                            text = "DhiTekhne",
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f),
+                            modifier = Modifier.padding(end = 18.dp)
+                        )
+                    }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(14.dp),
+                        modifier = Modifier.padding(start = 6.dp)
+                    ) {
                         val photoBitmap = androidx.compose.runtime.remember(photoData) {
                             try {
                                 if (photoData.startsWith("data:image")) {
@@ -1209,51 +1234,57 @@ private fun DhiTekhneMainShell(
                                 } else null
                             } catch (e: Exception) { null }
                         }
-                        if (photoBitmap != null) {
-                            Image(
-                                bitmap = photoBitmap.asImageBitmap(),
-                                contentDescription = tr("Meri profile photo"),
-                                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                                modifier = Modifier.size(84.dp).clip(androidx.compose.foundation.shape.CircleShape)
-                                    .clickable { photoPicker.launch("image/*") }
-                                    .testTag("profile_photo_avatar")
-                            )
-                        } else {
-                            // KR wale gole par hi "Cover photo" likha hai;
-                            // gola dabate hi photo chuni jati hai.
-                            Box(
-                                modifier = Modifier.size(84.dp).clip(androidx.compose.foundation.shape.CircleShape)
-                                    .background(MaterialTheme.colorScheme.primaryContainer)
-                                    .clickable { photoPicker.launch("image/*") }
-                                    .testTag("profile_photo_avatar"),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(contentAlignment = Alignment.BottomEnd) {
+                            if (photoBitmap != null) {
+                                Image(
+                                    bitmap = photoBitmap.asImageBitmap(),
+                                    contentDescription = tr("Meri profile photo"),
+                                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                    modifier = Modifier.size(84.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                                        .background(MaterialTheme.colorScheme.primaryContainer)
+                                        .clickable { photoPicker.launch("image/*") }
+                                        .testTag("profile_photo_avatar")
+                                )
+                            } else {
+                                Box(
+                                    modifier = Modifier.size(84.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                                        .background(MaterialTheme.colorScheme.primaryContainer)
+                                        .clickable { photoPicker.launch("image/*") }
+                                        .testTag("profile_photo_avatar"),
+                                    contentAlignment = Alignment.Center
+                                ) {
                                     Text(
-                                        text = (profile?.displayName ?: userDisplayName).trim()
-                                            .split(" ").mapNotNull { it.firstOrNull() }.take(2)
-                                            .joinToString("").uppercase().ifBlank { "DT" },
+                                        text = displayName.trim().split(" ").mapNotNull { it.firstOrNull() }
+                                            .take(2).joinToString("").uppercase().ifBlank { "DT" },
                                         style = MaterialTheme.typography.headlineMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                                    )
-                                    Text(
-                                        text = tr("Cover photo"),
-                                        style = MaterialTheme.typography.labelSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer
                                     )
                                 }
                             }
+                            Box(
+                                modifier = Modifier.size(28.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                                    .background(MaterialTheme.colorScheme.primary)
+                                    .clickable { photoPicker.launch("image/*") },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text("📷", style = MaterialTheme.typography.labelSmall)
+                            }
                         }
-                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.weight(1f)) {
+                            // Jahan pehle "Cover photo" likha tha, wahan ab user ka naam hai.
                             Text(
-                                tr("Cover photo"),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold
+                                text = displayName,
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 2
                             )
+                            if (userEmail.isNotBlank()) {
+                                Text(userEmail, style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                            }
                             Text(
-                                tr("Gola dabakar photo lagao ya badlo."),
+                                tr("Photo badalne ke liye gol photo dabao."),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1264,26 +1295,33 @@ private fun DhiTekhneMainShell(
                             }
                         }
                     }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        listOf(
+                            "XP" to "${profile?.xp ?: 0}",
+                            tr("Modules") to "${profile?.completedTopicIds?.size ?: 0}/${CurriculumCatalog.topics.size}",
+                            tr("Problems") to "${profile?.solvedChallengeIds?.size ?: 0}/$totalProblems"
+                        ).forEach { (label, value) ->
+                            Surface(
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(14.dp),
+                                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(vertical = 10.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                    Text(label, style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                        }
+                    }
                     Text(
                         tr("Photo sirf tumhare account me rehti hai aur web-app dono par dikhti hai. Share karne par photo nahi jati."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        // User ka naam asal roop me — dictionary-translate mat karo.
-                        text = profile?.displayName ?: userDisplayName,
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                    if (userEmail.isNotBlank()) {
-                        Text(
-                            text = userEmail,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Text(
-                        text = "XP: ${profile?.xp ?: 0}",
-                        style = MaterialTheme.typography.bodyMedium
                     )
                     AnimatedProgressBar(
                         progress = run {

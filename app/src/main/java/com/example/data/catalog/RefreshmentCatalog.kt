@@ -49,7 +49,7 @@ object RefreshmentCatalog {
             aajKaAction = "Aaj ek cheez chuno jo sab maan lete hain, aur poochho — iska saboot kya hai?",
             gradientStartArgb = 0xFF7C3AED,
             gradientEndArgb = 0xFF2563EB,
-            photoUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/2064_aryabhata-crp.jpg?width=400",
+            photoUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/2064_aryabhata-crp.jpg/400px-2064_aryabhata-crp.jpg",
             photoCredit = "Mukerjee, IUCAA Pune statue",
             photoLicense = "Public domain",
             photoSourceUrl = "https://commons.wikimedia.org/wiki/File:2064_aryabhata-crp.jpg",

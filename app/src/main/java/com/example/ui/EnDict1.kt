@@ -486,6 +486,8 @@ internal object EnDict1 {
         "Saath" to "Together"
     ,
         "Cover photo" to "Cover photo",
+        "Photo badalne ke liye gol photo dabao." to "Tap the round photo to change it.",
+        "Data Science Problems" to "Data Science Problems",
         "Gola dabakar photo lagao ya badlo." to "Tap the circle to add or change your photo."
     )
 }
