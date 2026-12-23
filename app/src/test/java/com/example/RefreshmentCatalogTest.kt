@@ -67,9 +67,6 @@ class RefreshmentCatalogTest {
     @Test
     fun playlist_ownInstrumentalFirstRestExternalYoutubeSearchOnly() {
         assertTrue(RefreshmentCatalog.playlist.isNotEmpty())
-        // Pehla gaana DhiTekhne ka apna original instrumental hai — app ke
-        // andar bajta hai, isliye uska koi bahari link nahi. Baaki sab
-        // sirf YouTube search link hain (official channel, credit unhi ko).
         val first = RefreshmentCatalog.playlist.first()
         assertTrue(first.id == "dhitekhne-instrumental")
         assertTrue(first.youtubeSearchUrl.isEmpty())

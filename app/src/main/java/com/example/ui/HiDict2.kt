@@ -26,7 +26,6 @@ internal object HiDict2 {
         "GPU neural network training" to "GPU न्यूरल नेटवर्क प्रशिक्षण",
         "GROUP BY dept, HAVING AVG(salary) greater than a scalar subquery." to "GROUP BY dept, HAVING AVG(salary) अदिश उप-क्वेरी से अधिक।",
         "Gaane YouTube par official channel se khulenge, app me kuch download nahi hota" to "गीत YouTube पर आधिकारिक चैनल से खुलेंगे, ऐप में कुछ डाउनलोड नहीं होता",
-        "Pehla gaana DhiTekhne ka apna instrumental, yahi bajega. Baaki gaane YouTube par official channel se khulenge" to "पहला गाना धीतेखने का अपना इंस्ट्रुमेंटल है, यहीं बजेगा। बाकी गाने YouTube पर आधिकारिक चैनल से खुलेंगे",
         "Galat jawab" to "गलत जवाब",
         "Galti ho gayi to ghabraiye mat. Galti hi batati hai ki seekhna kahan hai." to "गलती हो गई तो घबराइए मत। गलती ही बताती है कि सीखना कहाँ है।",
         "Galti hogi, ye maan kar vyavastha banao. Bharosemand software wahi jo mushkil ghadi me sambhale." to "गलती होगी, यह मानकर व्यवस्था बनाइए। भरोसेमंद सॉफ़्टवेयर वही जो मुश्किल घड़ी में संभाले।",
