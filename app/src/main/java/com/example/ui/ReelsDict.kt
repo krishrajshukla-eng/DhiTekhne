@@ -5,8 +5,6 @@ package com.example.ui
 internal object ReelsDict {
     val english: Map<String, String> = mapOf(
         "Reels — 30 second seekh" to "Reels — 30-second learning",
-        "Aaj ki 2 reels — kal nayi 2, ek baar me zyada nahi" to "Today's 2 reels — 2 new tomorrow, never too many at once",
-        "Aaj ki 2" to "Today's 2",
         "Saved — hamesha" to "Saved — forever",
         "Abhi koi reel save nahi hai. Reel par Save dabao — woh hamesha yahan rahegi." to "No reel saved yet. Tap Save on a reel — it will stay here forever.",
         "☆ Save — hamesha" to "☆ Save — forever",
@@ -87,11 +85,20 @@ internal object ReelsDict {
         "🔊 Ladka awaaz suno" to "🔊 Listen in a boy's voice",
         "🔊 Ladki awaaz suno" to "🔊 Listen in a girl's voice",
         "⏹ Awaaz roko" to "⏹ Stop voice",
+        "DhiTekhne Video" to "DhiTekhne Video",
+        "Hamari apni pehli video: DhiTekhne kya hai aur student ke liye kyun banaya gaya hai." to "Our own first video: what DhiTekhne is and why it was made for students.",
+        "Hamari apni pehli video ka English roop: DhiTekhne kya hai aur student ke liye kyun banaya gaya hai." to "The English version of our own first video: what DhiTekhne is and why it was made for students.",
+        "DhiTekhne naam ki kahani: Dhi, Techne, Marg, Kaizen aur Lumiere — paanch bhashaon ka sangam." to "The story of the DhiTekhne name: Dhi, Techne, Marg, Kaizen and Lumiere — five languages together.",
+        "DhiTekhne naam ki kahani ka English roop: Dhi, Techne, Marg, Kaizen aur Lumiere." to "The English version of the DhiTekhne name story: Dhi, Techne, Marg, Kaizen and Lumiere.",
+        "Video dekh kar ek cheez chuno jo aaj explore karoge." to "Watch the video and pick one thing you will explore today.",
+        "Learn, Practice ya Career — ek section kholo aur shuru karo." to "Learn, Practice or Career — open one section and begin.",
+        "Dhi ka matlab kya hai?" to "What does Dhi mean?",
+        "Dhi matlab buddhi — buddhi aur kaushal se apna raasta khud banao." to "Dhi means intellect — make your own path with intellect and skill.",
+        "▶ Video chalao" to "▶ Play video",
+        "⏸ Video roko" to "⏸ Pause video",
     )
     val hindi: Map<String, String> = mapOf(
         "Reels — 30 second seekh" to "रील्स — 30 सेकंड की सीख",
-        "Aaj ki 2 reels — kal nayi 2, ek baar me zyada nahi" to "आज की 2 रील्स — कल नई 2, एक बार में ज़्यादा नहीं",
-        "Aaj ki 2" to "आज की 2",
         "Saved — hamesha" to "सहेजी हुई — हमेशा",
         "Abhi koi reel save nahi hai. Reel par Save dabao — woh hamesha yahan rahegi." to "अभी कोई रील सहेजी नहीं है। रील पर Save दबाइए — वह हमेशा यहाँ रहेगी।",
         "☆ Save — hamesha" to "☆ सहेजें — हमेशा",
@@ -172,5 +179,16 @@ internal object ReelsDict {
         "🔊 Ladka awaaz suno" to "🔊 लड़के की आवाज़ सुनिए",
         "🔊 Ladki awaaz suno" to "🔊 लड़की की आवाज़ सुनिए",
         "⏹ Awaaz roko" to "⏹ आवाज़ रोकिए",
+        "DhiTekhne Video" to "DhiTekhne वीडियो",
+        "Hamari apni pehli video: DhiTekhne kya hai aur student ke liye kyun banaya gaya hai." to "हमारी अपनी पहली video: DhiTekhne क्या है और student के लिए क्यों बनाया गया है।",
+        "Hamari apni pehli video ka English roop: DhiTekhne kya hai aur student ke liye kyun banaya gaya hai." to "हमारी अपनी पहली video का English रूप: DhiTekhne क्या है और student के लिए क्यों बनाया गया है।",
+        "DhiTekhne naam ki kahani: Dhi, Techne, Marg, Kaizen aur Lumiere — paanch bhashaon ka sangam." to "DhiTekhne नाम की कहानी: Dhi, Techne, Marg, Kaizen और Lumiere — पाँच भाषाओं का संगम।",
+        "DhiTekhne naam ki kahani ka English roop: Dhi, Techne, Marg, Kaizen aur Lumiere." to "DhiTekhne नाम की कहानी का English रूप: Dhi, Techne, Marg, Kaizen और Lumiere।",
+        "Video dekh kar ek cheez chuno jo aaj explore karoge." to "Video देखकर एक चीज़ चुनिए जो आज explore करेंगे।",
+        "Learn, Practice ya Career — ek section kholo aur shuru karo." to "Learn, Practice या Career — एक section खोलिए और शुरू कीजिए।",
+        "Dhi ka matlab kya hai?" to "Dhi का मतलब क्या है?",
+        "Dhi matlab buddhi — buddhi aur kaushal se apna raasta khud banao." to "Dhi मतलब बुद्धि — बुद्धि और कौशल से अपना रास्ता खुद बनाइए।",
+        "▶ Video chalao" to "▶ Video चलाइए",
+        "⏸ Video roko" to "⏸ Video रोकिए",
     )
 }

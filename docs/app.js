@@ -4852,6 +4852,9 @@
       });
       Object.assign(DF_TR, {
         "Civil Services & Recruitment": ["Civil Services & Recruitment", "नागरिक सेवा और भर्ती"],
+        "Ye section abhi band hai — jald aa raha hai.": ["This section is closed for now — coming soon.", "यह section अभी बंद है — जल्द आ रहा है।"],
+        "Coming Soon — jald aa raha hai": ["Coming Soon", "जल्द आ रहा है"],
+        "Ye section abhi band hai. UPSC, SSC, Banking aur Income Tax ki taiyaari wala hissa taiyaar hote hi yahin khulega — tab tak News aur Career section me taaza jaankari milti rahegi.": ["This section is closed for now. The UPSC, SSC, Banking and Income Tax preparation part will open right here as soon as it is ready — until then, fresh information is in the News and Career sections.", "यह section अभी बंद है। UPSC, SSC, Banking और Income Tax की तैयारी वाला हिस्सा तैयार होते ही यहीं खुलेगा — तब तक News और Career section में ताज़ा जानकारी मिलती रहेगी।"],
         "UPSC, SSC, Banking aur Income Tax bharti ki asal jaankari sirf official source se — News aur Hackathon se alag section. Neeche har adhikari ke role ki paribhasha hai. Naukri ke naam par paisa maange to woh dhokha hai.": ["Real information about UPSC, SSC, Banking and Income Tax recruitment, only from official sources — a separate section from News and Hackathon. Below is the definition of each officer's role. If anyone asks for money in the name of a job, that is fraud.", "UPSC, SSC, Banking और Income Tax भर्ती की असली जानकारी सिर्फ़ आधिकारिक स्रोत से — News और Hackathon से अलग section। नीचे हर अधिकारी के role की परिभाषा है। नौकरी के नाम पर पैसा माँगे तो वह धोखा है।"],
         "Official recruitment sources": ["Official recruitment sources", "आधिकारिक भर्ती स्रोत"],
         "Roadmap guide": ["Roadmap guide", "Roadmap मार्गदर्शिका"],

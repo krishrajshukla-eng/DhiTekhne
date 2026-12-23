@@ -9,7 +9,10 @@ data class ReelCard(
     val title: String, val body: String, val question: String, val answer: String,
     // Asal app video bane to uska link yahan aayega; khaali ho to
     // animated videography scene chalti hai — dead button kabhi nahi.
-    val videoUrl: String = ""
+    val videoUrl: String = "",
+    // App ke andar bundle video (assets/reels/*.b64) — bina internet
+    // ke bhi chalti hai, koi dead link nahi.
+    val videoAsset: String = ""
 )
 
 object ReelsCatalog {
@@ -17,6 +20,22 @@ object ReelsCatalog {
         ReelCard("r0", "DT Slogan Song", "🎵", BrandSlogans.songTitle,
             BrandSlogans.songLines.joinToString("\n"),
             "DT ka matlab kya hai?", "Dhi (buddhi) + Techne (kaushal) — buddhi aur kaushal se apna raasta khud banao."),
+        ReelCard("v1", "DhiTekhne Video", "🎬", "DhiTekhne Intro — Hindi",
+            "Hamari apni pehli video: DhiTekhne kya hai aur student ke liye kyun banaya gaya hai.",
+            "Video dekh kar ek cheez chuno jo aaj explore karoge.", "Learn, Practice ya Career — ek section kholo aur shuru karo.",
+            videoAsset = "reels/intro-hindi.b64"),
+        ReelCard("v2", "DhiTekhne Video", "🎬", "DhiTekhne Intro — English",
+            "Hamari apni pehli video ka English roop: DhiTekhne kya hai aur student ke liye kyun banaya gaya hai.",
+            "Video dekh kar ek cheez chuno jo aaj explore karoge.", "Learn, Practice ya Career — ek section kholo aur shuru karo.",
+            videoAsset = "reels/intro-english.b64"),
+        ReelCard("v3", "DhiTekhne Video", "🎬", "Naam ki kahani — Hindi",
+            "DhiTekhne naam ki kahani: Dhi, Techne, Marg, Kaizen aur Lumiere — paanch bhashaon ka sangam.",
+            "Dhi ka matlab kya hai?", "Dhi matlab buddhi — buddhi aur kaushal se apna raasta khud banao.",
+            videoAsset = "reels/namestory-hindi.b64"),
+        ReelCard("v4", "DhiTekhne Video", "🎬", "Naam ki kahani — English",
+            "DhiTekhne naam ki kahani ka English roop: Dhi, Techne, Marg, Kaizen aur Lumiere.",
+            "Dhi ka matlab kya hai?", "Dhi matlab buddhi — buddhi aur kaushal se apna raasta khud banao.",
+            videoAsset = "reels/namestory-english.b64"),
         ReelCard("r1", "Motivational", "🔥", "Roz 1% sudhaar",
             "Roz sirf 1% behtar bano to saal bhar me lagbhag 37 guna behtar ho jaoge. Bada badlav chhote roz ke kadam se aata hai.",
             "Aaj ka tumhara 1% kadam kya hai?", "Jo bhi chuna, use aaj hi 25 minute karo."),
@@ -67,15 +86,6 @@ object ReelsCatalog {
             "STAR me A ka matlab kya hai?", "Action — tumne asal me kiya kya.")
     )
 
-    /**
-     * Roz sirf 2 reels — ek baar me zyada nahi. Tarih se chunav badalta hai,
-     * isliye kal nayi 2 aayengi; jaankari jaanchi hui/genuine hi rakhi hai,
-     * koi nakli daava ya copy kiya video nahi.
-     */
-    fun dailyReels(epochDay: Long): List<ReelCard> {
-        val pool = reels.drop(1) // slogan song alag pehchan hai, roz ki 2 seekh-reel ghumti hain
-        if (pool.size <= 2) return pool
-        val start = ((epochDay % pool.size) + pool.size).toInt() % pool.size
-        return listOf(pool[start], pool[(start + 1) % pool.size])
-    }
+    // Saari reels post karke rakhi hain — schedule user ko nahi
+    // dikhta, jo post hai woh seedha dikhta hai (2026-12-23).
 }

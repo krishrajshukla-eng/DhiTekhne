@@ -77,6 +77,7 @@ import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Help
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material.icons.filled.WorkspacePremium
@@ -93,6 +94,7 @@ import androidx.compose.material.icons.outlined.SelfImprovement
 import androidx.compose.material.icons.outlined.WorkOutline
 import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.HelpOutline
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Newspaper
 import androidx.compose.material.icons.outlined.SmartToy
 import androidx.compose.material.icons.outlined.WorkspacePremium
@@ -208,7 +210,7 @@ private enum class MainTab(
     NEWS("news", "News", "NEWS", Icons.Filled.Newspaper, Icons.Outlined.Newspaper),
     HACKATHON("hackathon", "Hackathon", "HACKATHON", Icons.Filled.EmojiEvents, Icons.Outlined.EmojiEvents),
     REELS("reels", "Reels", "REELS", Icons.Filled.SmartToy, Icons.Outlined.SmartToy),
-    UPSC("upsc", "Civil Services", "CIVIL", Icons.Filled.School, Icons.Outlined.School),
+    UPSC("upsc", "Civil Services", "CIVIL", Icons.Filled.Lock, Icons.Outlined.Lock),
     HELP("help", "Help & Feedback", "HELP", Icons.Filled.Help, Icons.Outlined.HelpOutline)
 }
 
@@ -348,7 +350,7 @@ private fun AppNavigation(
                 return@LaunchedEffect
             }
             var decided = false
-            for (attempt in 0 until 8) {
+            for (attempt in 0 until 3) {
                 try {
                     val snap = com.google.firebase.firestore.FirebaseFirestore.getInstance()
                         .collection("users").document(user.uid).get().await()
@@ -387,16 +389,14 @@ private fun AppNavigation(
                     // Internet band ho to thodi der phir jaancho; local
                     // save upar jaanch liya gaya hai.
                 }
-                if (attempt < 7) kotlinx.coroutines.delay(700)
+                if (attempt < 2) kotlinx.coroutines.delay(400)
             }
             if (!decided && profileState == "checking") profileState = "needed"
         }
-        if (profileState == "checking") {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(tr("Tumhara account khul raha hai..."), style = MaterialTheme.typography.titleMedium)
-            }
-            return
-        }
+        // Account seedha khulta hai (levantine, 2026-12-23): profile
+        // jaanch peeche chalti hai, "account khul raha hai" wali screen
+        // par user ko roka nahi jata. Jaanch me profile adhoori nikle
+        // tabhi setup screen aati hai.
         if (profileState == "needed") {
             ProfileSetupScreen(
                 initialName = user.displayName.orEmpty(),

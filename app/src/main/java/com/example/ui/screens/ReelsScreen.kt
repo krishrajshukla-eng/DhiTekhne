@@ -3,11 +3,13 @@ package com.example.ui.screens
 import com.example.ui.tr
 
 import android.content.Intent
+import android.media.AudioAttributes
 import android.media.AudioFormat
-import android.media.AudioManager
 import android.media.AudioTrack
 import android.net.Uri
 import android.speech.tts.TextToSpeech
+import android.util.Base64
+import android.widget.VideoView
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -50,6 +52,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.catalog.BrandSlogans
@@ -79,11 +82,9 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
     val prefs = remember { context.getSharedPreferences("dhitekhne_reels", android.content.Context.MODE_PRIVATE) }
     var savedIds by remember { mutableStateOf((prefs.getStringSet("saved_reel_ids", emptySet()) ?: emptySet()).toSet()) }
     var showSaved by remember { mutableStateOf(false) }
-    val daily = ReelsCatalog.dailyReels(
-        (System.currentTimeMillis() + java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis())) / 86400000L
-    )
-    // Save ki hui reel hamesha rahegi — kal ki nayi 2 aane par bhi Saved me milegi.
-    val reels = if (showSaved) ReelsCatalog.reels.filter { it.id in savedIds } else daily
+    // Saari reels post karke rakhi hain — schedule user ko nahi
+    // dikhta, jo post hai woh seedha dikhta hai (2026-12-23).
+    val reels = if (showSaved) ReelsCatalog.reels.filter { it.id in savedIds } else ReelsCatalog.reels
     val pagerState = rememberPagerState(pageCount = { reels.size })
     var secondsLeft by remember { mutableIntStateOf(30) }
     var paused by remember { mutableStateOf(false) }
@@ -117,11 +118,6 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(tr("Reels — 30 second seekh"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(
-                    tr("Aaj ki 2 reels — kal nayi 2, ek baar me zyada nahi"),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
                     tr(BrandSlogans.accountLine),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -136,7 +132,7 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             OutlinedButton(onClick = { showSaved = false }, modifier = Modifier.testTag("reels_daily_tab")) {
-                Text(tr("Aaj ki 2"))
+                Text(tr("Reels"))
             }
             OutlinedButton(onClick = { showSaved = true }, modifier = Modifier.testTag("reels_saved_tab")) {
                 Text(tr("Saved — hamesha") + " (" + savedIds.size + ")")
@@ -261,12 +257,14 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
                         val text = tr(reel.title) + ". " + tr(reel.body) + " " + tr(reel.question)
                         val existing = tts
                         if (existing != null) {
+                            existing.setAudioAttributes(android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_GAME).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build())
                             existing.language = if (L10n.lang == "english") java.util.Locale("en", "IN") else java.util.Locale("hi", "IN")
                             existing.setPitch(if (girlVoice) 1.25f else 0.85f)
                             existing.speak(text, TextToSpeech.QUEUE_FLUSH, null, "reel-" + reel.id)
                         } else {
                             tts = TextToSpeech(context) { status ->
                                 if (status == TextToSpeech.SUCCESS) {
+                                    tts?.setAudioAttributes(android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_GAME).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build())
                                     tts?.language = if (L10n.lang == "english") java.util.Locale("en", "IN") else java.util.Locale("hi", "IN")
                                     tts?.setPitch(if (girlVoice) 1.25f else 0.85f)
                                     tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "reel-" + reel.id)
@@ -301,6 +299,9 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
                 ) {
                     Text(tr(if (songPlaying) "Gaana roko" else "🎵 Slogan song suno"))
                 }
+            }
+            if (reel.videoAsset.isNotBlank()) {
+                ReelVideoPlayer(asset = reel.videoAsset, isCurrent = isCurrent)
             }
             if (reel.videoUrl.isNotBlank()) {
                 Button(
@@ -453,12 +454,21 @@ private suspend fun playSloganSong() {
                 buffer[index * samplesPerNote + i] = (value * Short.MAX_VALUE).toInt().toShort()
             }
         }
-        @Suppress("DEPRECATION")
-        val track = AudioTrack(
-            AudioManager.STREAM_MUSIC, sampleRate,
-            AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT,
-            buffer.size * 2, AudioTrack.MODE_STATIC
-        )
+        val track = AudioTrack.Builder()
+            .setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_GAME)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build()
+            )
+            .setAudioFormat(
+                AudioFormat.Builder().setSampleRate(sampleRate)
+                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()
+            )
+            .setBufferSizeInBytes(buffer.size * 2)
+            .setTransferMode(AudioTrack.MODE_STATIC)
+            .build()
         try {
             track.write(buffer, 0, buffer.size)
             track.play()
@@ -466,6 +476,64 @@ private suspend fun playSloganSong() {
         } finally {
             runCatching { track.stop() }
             track.release()
+        }
+    }
+}
+
+/**
+ * App ke andar bundle video: assets ki .b64 file pehli baar phone ke
+ * cache me khulti hai, phir VideoView se yahin chalti hai — bahar ka
+ * link nahi, internet ke bina bhi chalti hai.
+ */
+@Composable
+private fun ReelVideoPlayer(asset: String, isCurrent: Boolean) {
+    val context = LocalContext.current
+    var videoPath by remember(asset) { mutableStateOf<String?>(null) }
+    var playing by remember(asset) { mutableStateOf(false) }
+    LaunchedEffect(asset) {
+        videoPath = withContext(Dispatchers.IO) {
+            runCatching {
+                val name = asset.substringAfterLast('/').removeSuffix(".b64") + ".mp4"
+                val out = java.io.File(context.cacheDir, name)
+                if (!out.exists() || out.length() == 0L) {
+                    val encoded = context.assets.open(asset).bufferedReader().use { it.readText() }
+                    out.writeBytes(Base64.decode(encoded, Base64.DEFAULT))
+                }
+                out.absolutePath
+            }.getOrNull()
+        }
+    }
+    LaunchedEffect(isCurrent) { if (!isCurrent) playing = false }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box(
+            modifier = Modifier.fillMaxWidth().height(220.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(Color.Black)
+                .testTag("reel_video_player")
+        ) {
+            val path = videoPath
+            if (path != null) {
+                AndroidView(
+                    factory = { ctx ->
+                        VideoView(ctx).apply {
+                            setVideoPath(path)
+                            setOnPreparedListener { it.seekTo(1) }
+                        }
+                    },
+                    update = { view ->
+                        if (playing) { if (!view.isPlaying) view.start() }
+                        else if (view.isPlaying) view.pause()
+                    },
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+        }
+        Button(
+            onClick = { playing = !playing },
+            enabled = videoPath != null,
+            modifier = Modifier.testTag("reel_video_toggle")
+        ) {
+            Text(tr(if (playing) "⏸ Video roko" else "▶ Video chalao"))
         }
     }
 }

@@ -4,6 +4,8 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
+- **Civil lock + account seedha + Reels video (v2.0.26 / web 2.0.36)**: Civil Services & Recruitment par lock laga kar Coming Soon kar diya (app + web, taiyaar content surakshit hai). Account khulne par "account khul raha hai" wali screen par rokna band — app seedha khulta hai, profile jaanch peeche chalti hai. Gaana app ke andar wali audio setting (USAGE_GAME) par bajta hai, bada media notification nahi aata. Reels me schedule user ko nahi dikhta — saari reels post karke rakhi hain, aur purani 4 video (Intro Hindi/English, Naam ki kahani Hindi/English, 480p) app ke andar bundle karke Reels me daal di, bina internet ke bhi chalti hain.
+
 - **DhiTekhne Instrumental gaana (v2.0.24 / web 2.0.34)**: Refreshment Playlist me hamara apna original instrumental "Roshni Ka Raasta" — bansuri, piano aur ghanti ki pyari dhun, mann halka aur explore karne ka mann kare. Gaana app aur website ke andar hi banta/bajta hai (koi copyrighted gaana/sample copy nahi, koi download nahi), Play/Stop button ke saath, teeno bhasha me. Baaki playlist pehle jaise YouTube official-channel search links hi hai. Saath me purani DataForge wali unused `docs/og-image.png` hatayi (share tasveer `og-image.svg` hi hai, jo DhiTekhne naam ke saath hai).
 
 - **Apne gaane sirf app me (v2.0.25 / web 2.0.35)**: levantine ke kehne par DhiTekhne Excitement Poetry Song aur DhiTekhne Instrumental "Roshni Ka Raasta" website se hataye gaye — ye app feature hain, app ke Refreshment > Playlist me dono pehle jaise rahenge. Website Playlist me ab sirf YouTube official-channel search links hain.

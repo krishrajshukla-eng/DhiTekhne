@@ -108,7 +108,9 @@ object DhiTekhneSong {
         }
         val minBuf = AudioTrack.getMinBufferSize(sr, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
         val at = AudioTrack.Builder()
-            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+            .setAudioAttributes(AudioAttributes.Builder()// App ke andar ka gaana: USAGE_GAME se awaaz media volume par
+                // rehti hai par Android bada media notification nahi dikhata.
+                .setUsage(AudioAttributes.USAGE_GAME)
                 .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
             .setAudioFormat(AudioFormat.Builder().setSampleRate(sr)
                 .setEncoding(AudioFormat.ENCODING_PCM_16BIT)

@@ -77,12 +77,43 @@ private val UPSC_AVATARS = listOf(
 )
 
 /**
- * UPSC Civil Services — locked upcoming section.
- * Har role ki paribhasha ke saath officer artwork — upar field work,
- * neeche office me baithe kaam.
+ * Civil Services & Recruitment — abhi lock, Coming Soon
+ * (levantine, 2026-12-23). Taiyaar content neeche surakshit hai;
+ * kholna ho to UpscScreen se UpscScreenContent bulao.
  */
 @Composable
 fun UpscScreen(modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.fillMaxSize().padding(24.dp).testTag("upsc_locked_section"),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text("🔒", style = MaterialTheme.typography.displayLarge)
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(
+            tr("Civil Services & Recruitment"),
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            tr("Coming Soon — jald aa raha hai"),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.testTag("upsc_coming_soon")
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+        Text(
+            tr("Ye section abhi band hai. UPSC, SSC, Banking aur Income Tax ki taiyaari wala hissa taiyaar hote hi yahin khulega — tab tak News aur Career section me taaza jaankari milti rahegi."),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Suppress("unused")
+@Composable
+private fun UpscScreenContent(modifier: Modifier = Modifier) {
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag("upsc_locked_section"),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp),
