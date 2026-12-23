@@ -175,30 +175,8 @@ fun UpscScreen(modifier: Modifier = Modifier) {
             }
         }
         item {
-            // Officer formation: paanchon role ek kataar me
-            Surface(
-                modifier = Modifier.fillMaxWidth().testTag("upsc_officer_formation"),
-                shape = RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerLow
-            ) {
-                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(tr("Officer formation"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
-                        UPSC_AVATARS.forEach { avatar ->
-                            val bmp = rememberUpscOfficer(avatar.id)
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                if (bmp != null) {
-                                    Image(bitmap = bmp, contentDescription = tr(avatar.post),
-                                        modifier = Modifier.size(width = 58.dp, height = 164.dp), contentScale = ContentScale.Fit)
-                                }
-                                Text(tr(avatar.post), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
-                            }
-                        }
-                    }
-                    Text(tr("Har photo ke upar field work aur neeche office me baithe kaam dikhaya gaya hai."),
-                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
+            Text(tr("Har photo ke upar field work aur neeche office me baithe kaam dikhaya gaya hai."),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         items(UPSC_AVATARS, key = { it.post }) { avatar ->
             Surface(
@@ -250,6 +228,29 @@ fun UpscScreen(modifier: Modifier = Modifier) {
                     style = MaterialTheme.typography.bodyMedium)
                 Text(tr("Banking guide: IBPS/SBI/RBI ke official notification dekho, quant-reasoning speed banao, banking awareness (RBI, budget, yojana) roz padho. Career section me Banking & Govt Exams ka poora approach bhi hai."),
                     style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        item {
+            Surface(
+                modifier = Modifier.fillMaxWidth().testTag("upsc_upcoming_board"),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.primaryContainer
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(tr("Upcoming board — aane wali bhartiyan"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(tr("Neeche woh bhartiyan hain jinpar nazar rakhni hai. Form, tareekh aur fees sirf official notification se pakki karo — yahan koi tareekh ka daava nahi hai."),
+                        style = MaterialTheme.typography.bodyMedium)
+                    listOf(
+                        "UPSC Civil Services — official notification ka intezaar karo",
+                        "SSC CGL / CHSL / JE — official notification ka intezaar karo",
+                        "IBPS PO / Clerk — official notification ka intezaar karo",
+                        "SBI PO / Clerk — official notification ka intezaar karo",
+                        "RBI Grade B / Assistant — official notification ka intezaar karo",
+                        "Income Tax bharti — official notification ka intezaar karo"
+                    ).forEach { line ->
+                        Text("• " + tr(line), style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
             }
         }
         item {
