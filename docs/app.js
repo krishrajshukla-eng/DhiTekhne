@@ -4298,20 +4298,23 @@
           // Har feed ko do mauke: pehle raw proxy, phir get proxy.
           // Ek fail hone par poori category khaali nahi honi chahiye.
           var rss2jsonUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(f[2]);
-          /* rss2json ko ek retry (doosra prayas thodi der ruk kar);
-             Google AI Blog direct fail ho to bhi rss2json/allorigins. */
+          /* Route ka kram feed ke hisaab se: Google News browser se
+             seedha nahi khulta aur allorigins par bhi aksar rukta hai,
+             isliye uske liye rss2json pehle. Baaki feed allorigins se
+             chal jate hain — unhe pehle wahi do, taaki rss2json ki
+             muft rate-limit sirf Google News wali 9 shreni par lage.
+             2026-12-23 ko har feed rss2json pehle jaane se limit
+             beech me khatm hui aur Govt Jobs/Income Tax/HR/Banking
+             khaali reh gaye, jabki wahi feed akele sahi chal raha tha. */
+          var alloriginsRaw = "https://api.allorigins.win/raw?url=" + encodeURIComponent(f[2]);
+          var alloriginsGet = "https://api.allorigins.win/get?url=" + encodeURIComponent(f[2]);
           var urls = f[2].indexOf("blog.google") >= 0
-            ? [f[2], rss2jsonUrl, rss2jsonUrl,
-               "https://api.allorigins.win/raw?url=" + encodeURIComponent(f[2]),
-               "https://api.allorigins.win/get?url=" + encodeURIComponent(f[2])]
-            : [rss2jsonUrl, rss2jsonUrl,
-               "https://api.allorigins.win/raw?url=" + encodeURIComponent(f[2]),
-               "https://api.allorigins.win/get?url=" + encodeURIComponent(f[2])];
+            ? [f[2], rss2jsonUrl, alloriginsRaw, alloriginsGet]
+            : f[2].indexOf("news.google.com") >= 0
+              ? [rss2jsonUrl, alloriginsRaw, alloriginsGet]
+              : [alloriginsRaw, alloriginsGet, rss2jsonUrl];
           function attempt(i) {
             if (i >= urls.length) return Promise.resolve([]);
-            if (i > 0 && urls[i] === urls[i - 1] && urls[i].indexOf("rss2json") >= 0) {
-              return new Promise(function (resolve) { setTimeout(resolve, 1500); }).then(function () { return attemptOnce(i); });
-            }
             return attemptOnce(i);
           }
           function attemptOnce(i) {
@@ -4339,17 +4342,20 @@
           }
           return attempt(0);
         }
-        /* Concurrency ~3: 12 feed ek saath rss2json ko rate-limit
+        /* Concurrency ~3: 21 feed ek saath rss2json ko rate-limit
            kar sakte hain, isliye kataar me teen-teen karke. */
-        var queue = NEWS_FEEDS.slice(), lists = [];
-        function worker() {
-          if (!queue.length) return Promise.resolve();
-          return fetchFeedLive(queue.shift()).then(function (items) {
-            lists.push(items);
-            return worker();
-          });
+        function runFeeds(feeds) {
+          var queue = feeds.slice(), lists = [];
+          function worker() {
+            if (!queue.length) return Promise.resolve();
+            return fetchFeedLive(queue.shift()).then(function (items) {
+              lists.push(items);
+              return worker();
+            });
+          }
+          return Promise.all([worker(), worker(), worker()]).then(function () { return lists; });
         }
-        Promise.all([worker(), worker(), worker()]).then(function () {
+        function finishNews(lists) {
           newsFetching = false;
           var seen = {}, all = [];
           lists.forEach(function (l) { l.forEach(function (n) { if (!seen[n.title]) { seen[n.title] = 1; all.push(n); } }); });
@@ -4357,7 +4363,7 @@
             /* Newest-slice nahi: round-robin cap, taaki koi category
                (Trading/Business) taaza bheed me khaali na ho jaye. */
             liveNews = capNewsRoundRobin(all, 100);
-            // Cache sirf tab jab saari 6 category maujood hon: adhoora
+            // Cache sirf tab jab saari shreni maujood hon: adhoora
             // result cache karne se gayab category atki rahegi. Merge
             // hamesha embedded ke saath hota hai, isliye kuch ghatega nahi.
             if (newsCatsComplete(liveNews)) {
@@ -4365,6 +4371,21 @@
             }
           }
           renderNews();
+        }
+        runFeeds(NEWS_FEEDS).then(function (lists) {
+          finishNews(lists);
+          /* Koi shreni phir bhi khaali ho to 25 second ruk kar sirf
+             usi ke feed dobara maango — rss2json ki rate-limit itni
+             der me aam taur par khul jati hai, aur khaali shreni
+             poori taaza khabar ke saath chup-chaap bhar jati hai. */
+          var have = {};
+          lists.forEach(function (l) { l.forEach(function (n) { have[n.cat] = 1; }); });
+          var missing = NEWS_FEEDS.filter(function (f) { return !have[f[0]]; });
+          if (missing.length) {
+            setTimeout(function () {
+              runFeeds(missing).then(function (more) { finishNews(lists.concat(more)); });
+            }, 25000);
+          }
         });
       }
       function newsSourceBadge(name) {
@@ -4397,7 +4418,7 @@
         newsPage = Math.max(0, Math.min(newsPage, pages - 1));
         $("#news-grid").innerHTML = list.slice(newsPage * per, newsPage * per + per).map(function (n) {
           return '<article class="card"><div class="news-banner">' + newsSourceBadge(n.source) + '<span class="news-cat">' + (newsCat === "Sab" && newsPage === 0 ? "🔥 Trending · " : "") + esc(n.cat) + '</span></div><h3>' + esc(n.title) + '</h3><p>' + (n.date ? esc(n.date) : "") + '</p><a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">Poori khabar official site par ↗</a></article>';
-        }).join("");
+        }).join("") || (all.length ? '<p>Is shreni me abhi koi khabar nahi — doosri shreni chuno ya baad me phir dekho.</p>' : "");
         $("#news-status").textContent = all.length ? ("🔥 Trending taaza khabar · " + list.length + " khabar · srot ka naam har card par hai") : "Taaza khabar official sroto se aa rahi hai…";
         var statEl = document.getElementById("news-stat");
         if (statEl && all.length) statEl.textContent = all.length;
