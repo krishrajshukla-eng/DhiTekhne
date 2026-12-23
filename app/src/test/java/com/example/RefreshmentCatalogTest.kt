@@ -65,9 +65,12 @@ class RefreshmentCatalogTest {
     }
 
     @Test
-    fun playlist_linksAreExternalYoutubeSearchOnly() {
+    fun playlist_ownInstrumentalFirstRestExternalYoutubeSearchOnly() {
         assertTrue(RefreshmentCatalog.playlist.isNotEmpty())
-        RefreshmentCatalog.playlist.forEach { category ->
+        val first = RefreshmentCatalog.playlist.first()
+        assertTrue(first.id == "dhitekhne-instrumental")
+        assertTrue(first.youtubeSearchUrl.isEmpty())
+        RefreshmentCatalog.playlist.drop(1).forEach { category ->
             assertTrue(category.youtubeSearchUrl.startsWith("https://www.youtube.com/results?"))
         }
     }

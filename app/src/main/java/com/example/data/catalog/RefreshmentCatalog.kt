@@ -786,10 +786,17 @@ object RefreshmentCatalog {
         if (category == "Sab") legends else legends.filter { it.category == category }
 
     /**
-     * Legend Playlist: sirf YouTube search link, koi gaana app me nahi rakha.
-     * User official channel ka gaana wahi sunega, views aur credit unhi ko milega.
+     * Legend Playlist: pehla gaana DhiTekhne ka apna original instrumental
+     * (app ke andar hi banta/bajta hai, koi copy nahi). Baaki sirf YouTube
+     * search link — official channel ka gaana wahi sunega, credit unhi ko.
      */
     val playlist: List<PlaylistCategory> = listOf(
+        PlaylistCategory(
+            id = "dhitekhne-instrumental",
+            title = "DhiTekhne Instrumental — Roshni Ka Raasta",
+            description = "Hamara apna original instrumental — bansuri, piano aur ghanti ki pyari dhun, mann halka aur explore karne ka mann kare. Yahi app/website me bajega, koi download nahi.",
+            youtubeSearchUrl = ""
+        ),
         PlaylistCategory(
             id = "focus",
             title = "Focus Flow",
