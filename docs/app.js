@@ -4342,18 +4342,31 @@
           }
           return attempt(0);
         }
-        /* Concurrency ~3: 21 feed ek saath rss2json ko rate-limit
-           kar sakte hain, isliye kataar me teen-teen karke. */
+        /* Google News feed ek-ek karke, beech me 1.5 second ka antar:
+           9 feed ek saath rss2json ki muft rate-limit tod dete the aur
+           kuch shreni (Govt Jobs/HR) khaali reh jaati thi, jabki wahi
+           feed akele sahi chalta tha (2026-12-23 live jaanch). Baaki
+           feed teen-teen ki kataar me. */
         function runFeeds(feeds) {
-          var queue = feeds.slice(), lists = [];
+          var lists = [];
+          var googleQueue = feeds.filter(function (f) { return f[2].indexOf("news.google.com") >= 0; });
+          var restQueue = feeds.filter(function (f) { return f[2].indexOf("news.google.com") < 0; });
+          function googleWorker() {
+            if (!googleQueue.length) return Promise.resolve();
+            return fetchFeedLive(googleQueue.shift()).then(function (items) {
+              lists.push(items);
+              return new Promise(function (resolve) { setTimeout(resolve, 1500); }).then(googleWorker);
+            });
+          }
           function worker() {
-            if (!queue.length) return Promise.resolve();
-            return fetchFeedLive(queue.shift()).then(function (items) {
+            if (!restQueue.length) return Promise.resolve();
+            return fetchFeedLive(restQueue.shift()).then(function (items) {
               lists.push(items);
               return worker();
             });
           }
-          return Promise.all([worker(), worker(), worker()]).then(function () { return lists; });
+          return Promise.all([googleWorker(), worker(), worker(), worker()])
+            .then(function () { return lists; });
         }
         function finishNews(lists) {
           newsFetching = false;
@@ -4372,20 +4385,27 @@
           }
           renderNews();
         }
-        runFeeds(NEWS_FEEDS).then(function (lists) {
-          finishNews(lists);
-          /* Koi shreni phir bhi khaali ho to 25 second ruk kar sirf
-             usi ke feed dobara maango — rss2json ki rate-limit itni
-             der me aam taur par khul jati hai, aur khaali shreni
-             poori taaza khabar ke saath chup-chaap bhar jati hai. */
+        /* Koi shreni phir bhi khaali ho to ruk-ruk kar (25s, 60s,
+           120s) sirf usi ke feed dobara maango — rss2json ki
+           rate-limit itni der me aam taur par khul jati hai, aur
+           khaali shreni chup-chaap bhar jati hai. */
+        function retryMissingNews(lists, step) {
+          var delays = [25000, 60000, 120000];
           var have = {};
           lists.forEach(function (l) { l.forEach(function (n) { have[n.cat] = 1; }); });
           var missing = NEWS_FEEDS.filter(function (f) { return !have[f[0]]; });
-          if (missing.length) {
-            setTimeout(function () {
-              runFeeds(missing).then(function (more) { finishNews(lists.concat(more)); });
-            }, 25000);
-          }
+          if (!missing.length || step >= delays.length) return;
+          setTimeout(function () {
+            runFeeds(missing).then(function (more) {
+              var merged = lists.concat(more);
+              finishNews(merged);
+              retryMissingNews(merged, step + 1);
+            });
+          }, delays[step]);
+        }
+        runFeeds(NEWS_FEEDS).then(function (lists) {
+          finishNews(lists);
+          retryMissingNews(lists, 0);
         });
       }
       function newsSourceBadge(name) {
