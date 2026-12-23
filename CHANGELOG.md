@@ -4,6 +4,8 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
+- **DhiTekhne Instrumental gaana (v2.0.22 / web 2.0.32)**: Refreshment Playlist me sabse pehle hamara apna original instrumental "Roshni Ka Raasta" — bansuri, piano aur ghanti ki pyari dhun, mann halka aur explore karne ka mann kare. Gaana app aur website ke andar hi banta/bajta hai (koi copyrighted gaana/sample copy nahi, koi download nahi), Play/Stop button ke saath, teeno bhasha me. Baaki playlist pehle jaise YouTube official-channel search links hi hai.
+
 - **News API Bing route (web 2.0.30)**: Google News Cloudflare server ko automated-query keh kar rok deta hai, isliye apni News API me sirf 6 shreni aayi. Ab Google News wali shreni ke liye Bing News RSS doosra route hai (headline, asal srot naam, tariq, official link hi) — API me bhi aur deploy ki embedded khabar me bhi.
 
 - **Apni News API (web 2.0.29)**: browser se muft proxy (rss2json/allorigins) ke sahare khabar laane par kabhi-kabhi 1-3 shreni khaali reh jaati thi, aur mirror site branch se serve hoti hai isliye wahan embedded khabar bhi nahi milti. Ab asal website (Cloudflare) par apni News API hai (`docs/_worker.js`, `/api/news`): server se seedha official feed, headline/srot/tariq/official link hi, 15 minute cache, koi secret nahi. Website pehle yahi API padhti hai (mirror bhi asal website ki API), adhoori/band ho to purana browser fetch sahara hai.

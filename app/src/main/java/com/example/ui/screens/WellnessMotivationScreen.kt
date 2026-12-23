@@ -201,7 +201,7 @@ fun WellnessMotivationScreen(
                         item { StretchCard() }
                     }
                     else -> {
-                        item { SectionHeader(title = "Legend Playlist", subtitle = "Gaane YouTube par official channel se khulenge, app me kuch download nahi hota") }
+                        item { SectionHeader(title = "Legend Playlist", subtitle = "Pehla gaana DhiTekhne ka apna instrumental, yahi bajega. Baaki gaane YouTube par official channel se khulenge") }
                         items(RefreshmentCatalog.playlist, key = { it.id }) { category ->
                             PlaylistCard(category = category, onOpen = { openUrl(category.youtubeSearchUrl) })
                         }
@@ -490,6 +490,7 @@ private fun PlaylistCard(category: PlaylistCategory, onOpen: () -> Unit) {
             // Gaane ka cover picture: apna original design (kisi album
             // cover ki copy nahi), har category ka alag rang aur chinh.
             val cover = when (category.id) {
+                "dhitekhne-instrumental" -> Triple("🎵", androidx.compose.ui.graphics.Color(0xFF7C2D12), androidx.compose.ui.graphics.Color(0xFFF59E0B))
                 "focus" -> Triple("🎧", androidx.compose.ui.graphics.Color(0xFF1D4ED8), androidx.compose.ui.graphics.Color(0xFF0EA5E9))
                 "motivation" -> Triple("🔥", androidx.compose.ui.graphics.Color(0xFF9A3412), androidx.compose.ui.graphics.Color(0xFFF97316))
                 else -> Triple("🌿", androidx.compose.ui.graphics.Color(0xFF065F46), androidx.compose.ui.graphics.Color(0xFF10B981))
@@ -524,7 +525,30 @@ private fun PlaylistCard(category: PlaylistCategory, onOpen: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            OutlinedButton(
+            if (category.id == "dhitekhne-instrumental") {
+                var playing by remember { mutableStateOf(false) }
+                val scope = rememberCoroutineScope()
+                Button(
+                    onClick = {
+                        if (playing) { DhiTekhneSong.stop(); playing = false }
+                        else {
+                            playing = true
+                            scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                                DhiTekhneSong.play()
+                                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { playing = false }
+                            }
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth().testTag("playlist_play_dhitekhne_instrumental")
+                ) {
+                    Icon(
+                        if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        contentDescription = null, modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(tr(if (playing) "Gaana roko" else "Gaana suno"))
+                }
+            } else OutlinedButton(
                 onClick = onOpen,
                 modifier = Modifier
                     .fillMaxWidth()

@@ -267,6 +267,7 @@ internal object EnDict0 {
         "GATE ke 5 sawal samay lagakar karo, galti ki wajah likho." to "Attempt 5 GATE questions against the clock, and write down why each mistake happened.",
         "GATE ki tareekh sirf official site se pakki karo." to "Confirm GATE dates only from the official site.",
         "Gaane YouTube par official channel se khulenge, app me kuch download nahi hota" to "Songs open on YouTube from official channels; nothing is downloaded in the app",
+        "Pehla gaana DhiTekhne ka apna instrumental, yahi bajega. Baaki gaane YouTube par official channel se khulenge" to "The first song is DhiTekhne's own instrumental and plays right here. The rest open on YouTube from official channels",
         "Galat jawab" to "Wrong answer",
         "Galti ho gayi to ghabraiye mat. Galti hi batati hai ki seekhna kahan hai." to "If you make a mistake, do not panic. The mistake itself shows where the learning is.",
         "Galti hogi, ye maan kar vyavastha banao. Bharosemand software wahi jo mushkil ghadi me sambhale." to "Build systems assuming mistakes will happen. Reliable software is what holds up in a difficult moment.",
