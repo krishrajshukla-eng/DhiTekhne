@@ -7,7 +7,7 @@
   "private": true,
   "scripts": {
     "check:web": "node scripts/check-web.mjs",
-    "lint:web": "node --check docs/app.js && node --check scripts/check-web.mjs && node --check scripts/smoke-web.mjs && node --check scripts/http-e2e.mjs && node --check scripts/check-secrets.mjs",
+    "lint:web": "node --check docs/app.js && node --check scripts/check-web.mjs && node --check scripts/smoke-web.mjs && node --check scripts/http-e2e.mjs && node --check scripts/check-secrets.mjs && node --check scripts/prerender.mjs",
     "test": "npm run check:secrets && npm run lint:web && npm run check:web && npm run test:web && npm run test:http",
     "test:e2e": "playwright test",
     "test:http": "node scripts/http-e2e.mjs",

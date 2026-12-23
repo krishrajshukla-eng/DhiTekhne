@@ -18,8 +18,15 @@ if (!html.includes('<script src="app.js"></script>')) {
   console.error("Prerender check failed: app.js script tag nahi mila");
   process.exit(1);
 }
+// Function replacer zaroori hai: string replacement me "$$", "$&", "$'"
+// jaise pattern khaas maane jate hain. app.js me "$$" helper hai; string
+// replacement use "$" bana deta tha, isliye "$" helper "$$" (array dene
+// wala) se badal jata tha aur poori script "$("#field-filters")
+// .addEventListener is not a function" par ruk jati thi — GitHub Pages
+// deploy har baar fail hota tha, jabki live site (alag app.js file)
+// sahi chalti thi.
 html = html.replace('<script src="app.js"></script>',
-  "<script>\n" + appJs.replace(/<\/script/g, "<\\/script") + "\n</" + "script>");
+  () => "<script>\n" + appJs.replace(/<\/script/g, "<\\/script") + "\n</" + "script>");
 const errors = [];
 const vc = new VirtualConsole();
 vc.on("jsdomError", (e) => errors.push(String(e.message || e)));
@@ -161,8 +168,10 @@ if (news.length < 50 || emptyCats.length >= 1) {
   console.error("News quality gate failed:", news.length, "headlines, empty categories:", emptyCats.join(", ") || "none");
   process.exit(1);
 }
+// Yahan bhi function replacer: kisi headline me "$$"/"$&" aaye to string
+// replacement use badal deta aur news JSON bigad jata.
 html = html.replace('<script type="application/json" id="news-data">[]</script>',
-  '<script type="application/json" id="news-data">' + JSON.stringify(news).replace(/</g, "\\u003c") + "</" + "script>");
+  () => '<script type="application/json" id="news-data">' + JSON.stringify(news).replace(/</g, "\\u003c") + "</" + "script>");
 // Hero stat must show the real embedded count, never a hardcoded number.
 html = html.replace(/(<strong id="news-stat">)[^<]*(<\/strong>)/, "$1" + news.length + "$2");
 const dom = new JSDOM(html, {
