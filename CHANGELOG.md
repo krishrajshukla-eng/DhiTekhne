@@ -4,6 +4,8 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
+- **Apni News API (web 2.0.29)**: browser se muft proxy (rss2json/allorigins) ke sahare khabar laane par kabhi-kabhi 1-3 shreni khaali reh jaati thi, aur mirror site branch se serve hoti hai isliye wahan embedded khabar bhi nahi milti. Ab asal website (Cloudflare) par apni News API hai (`docs/_worker.js`, `/api/news`): server se seedha official feed, headline/srot/tariq/official link hi, 15 minute cache, koi secret nahi. Website pehle yahi API padhti hai (mirror bhi asal website ki API), adhoori/band ho to purana browser fetch sahara hai.
+
 - **News mirror sahara (web 2.0.28)**: asal website (dhitekhne.pages.dev) par embedded khabar nahi aati aur live proxy ki muft rate-limit kabhi-kabhi 1-2 shreni (Govt Jobs/Banking) khaali chhod deti thi, dobara maangne par bhi. Ab asal website apni hi mirror site (GitHub Pages) ki embedded khabar sahara ke roop me le leti hai — wahan har deploy par saari 15 shreni bhari aati hain; live khabar uske upar taaza judti hai aur card par tariq sachhi dikhti hai. Saath me rss2json par ek samay me sirf ek maang (1.2 second antar) aur band allorigins ko 8 second me chhodna.
 
 - **News Govt Jobs/HR bhi bharo (web 2.0.27)**: web 2.0.26 ke baad mirror (GitHub Pages) par saari 15 shreni bhar gayi, lekin asal website (dhitekhne.pages.dev, jahan embedded khabar nahi aati) par Govt Jobs aur HR phir bhi khaali rahe — 9 Google News feed ek saath rss2json ki muft rate-limit tod rahe the, jabki wahi feed akele sahi chalte hain. Ab Google News feed ek-ek karke 1.5 second ke antar se aate hain, aur khaali shreni ke feed 25/60/120 second par dobara maange jaate hain.

@@ -4284,30 +4284,37 @@
         } catch (e) {}
         return out;
       }
-      /* Apni hi mirror site (GitHub Pages) ki embedded khabar sahara
-         ke roop me lao — wahan prerender har deploy par saari 15
-         shreni bhar kar deta hai. Asal website par embedded khaali
-         hota hai aur live proxy (rss2json rate-limit) kabhi-kabhi
-         1-2 shreni khaali chhod deta tha (2026-12-23: Govt Jobs/
-         Banking). Mirror par khud embedded hai, wahan ye nahi chalega. */
-      function fetchMirrorFallback() {
-        var el = document.getElementById("news-data");
-        var embedded = [];
-        if (el) { try { embedded = JSON.parse(el.textContent || "[]"); } catch (e) { embedded = []; } }
-        if (embedded.length || fallbackNews.length) return;
-        var ctrl = ("AbortController" in window) ? new AbortController() : null;
-        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
-        fetch("https://krishrajshukla-eng.github.io/DhiTekhne/", ctrl ? { signal: ctrl.signal } : {})
-          .then(function (r) { if (timer) clearTimeout(timer); return r.ok ? r.text() : ""; })
-          .then(function (html) {
-            if (!html) return;
-            var doc = new DOMParser().parseFromString(html, "text/html");
-            var node = doc.getElementById("news-data");
-            if (!node) return;
-            var items = JSON.parse(node.textContent || "[]");
-            if (items && items.length) { fallbackNews = items; renderNews(); }
-          })
-          .catch(function () { if (timer) clearTimeout(timer); });
+      /* Pehle apni hi News API (docs/_worker.js, Cloudflare par
+         server se seedha feed laati hai — na CORS, na proxy limit).
+         Asal website par same-origin /api/news, mirror par asal
+         website ki API. API adhoori ho ya band ho to neeche wala
+         browser live fetch sahara hai. */
+      function fetchApiNews() {
+        var urls = ["/api/news", "https://dhitekhne.pages.dev/api/news"];
+        function attempt(i) {
+          if (i >= urls.length) return Promise.resolve(false);
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
+          return fetch(urls[i], ctrl ? { signal: ctrl.signal } : {})
+            .then(function (r) {
+              if (timer) clearTimeout(timer);
+              return r.ok ? r.json() : null;
+            })
+            .then(function (jd) {
+              var items = jd && jd.items ? jd.items.filter(function (n) {
+                return n && n.title && n.cat && /^https?:\/\//.test(n.url || "");
+              }) : [];
+              if (!items.length) return attempt(i + 1);
+              liveNews = capNewsRoundRobin(items, 100);
+              renderNews();
+              return newsCatsComplete(liveNews);
+            })
+            .catch(function () {
+              if (timer) clearTimeout(timer);
+              return attempt(i + 1);
+            });
+        }
+        return attempt(0);
       }
       /* rss2json par ek samay me sirf ek maang, beech me 1.2 second
          antar — chahe feed koi bhi ho. Parallel maangein muft
@@ -4328,7 +4335,6 @@
       }
       function fetchLiveNews() {
         if (newsFetching) return;
-        fetchMirrorFallback();
         try {
           var cached = JSON.parse(sessionStorage.getItem("df-news") || "null");
           /* Adhoora cache kabhi istemal nahi: Trading/Business gayab
@@ -4421,7 +4427,9 @@
         function finishNews(lists) {
           newsFetching = false;
           var seen = {}, all = [];
-          lists.forEach(function (l) { l.forEach(function (n) { if (!seen[n.title]) { seen[n.title] = 1; all.push(n); } }); });
+          /* API se aayi adhoori khabar bhi saath rakho — browser
+             fetch use mita na de, sirf khaali shreni bhare. */
+          lists.concat([liveNews || []]).forEach(function (l) { l.forEach(function (n) { if (!seen[n.title]) { seen[n.title] = 1; all.push(n); } }); });
           if (all.length) {
             /* Newest-slice nahi: round-robin cap, taaki koi category
                (Trading/Business) taaza bheed me khaali na ho jaye. */
@@ -4453,9 +4461,19 @@
             });
           }, delays[step]);
         }
-        runFeeds(NEWS_FEEDS).then(function (lists) {
-          finishNews(lists);
-          retryMissingNews(lists, 0);
+        /* Pehle apni News API; poori khabar mile to wahi kaafi hai.
+           Adhoori/band ho to browser live fetch khaali shreni bhare. */
+        fetchApiNews().then(function (complete) {
+          if (complete) {
+            newsFetching = false;
+            try { sessionStorage.setItem("df-news", JSON.stringify({ at: Date.now(), items: liveNews })); } catch (e) {}
+            renderNews();
+            return;
+          }
+          runFeeds(NEWS_FEEDS).then(function (lists) {
+            finishNews(lists);
+            retryMissingNews(lists.concat([liveNews || []]), 0);
+          });
         });
       }
       function newsSourceBadge(name) {
