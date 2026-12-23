@@ -23,11 +23,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -77,30 +78,41 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("dhitekhne_reels", android.content.Context.MODE_PRIVATE) }
     var savedIds by remember { mutableStateOf((prefs.getStringSet("saved_reel_ids", emptySet()) ?: emptySet()).toSet()) }
-    var showSaved by remember { mutableStateOf(false) }
-    val reels = if (showSaved) ReelsCatalog.reels.filter { it.id in savedIds } else ReelsCatalog.reels
+    var likedIds by remember { mutableStateOf((prefs.getStringSet("liked_reel_ids", emptySet()) ?: emptySet()).toSet()) }
+    var reelFilter by remember { mutableStateOf("all") }
+    val reels = when (reelFilter) {
+        "saved" -> ReelsCatalog.reels.filter { it.id in savedIds }
+        "liked" -> ReelsCatalog.reels.filter { it.id in likedIds }
+        else -> ReelsCatalog.reels
+    }
 
     // Insta Shorts jaisa: ek reel poori screen, upar-neeche swipe
     // par agli reel snap hoti hai. Upar sirf Reels + Saved chip,
     // koi explanation nahi — engineer khud explore kare.
     val pagerState = rememberPagerState(pageCount = { reels.size.coerceAtLeast(1) })
-    LaunchedEffect(showSaved) {
+    LaunchedEffect(reelFilter) {
         if (pagerState.currentPage != 0) pagerState.scrollToPage(0)
     }
     Box(modifier = modifier.fillMaxSize().testTag("reels_shorts")) {
         if (reels.isEmpty()) {
             Text(
-                tr("Abhi koi reel save nahi hai. Kisi reel par Save chunein — woh yahan surakshit rahegi."),
+                tr(if (reelFilter == "liked") "Abhi koi reel pasand nahi ki hai. Kisi reel par Like chunein — woh yahan dikhegi." else "Abhi koi reel save nahi hai. Kisi reel par Save chunein — woh yahan surakshit rahegi."),
                 modifier = Modifier.padding(16.dp),
                 style = MaterialTheme.typography.bodyMedium
             )
         } else {
-            VerticalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
+            VerticalPager(state = pagerState, beyondViewportPageCount = 1, modifier = Modifier.fillMaxSize()) { page ->
                 val reel = reels[page.coerceIn(0, reels.lastIndex)]
                 ReelPage(
                     reel = reel,
                     page = page,
+                    isCurrent = page == pagerState.currentPage,
                     saved = reel.id in savedIds,
+                    liked = reel.id in likedIds,
+                    onToggleLike = {
+                        likedIds = if (reel.id in likedIds) likedIds - reel.id else likedIds + reel.id
+                        prefs.edit().putStringSet("liked_reel_ids", likedIds.toSet()).commit()
+                    },
                     onToggleSave = {
                         savedIds = if (reel.id in savedIds) savedIds - reel.id else savedIds + reel.id
                         prefs.edit().putStringSet("saved_reel_ids", savedIds.toSet()).commit()
@@ -115,21 +127,28 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
         ) {
             Text(tr("Reels"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = !showSaved, onClick = { showSaved = false }, label = { Text(tr("Reels")) }, modifier = Modifier.testTag("reels_daily_tab"))
-                FilterChip(selected = showSaved, onClick = { showSaved = true }, label = { Text(tr("Saved") + " (" + savedIds.size + ")") }, modifier = Modifier.testTag("reels_saved_tab"))
+                FilterChip(selected = reelFilter == "all", onClick = { reelFilter = "all" }, label = { Text(tr("Reels")) }, modifier = Modifier.testTag("reels_daily_tab"))
+                FilterChip(selected = reelFilter == "liked", onClick = { reelFilter = "liked" }, label = { Text(tr("Liked") + " (" + likedIds.size + ")") }, modifier = Modifier.testTag("reels_liked_tab"))
+                FilterChip(selected = reelFilter == "saved", onClick = { reelFilter = "saved" }, label = { Text(tr("Saved") + " (" + savedIds.size + ")") }, modifier = Modifier.testTag("reels_saved_tab"))
             }
         }
     }
 }
 
 @Composable
-private fun ReelPage(reel: ReelCard, page: Int, saved: Boolean = false, onToggleSave: () -> Unit = {}) {
+private fun ReelPage(reel: ReelCard, page: Int, isCurrent: Boolean = false, saved: Boolean = false, liked: Boolean = false, onToggleLike: () -> Unit = {}, onToggleSave: () -> Unit = {}) {
     var showAnswer by remember(reel.id) { mutableStateOf(false) }
     var chosen by remember(reel.id) { mutableIntStateOf(-1) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var songJob by remember(reel.id) { mutableStateOf<Job?>(null) }
     var songPlaying by remember(reel.id) { mutableStateOf(false) }
+    val reelPrefs = remember { context.getSharedPreferences("dhitekhne_reels", android.content.Context.MODE_PRIVATE) }
+    var showComments by remember(reel.id) { mutableStateOf(false) }
+    var commentText by remember(reel.id) { mutableStateOf("") }
+    var myComments by remember(reel.id) {
+        mutableStateOf((reelPrefs.getString("comments_" + reel.id, "") ?: "").split("\n").filter { it.isNotBlank() })
+    }
     DisposableEffect(reel.id) {
         onDispose { songJob?.cancel() }
     }
@@ -144,7 +163,7 @@ private fun ReelPage(reel: ReelCard, page: Int, saved: Boolean = false, onToggle
             .background(Brush.verticalGradient(colors))
     ) {
         Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+            modifier = Modifier.fillMaxSize()
                 .padding(start = 16.dp, end = 76.dp, top = 64.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -194,7 +213,7 @@ private fun ReelPage(reel: ReelCard, page: Int, saved: Boolean = false, onToggle
                 }
             }
             if (reel.videoAsset.isNotBlank()) {
-                ReelVideoPlayer(asset = reel.videoAsset, isCurrent = true)
+                ReelVideoPlayer(asset = reel.videoAsset, isCurrent = isCurrent)
             }
             if (reel.videoUrl.isNotBlank()) {
                 Button(
@@ -276,6 +295,32 @@ private fun ReelPage(reel: ReelCard, page: Int, saved: Boolean = false, onToggle
             Surface(
                 shape = RoundedCornerShape(50),
                 color = Color.Black.copy(alpha = 0.35f),
+                modifier = Modifier.clickable { onToggleLike() }.testTag("reel_like_" + reel.id)
+            ) {
+                Text(
+                    if (liked) "♥" else "♡",
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = if (liked) Color(0xFFF43F5E) else Color.White,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                )
+            }
+            Text(tr(if (liked) "Liked" else "Like"), style = MaterialTheme.typography.labelSmall, color = Color.White)
+            Surface(
+                shape = RoundedCornerShape(50),
+                color = Color.Black.copy(alpha = 0.35f),
+                modifier = Modifier.clickable { showComments = true }.testTag("reel_comment_" + reel.id)
+            ) {
+                Text(
+                    "💬",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = Color.White,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                )
+            }
+            Text(tr("Comment") + if (myComments.isNotEmpty()) " (" + myComments.size + ")" else "", style = MaterialTheme.typography.labelSmall, color = Color.White)
+            Surface(
+                shape = RoundedCornerShape(50),
+                color = Color.Black.copy(alpha = 0.35f),
                 modifier = Modifier.clickable { onToggleSave() }.testTag("reel_save_" + reel.id)
             ) {
                 Text(
@@ -287,6 +332,45 @@ private fun ReelPage(reel: ReelCard, page: Int, saved: Boolean = false, onToggle
             }
             Text(tr(if (saved) "★ Saved" else "☆ Save — hamesha"), style = MaterialTheme.typography.labelSmall, color = Color.White)
         }
+    }
+    if (showComments) {
+        AlertDialog(
+            onDismissRequest = { showComments = false },
+            title = { Text(tr("Comment")) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (myComments.isEmpty()) {
+                        Text(tr("Abhi aapki koi tippani nahi hai. Pehli tippani likhiye."))
+                    } else {
+                        myComments.forEach { c -> Text("• " + c) }
+                    }
+                    OutlinedTextField(
+                        value = commentText,
+                        onValueChange = { commentText = it.take(300) },
+                        label = { Text(tr("Apni tippani likhiye")) },
+                        modifier = Modifier.fillMaxWidth().testTag("reel_comment_input_" + reel.id)
+                    )
+                    Text(
+                        tr("Tippani abhi is phone par surakshit rehti hai."),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = commentText.isNotBlank(),
+                    onClick = {
+                        myComments = myComments + commentText.trim()
+                        reelPrefs.edit().putString("comments_" + reel.id, myComments.joinToString("\n")).commit()
+                        commentText = ""
+                    },
+                    modifier = Modifier.testTag("reel_comment_post_" + reel.id)
+                ) { Text(tr("Post")) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showComments = false }) { Text(tr("Band kijiye")) }
+            }
+        )
     }
 }
 

@@ -155,6 +155,7 @@ import com.example.data.catalog.CareerAndWellnessCatalog
 import com.example.data.catalog.CurriculumCatalog
 import com.example.data.catalog.NotebookAndChallengeCatalog
 import com.example.data.catalog.RefreshmentCatalog
+import com.example.data.catalog.ReelsCatalog
 import com.example.data.firebase.DhiTekhneRepository
 import com.example.data.firebase.dhiTekhneFirestore
 import com.example.data.firebase.configureAppCheck
@@ -1528,6 +1529,29 @@ private fun DhiTekhneMainShell(
                                 .testTag("profile_settings_" + item.lowercase().replace(" ", "_"))
                         ) { Text(tr(item)) }
                     }
+                    val reelPrefs = androidx.compose.runtime.remember {
+                        context.getSharedPreferences("dhitekhne_reels", android.content.Context.MODE_PRIVATE)
+                    }
+                    val likedReels = ReelsCatalog.reels.filter {
+                        it.id in (reelPrefs.getStringSet("liked_reel_ids", emptySet()) ?: emptySet())
+                    }
+                    val savedReels = ReelsCatalog.reels.filter {
+                        it.id in (reelPrefs.getStringSet("saved_reel_ids", emptySet()) ?: emptySet())
+                    }
+                    Text(tr("Liked") + " (" + likedReels.size + ")", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        if (likedReels.isEmpty()) tr("Abhi koi reel pasand nahi ki hai.")
+                        else likedReels.joinToString("\n") { "♥ " + tr(it.title) },
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.testTag("profile_liked_reels")
+                    )
+                    Text(tr("Saved") + " (" + savedReels.size + ")", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        if (savedReels.isEmpty()) tr("Abhi koi reel save nahi hai.")
+                        else savedReels.joinToString("\n") { "★ " + tr(it.title) },
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.testTag("profile_saved_reels")
+                    )
                     Text(tr("Active login devices"), style = MaterialTheme.typography.titleSmall)
                     Text(
                         tr("Jis device par ye account login hai, wo yahan device naam ke saath dikhta hai. Sirf tumhe dikhta hai."),
