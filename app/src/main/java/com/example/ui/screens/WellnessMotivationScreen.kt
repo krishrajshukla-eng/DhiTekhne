@@ -4,8 +4,8 @@ import com.example.ui.tr
 import com.example.ui.trf
 
 import android.content.Intent
+import android.media.AudioAttributes
 import android.media.AudioFormat
-import android.media.AudioManager
 import android.media.AudioTrack
 import android.net.Uri
 import android.os.Handler
@@ -677,6 +677,12 @@ private fun ExcitementSongCard() {
                         playing = true
                         beatJob = scope.launch { playExcitementBeat() }
                         val speakAll: (TextToSpeech) -> Unit = { engine ->
+                            engine.setAudioAttributes(
+                                AudioAttributes.Builder()
+                                    .setUsage(AudioAttributes.USAGE_GAME)
+                                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                                    .build()
+                            )
                             engine.language = Locale("hi", "IN")
                             engine.setPitch(1.1f)
                             engine.setSpeechRate(0.92f)
@@ -753,12 +759,22 @@ private suspend fun playExcitementBeat() {
                 buffer[index * samplesPerNote + i] = (value * Short.MAX_VALUE).toInt().toShort()
             }
         }
-        @Suppress("DEPRECATION")
-        val track = AudioTrack(
-            AudioManager.STREAM_MUSIC, sampleRate,
-            AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT,
-            buffer.size * 2, AudioTrack.MODE_STATIC
-        )
+        // USAGE_GAME: app ke andar ki beat, bada media notification nahi.
+        val track = AudioTrack.Builder()
+            .setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_GAME)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build()
+            )
+            .setAudioFormat(
+                AudioFormat.Builder().setSampleRate(sampleRate)
+                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()
+            )
+            .setBufferSizeInBytes(buffer.size * 2)
+            .setTransferMode(AudioTrack.MODE_STATIC)
+            .build()
         try {
             while (isActive) {
                 track.stop()

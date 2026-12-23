@@ -35,7 +35,9 @@ internal object CivilDict {
         "Bharti ki asal jaankari sirf official site se" to "Real recruitment information only from the official site",
         "Neeche official recruitment source, roadmap aur har adhikari ke role ki paribhasha hai. Naukri ke naam par paisa maange to woh dhokha hai." to "Below are the official recruitment sources, the roadmap and the definition of each officer's role. If anyone asks for money in the name of a job, that is fraud.",
         "Roz ki trending khabar News me aur hackathon Hackathon section me alag milti hai." to "Daily trending news is in News and hackathons are separate in the Hackathon section.",
-        "National Career Service (Govt Jobs)" to "National Career Service (Govt Jobs)"
+        "National Career Service (Govt Jobs)" to "National Career Service (Govt Jobs)",
+        "Coming Soon — jald aa raha hai" to "Coming Soon",
+        "Ye section abhi band hai. UPSC, SSC, Banking aur Income Tax ki taiyaari wala hissa taiyaar hote hi yahin khulega — tab tak News aur Career section me taaza jaankari milti rahegi." to "This section is closed for now. The UPSC, SSC, Banking and Income Tax preparation part will open right here as soon as it is ready — until then, fresh information is in the News and Career sections.",
     )
     val hindi: Map<String, String> = mapOf(
         "Civil Services & Recruitment" to "नागरिक सेवा और भर्ती",
@@ -69,6 +71,8 @@ internal object CivilDict {
         "Bharti ki asal jaankari sirf official site se" to "भर्ती की असली जानकारी सिर्फ़ आधिकारिक site से",
         "Neeche official recruitment source, roadmap aur har adhikari ke role ki paribhasha hai. Naukri ke naam par paisa maange to woh dhokha hai." to "नीचे आधिकारिक भर्ती स्रोत, roadmap और हर अधिकारी के role की परिभाषा है। नौकरी के नाम पर पैसा माँगे तो वह धोखा है।",
         "Roz ki trending khabar News me aur hackathon Hackathon section me alag milti hai." to "रोज़ की trending ख़बर News में और hackathon Hackathon section में अलग मिलती है।",
-        "National Career Service (Govt Jobs)" to "National Career Service (सरकारी नौकरी)"
+        "National Career Service (Govt Jobs)" to "National Career Service (सरकारी नौकरी)",
+        "Coming Soon — jald aa raha hai" to "जल्द आ रहा है",
+        "Ye section abhi band hai. UPSC, SSC, Banking aur Income Tax ki taiyaari wala hissa taiyaar hote hi yahin khulega — tab tak News aur Career section me taaza jaankari milti rahegi." to "यह section अभी बंद है। UPSC, SSC, Banking और Income Tax की तैयारी वाला हिस्सा तैयार होते ही यहीं खुलेगा — तब तक News और Career section में ताज़ा जानकारी मिलती रहेगी।",
     )
 }

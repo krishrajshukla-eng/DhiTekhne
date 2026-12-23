@@ -43,10 +43,9 @@ check("Practice par analytics ka imaandar sanket hai", html.includes('id="dsa-an
 check("welcome theme selector hai", html.includes('id="welcome-theme-select"'));
 check("DT slogan hai", html.includes("DT — Buddhi aur kaushal, apna raasta khud banao."));
 check("account banner me logo hai", html.includes('class="prof-cover-banner"><img src="logo.svg"'));
-check("UPSC officer photo ek baar define ke saath + upcoming board + bhasha", !html.includes("upsc-officer-formation") && (html.match(/data-upsc-officer=/g) || []).length === 5 && html.includes("upsc-upcoming-board") && html.includes("Har photo ke upar field work aur neeche office me baithe kaam") && !html.includes("ladka-ladki character") && !html.includes("Prerna avatar") && !html.includes("AI Avatar") && (fs.readFileSync(path.join(docs, "upsc-officers.js"), "utf8").match(/data:image\/jpeg;base64,/g) || []).length >= 5 && js.includes("DT_UPSC_OFFICERS") && js.includes("Upcoming board — aane wali bhartiyan") && js.includes("नागरिक सेवा और भर्ती") && js.includes("Punctuality and official manner"));
-check("tiranga Hindi English ending fit hai", html.includes('id="upsc-tiranga-ending"') && html.includes('<script src="tiranga.js"></script>') && js.includes("DT_TIRANGA") && js.includes('lang === "english" ? window.DT_TIRANGA.english : window.DT_TIRANGA.hindi') && css.includes(".tiranga-ending img") && (fs.readFileSync(path.join(docs, "tiranga.js"), "utf8").match(/data:image\/jpeg;base64,/g) || []).length >= 2);
 check("Wanda open-source galat daava nahi", !js.includes("open-source workspace") && !js.includes("open-source platform") && !js.includes("open-source मंच") && js.includes("kya( kya)? kar sakti"));
-check("web build 2.0.35", html.includes("Web build 2.0.35"));
+check("web build 2.0.36", html.includes("Web build 2.0.36"));
+check("civil lock coming soon hai, content band hai", html.includes('id="upsc-coming-soon"') && html.includes("Coming Soon — jald aa raha hai") && !html.includes("upsc-upcoming-board") && !html.includes("data-upsc-officer="));
 check("apne gaane website par nahi, sirf app feature", !html.includes("excitement-song-card") && !js.includes("dhitekhne-instrumental") && !js.includes("playDtSong") && !js.includes("EXCITEMENT_LYRICS") && !js.includes("initExcitementSong") && js.includes("playlist-grid") && js.includes("YouTube search"));
 const loginHtml = fs.readFileSync(path.join(docs, "login.html"), "utf8");
 check("login branches AIML AIFS", (loginHtml.match(/AIML/g) || []).length >= 2 && (loginHtml.match(/>AIFS</g) || []).length >= 2);
@@ -65,7 +64,7 @@ check("live news rss2json sirf Google News pehle, khaali shreni dobara",
   && js.includes("googleQueue") && js.includes("retryMissingNews")
   && js.includes("fetchApiNews") && js.includes("fetchRss2jsonQueued")
   && fs.readFileSync(path.join(docs, "_worker.js"), "utf8").includes("/api/news"));
-check("civil services recruitment official sources", html.includes("Civil Services & Recruitment") && html.includes("https://upsc.gov.in") && html.includes("https://www.ibps.in"));
+check("civil services recruitment lock section hai", html.includes("Civil Services & Recruitment") && html.includes("upsc-coming-soon"));
 check("news channel legal name badge hai", js.includes("newsSourceBadge") && css.includes(".news-source-badge"));
 check("welcome Explore ka suraksha jaal hai", html.includes('getElementById("welcome-explore")'));
 check("welcome Kalam photo bundle hai (andar, bahar link nahi)", html.includes('<script src="kalam-photo.js"></script>') && js.includes("window.DT_LEGEND_PHOTOS") && (fs.readFileSync(path.join(docs, "legends-photos.js"), "utf8").match(/data:image\/jpeg;base64,/g) || []).length >= 24 && fs.readFileSync(path.join(docs, "kalam-photo.js"), "utf8").includes("data:image/jpeg;base64,"));
