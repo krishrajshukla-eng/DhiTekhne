@@ -19,14 +19,14 @@ object BrandSlogans {
 
     const val songTitle: String = "DT Ka Raasta — DhiTekhne Slogan Song"
 
-    /** Apna likha slogan-gaana (original shabdon me, koi copy nahi). */
+    /** Original slogan-geet (apne shabdon me, koi copy nahi). */
     val songLines: List<String> = listOf(
-        "Dhi se socha, Techne se banaya,",
-        "DT ne humko raasta dikhaya.",
+        "Dhi se soch, Techne se kaushal,",
+        "DT ke saath har kadam safal.",
         "Roz ek kadam, roz sudhaar,",
         "mehnat se khulta har dwaar.",
-        "Seekho, banao, aage badho,",
-        "sapno ko apne haath gadho.",
+        "Seekhiye, banaiye, aage badhiye,",
+        "apne lakshya ki ore dridh rahiye.",
         "Buddhi aur kaushal saath chale,",
         "DhiTekhne se roshni mile."
     )

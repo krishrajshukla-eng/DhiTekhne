@@ -809,10 +809,9 @@ private fun DhiTekhneMainShell(
                         onSelect = { currentTab = it }
                     )
                     TopicDecorStrip(currentTab = currentTab)
-                    // Chatkaara swagat: aate hi, phir samay-samay par
-                    // (15 minute), 1 ghante par "lage raho malik", 2
-                    // ghante par "dhoom macha doge" — chuni bhasha me,
-                    // naam ke saath, taaki user special feel kare.
+                    // Samay ke anusaar professional swagat/protsaahan:
+                    // aate hi, phir har 15 minute par — chuni bhasha
+                    // me, naam ke saath.
                     // Band karne par sirf wahi sandesh band hota hai,
                     // agla samay wala phir aayega.
                     val greetingStart = remember { System.currentTimeMillis() }

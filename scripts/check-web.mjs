@@ -17,9 +17,9 @@ check("app.css link hai", html.includes('<link rel="stylesheet" href="app.css" /
 check("app.js script hai", html.includes('<script src="app.js"></script>'));
 check("app.css khali nahi", css.length > 10000);
 check("app.js khali nahi", js.length > 100000);
-check("chatkaara greeting 1 ghanta", js.includes("lage raho malik, achha karoge"));
-check("chatkaara greeting 2 ghanta", js.includes("aaj to mood me hi ho, dhoom macha doge"));
-check("chatkaara greeting hindi", js.includes("लगे रहो मालिक, अच्छा करोगे") && js.includes("धूम मचा दोगे"));
+check("professional greeting 1 ghanta", js.includes("Nirantar prayaas se sthir pragati"));
+check("professional greeting 2 ghanta", js.includes("Do ghante ka nirantar prayaas"));
+check("professional greeting hindi", js.includes("निरंतर प्रयास से स्थिर प्रगति") && js.includes("दो घंटे का निरंतर प्रयास"));
 check("app.js me </script nahi (prerender inline surakshit)", !js.includes("</script"));
 // Prerender app.js/news ko function replacer se inline kare: string
 // replacement "$$" ko "$" bana deta hai, jis se "$" helper "$$" se badal
@@ -43,7 +43,7 @@ check("Practice par analytics ka imaandar sanket hai", html.includes('id="dsa-an
 check("welcome theme selector hai", html.includes('id="welcome-theme-select"'));
 check("DT slogan hai", html.includes("DT — Buddhi aur kaushal, apna raasta khud banao."));
 check("account banner me logo hai", html.includes('class="prof-cover-banner"><img src="logo.svg"'));
-check("Wanda open-source galat daava nahi", !js.includes("open-source workspace") && !js.includes("open-source platform") && !js.includes("open-source मंच") && !js.includes("free open-source learning site") && !js.includes("open-source web edition") && js.includes("kya( kya)? kar sakti")); check("boss shabd nahi, APK size taaza", !html.includes(", boss.") && !js.includes("keep going, boss") && html.includes("lagbhag 11 MB") && !js.includes("about 6 MB"));
+check("Wanda open-source galat daava nahi", !js.includes("open-source workspace") && !js.includes("open-source platform") && !js.includes("open-source मंच") && !js.includes("free open-source learning site") && !js.includes("open-source web edition") && js.includes("kya( kya)? kar sakti")); check("boss shabd nahi, APK size taaza", !html.includes(", boss.") && !js.includes("keep going, boss") && html.includes("lagbhag 11 MB") && !js.includes("about 6 MB")); check("unprofessional slang nahi", !js.includes("lage raho malik") && !js.includes("dhoom macha") && !js.includes("Arre wah") && !js.includes("mood me hi ho"));
 check("web build 2.0.38", html.includes("Web build 2.0.38"));
 check("civil lock coming soon hai, content band hai", html.includes('id="upsc-coming-soon"') && html.includes("Coming Soon — jald aa raha hai") && !html.includes("upsc-upcoming-board") && !html.includes("data-upsc-officer="));
 check("apne gaane website par nahi, sirf app feature", !html.includes("excitement-song-card") && !js.includes("dhitekhne-instrumental") && !js.includes("playDtSong") && !js.includes("EXCITEMENT_LYRICS") && !js.includes("initExcitementSong") && js.includes("playlist-grid") && js.includes("YouTube search"));

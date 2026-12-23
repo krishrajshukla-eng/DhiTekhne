@@ -188,7 +188,7 @@ fun WellnessMotivationScreen(
                 item { StretchCard() }
             }
             else -> {
-                item { SectionHeader(title = "Legend Playlist", subtitle = "Pehle hamara apna gaana, phir YouTube par official channel ke gaane — app me kuch download nahi hota") }
+                item { SectionHeader(title = "Legend Playlist", subtitle = "DhiTekhne ke original geet aur YouTube ke official channel ke geet — app me kuch download nahi hota") }
                 item { ExcitementSongCard() }
                         item { MotivationSongCard() }
                 items(RefreshmentCatalog.playlist, key = { it.id }) { category ->
@@ -533,7 +533,7 @@ private fun PlaylistCard(category: PlaylistCategory, onOpen: () -> Unit) {
                         contentDescription = null, modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(tr(if (playing) "Gaana roko" else "Gaana suno"))
+                    Text(tr(if (playing) "Geet rokiye" else "Geet suniye"))
                 }
             } else OutlinedButton(
                 onClick = onOpen,
@@ -558,26 +558,24 @@ private fun PlaylistCard(category: PlaylistCategory, onOpen: () -> Unit) {
  *  lay me aati hai aur halki beat app ke andar AudioTrack synth se
  *  bajti hai — koi copyrighted gaana/sample nahi, kuch download nahi. */
 private val EXCITEMENT_LYRICS = listOf(
-        "रुको! सुनो! ये कैसी रोशनी आई है!",
-        "धीटेख्ने ने नई सुबह जगाई है!",
-        "बुद्धि है धी, कौशल है टेख्ने,",
-        "अपना रास्ता खुद बनाना सिखाई है!",
-        "सीखो यहाँ, अभ्यास करो,",
-        "करियर की ऊँची उड़ान भरो!",
-        "गेट हो, कोडिंग हो, डेटा की दुनिया,",
-        "हर सवाल का जवाब यहाँ खोजो!",
-        "वांडा साथ है, दोस्त की तरह,",
-        "ए आई के औज़ार, एक ही जगह!",
-        "खबरें ताज़ा, हैकाथॉन का जोश,",
-        "सिविल सेवा, बैंकिंग, सबका होश!",
-        "रोज़ थोड़ा बेहतर, यही काइज़ेन है,",
-        "रिफ्रेशमेंट में मुस्कान का मौसम है!",
-        "रील्स में ज्ञान, दिल में उमंग,",
-        "धीटेख्ने के साथ, हर दिन नया रंग!",
-        "आओ, खोलो, एक्सप्लोर करो!",
-        "सपनों को सच में बदल कर दिखाओ!",
-        "धीटेख्ने! धीटेख्ने!",
-        "बुद्धि और कौशल, अपना रास्ता बनाओ!"
+        "सीखने की नई सुबह आई है,",
+        "धीटेख्ने ने राह दिखाई है।",
+        "धी है बुद्धि, टेख्ने कौशल,",
+        "दोनों का संगम ही बल है।",
+        "पाठ पढ़िए और अभ्यास कीजिए,",
+        "हर दिन लक्ष्य के निकट बढ़िए।",
+        "गेट की तैयारी, कोडिंग का अभ्यास,",
+        "डेटा के क्षेत्र में बढ़ता विश्वास।",
+        "वांडा मार्गदर्शन के लिए साथ है,",
+        "एआई उपकरणों की जानकारी पास है।",
+        "ताज़ा समाचार, हैकाथॉन की तैयारी,",
+        "करियर के लिए योजना हमारी।",
+        "रोज़ छोटा सुधार, यही काइज़ेन है,",
+        "विश्राम भी सीखने का साधन है।",
+        "रील्स में प्रश्न, सोच को धार,",
+        "धीटेख्ने के साथ बढ़िए हर बार।",
+        "बुद्धि और कौशल, अपना मार्ग बनाइए,",
+        "सीखकर, बनाकर, आगे बढ़ जाइए।"
 )
 
 @Composable
@@ -625,7 +623,7 @@ private fun ExcitementSongCard() {
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("🎵", style = MaterialTheme.typography.displaySmall)
+                    Icon(Icons.Rounded.MusicNote, contentDescription = null, tint = Color.White, modifier = Modifier.size(40.dp))
                     Text(
                         tr("DhiTekhne Excitement Poetry Song"),
                         style = MaterialTheme.typography.titleMedium,
@@ -634,9 +632,9 @@ private fun ExcitementSongCard() {
                     )
                 }
             }
-            AccentPill(text = tr("Apna original gaana"), accentColor = TrackDeAccent, icon = Icons.Rounded.MusicNote)
+            AccentPill(text = tr("Original rachna"), accentColor = TrackDeAccent, icon = Icons.Rounded.MusicNote)
             Text(
-                tr("Hamara apna original Hindi josh-geet — Play dabao, phone ki Hindi awaaz lay ke saath gaayegi aur halki beat app ke andar hi bajegi. Koi copyrighted gaana nahi, kuch download nahi hota."),
+                tr("DhiTekhne ka original Hindi geet. Bol aur dhun original hain; koi copyrighted geet ya sample istemal nahi hua hai. Awaaz aapke phone ki Hindi text-to-speech se aati hai."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -693,13 +691,13 @@ private fun ExcitementSongCard() {
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(tr(if (playing) "⏹ Gaana roko" else "▶ Gaana chalao"))
+                Text(tr(if (playing) "Geet rokiye" else "Geet chalaiye"))
             }
             OutlinedButton(
                 onClick = { showLyrics = !showLyrics },
                 modifier = Modifier.fillMaxWidth().testTag("excitement_lyrics_toggle")
             ) {
-                Text(tr(if (showLyrics) "Bol band karo" else "Bol (lyrics) dekho"))
+                Text(tr(if (showLyrics) "Bol chhupaiye" else "Bol dekhiye"))
             }
             if (showLyrics) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -714,24 +712,23 @@ private fun ExcitementSongCard() {
 
 
 /** DhiTekhne Motivation Song — poora original bol + dhun (2026-12-23).
- *  Koi copyrighted gaana/sample nahi, isliye YouTube par upload
- *  karne par bhi copyright claim ka khatra nahi (asal recording
- *  file alag se di gayi hai). Awaaz phone ki Hindi TTS + app beat. */
+ *  Koi copyrighted geet/sample nahi. Awaaz phone ki Hindi
+ *  text-to-speech + app ke andar bani halki dhun se aati hai. */
 private val MOTIVATION_LYRICS = listOf(
-        "उठो साथी, सुबह तुम्हारी है,",
-        "मंज़िल अब भी पास तुम्हारी है।",
-        "गिरकर उठना ही तो जीत है,",
-        "हार मानना कब रीत है?",
+        "उठिए साथी, नई सुबह आई है,",
+        "मंज़िल की ओर राह दिखाई है।",
+        "गिरकर उठना ही साहस है,",
+        "हार न मानना ही अभ्यास है।",
         "रोज़ एक कदम, रोज़ सुधार,",
-        "मेहनत से खुलता हर द्वार।",
-        "किताब खोलो, कलम उठाओ,",
-        "अपने सपनों को सच बनाओ।",
-        "धी बुद्धि है, टेक्ने कौशल,",
-        "रास्ता अपना, हौसला अटल।",
-        "धीटेख्ने साथ चलेगा,",
-        "अंधेरों में दीप जलेगा।",
-        "चलते रहो, रुकना नहीं,",
-        "मंज़िल से पहले झुकना नहीं!"
+        "मेहनत से खुलता सफलता-द्वार।",
+        "पुस्तक खोलिए, कलम उठाइए,",
+        "अपने लक्ष्य को सच कर दिखाइए।",
+        "धी है बुद्धि, टेख्ने कौशल,",
+        "मार्ग अपना है, संकल्प अटल।",
+        "धीटेख्ने आपके साथ चलेगा,",
+        "अंधकार में दीप जलेगा।",
+        "बढ़ते रहिए, रुकना नहीं,",
+        "मंज़िल से पहले झुकना नहीं।"
 )
 
 @Composable
@@ -776,7 +773,7 @@ private fun MotivationSongCard() {
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("🔥", style = MaterialTheme.typography.displaySmall)
+                    Icon(Icons.Rounded.MusicNote, contentDescription = null, tint = Color.White, modifier = Modifier.size(40.dp))
                     Text(
                         tr("DhiTekhne Motivation Song"),
                         style = MaterialTheme.typography.titleMedium,
@@ -785,9 +782,9 @@ private fun MotivationSongCard() {
                     )
                 }
             }
-            AccentPill(text = tr("Apna original gaana"), accentColor = TrackDeAccent, icon = Icons.Rounded.MusicNote)
+            AccentPill(text = tr("Original rachna"), accentColor = TrackDeAccent, icon = Icons.Rounded.MusicNote)
             Text(
-                tr("Poora original motivation gaana — bol aur dhun hamare apne hain, koi copyrighted gaana/sample nahi. YouTube par upload karne ke liye bhi surakshit hai."),
+                tr("DhiTekhne ka original prerna-geet. Bol aur dhun original hain; koi copyrighted geet ya sample istemal nahi hua hai. Awaaz aapke phone ki Hindi text-to-speech se aati hai."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -844,13 +841,13 @@ private fun MotivationSongCard() {
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(tr(if (playing) "⏹ Gaana roko" else "▶ Gaana chalao"))
+                Text(tr(if (playing) "Geet rokiye" else "Geet chalaiye"))
             }
             OutlinedButton(
                 onClick = { showLyrics = !showLyrics },
                 modifier = Modifier.fillMaxWidth().testTag("motivation_lyrics_toggle")
             ) {
-                Text(tr(if (showLyrics) "Bol band karo" else "Bol (lyrics) dekho"))
+                Text(tr(if (showLyrics) "Bol chhupaiye" else "Bol dekhiye"))
             }
             if (showLyrics) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {

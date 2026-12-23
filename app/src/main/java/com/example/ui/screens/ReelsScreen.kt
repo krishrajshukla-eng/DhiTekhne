@@ -29,7 +29,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -91,7 +90,7 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
     Box(modifier = modifier.fillMaxSize().testTag("reels_shorts")) {
         if (reels.isEmpty()) {
             Text(
-                tr("Abhi koi reel save nahi hai. Reel par Save dabao — woh hamesha yahan rahegi."),
+                tr("Abhi koi reel save nahi hai. Kisi reel par Save chunein — woh yahan surakshit rahegi."),
                 modifier = Modifier.padding(16.dp),
                 style = MaterialTheme.typography.bodyMedium
             )
@@ -117,7 +116,7 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
             Text(tr("Reels"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = !showSaved, onClick = { showSaved = false }, label = { Text(tr("Reels")) }, modifier = Modifier.testTag("reels_daily_tab"))
-                FilterChip(selected = showSaved, onClick = { showSaved = true }, label = { Text(tr("Saved — hamesha") + " (" + savedIds.size + ")") }, modifier = Modifier.testTag("reels_saved_tab"))
+                FilterChip(selected = showSaved, onClick = { showSaved = true }, label = { Text(tr("Saved") + " (" + savedIds.size + ")") }, modifier = Modifier.testTag("reels_saved_tab"))
             }
         }
     }
@@ -191,7 +190,7 @@ private fun ReelPage(reel: ReelCard, page: Int, saved: Boolean = false, onToggle
                     },
                     modifier = Modifier.testTag("reel_slogan_song")
                 ) {
-                    Text(tr(if (songPlaying) "Gaana roko" else "🎵 Slogan song suno"))
+                    Text(tr(if (songPlaying) "Geet rokiye" else "Slogan geet suniye"))
                 }
             }
             if (reel.videoAsset.isNotBlank()) {
@@ -208,7 +207,7 @@ private fun ReelPage(reel: ReelCard, page: Int, saved: Boolean = false, onToggle
                     },
                     modifier = Modifier.testTag("reel_video_" + reel.id)
                 ) {
-                    Text(tr("▶ Video dekho"))
+                    Text(tr("Video dekhiye"))
                 }
             }
             Surface(
@@ -248,7 +247,7 @@ private fun ReelPage(reel: ReelCard, page: Int, saved: Boolean = false, onToggle
                         }
                         if (chosen >= 0) {
                             Text(
-                                tr(if (chosen == reel.correctOption) "Sahi jawab" else "Phir socho") + " — " + tr(reel.answer),
+                                tr(if (chosen == reel.correctOption) "Sahi jawab" else "Galat chayan") + " — " + tr(reel.answer),
                                 style = MaterialTheme.typography.bodyLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White
