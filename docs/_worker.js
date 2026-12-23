@@ -67,6 +67,42 @@ async function fetchFeed(cat, source, url) {
       if (items.length) return items;
     }
   } catch (e) { /* doosra route neeche */ }
+  // Google News Cloudflare ke server IP ko automated-query keh kar
+  // rok deta hai (2026-12-23: API me sirf 6 shreni aayi). Unhi
+  // shreni ke liye Bing News RSS doosra official route hai —
+  // headline, asal srot ka naam, tariq aur official link hi.
+  if (url.includes("news.google.com")) {
+    try {
+      const q = new URL(url).searchParams.get("q") || cat;
+      const res = await fetch(
+        "https://www.bing.com/news/search?q=" + encodeURIComponent(q) + "&format=rss",
+        {
+          headers: {
+            "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36 DhiTekhne",
+            accept: "application/rss+xml, application/xml, text/xml, */*",
+          },
+          signal: AbortSignal.timeout(12000),
+        });
+      if (res.ok) {
+        const xml = await res.text();
+        const out = [];
+        for (const b of String(xml || "").split(/<item[\s>]/).slice(1, 16)) {
+          const title = decodeEntities((b.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "");
+          let link = decodeEntities((b.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "");
+          const date = decodeEntities((b.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "").slice(0, 25);
+          const srcName = decodeEntities((b.match(/<News:Source>([\s\S]*?)<\/News:Source>/) || [])[1] || "");
+          try {
+            const dest = new URL(link).searchParams.get("url");
+            if (dest && dest.startsWith("http")) link = dest;
+          } catch (e) { /* Bing link hi rahega */ }
+          if (title && link.startsWith("http")) {
+            out.push({ cat, source: srcName || ("Bing News " + cat), title, url: link, date });
+          }
+        }
+        if (out.length) return out;
+      }
+    } catch (e) { /* rss2json route neeche */ }
+  }
   try {
     const res = await fetch(
       "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(url),

@@ -131,6 +131,30 @@ async function fetchFeed(cat, source, url) {
       console.warn("feed empty", source, "attempt", i + 1);
     } catch (e) { console.warn("feed attempt failed", source, i + 1, String(e)); }
   }
+  // Google News build runner ko bhi kabhi rok deta hai; un shreni
+  // ke liye Bing News RSS doosra route (headline/srot/tariq/link hi).
+  if (url.includes("news.google.com")) {
+    try {
+      const q = new URL(url).searchParams.get("q") || cat;
+      const xml = await fetchText(
+        "https://www.bing.com/news/search?q=" + encodeURIComponent(q) + "&format=rss", 20000);
+      const out = [];
+      for (const b of String(xml || "").split(/<item[\s>]/).slice(1, 16)) {
+        const title = decodeEntities((b.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "");
+        let link = decodeEntities((b.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "");
+        const date = decodeEntities((b.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "").slice(0, 25);
+        const srcName = decodeEntities((b.match(/<News:Source>([\s\S]*?)<\/News:Source>/) || [])[1] || "");
+        try {
+          const dest = new URL(link).searchParams.get("url");
+          if (dest && dest.startsWith("http")) link = dest;
+        } catch { /* Bing link hi rahega */ }
+        if (title && link.startsWith("http")) {
+          out.push({ cat, source: srcName || ("Bing News " + cat), title, url: link, date });
+        }
+      }
+      if (out.length) return out;
+    } catch (e) { console.warn("bing route failed", source, String(e)); }
+  }
   console.warn("feed gave up", source);
   return [];
 }
