@@ -794,7 +794,7 @@ object RefreshmentCatalog {
         PlaylistCategory(
             id = "dhitekhne-instrumental",
             title = "DhiTekhne Instrumental — Roshni Ka Raasta",
-            description = "Hamara apna original instrumental — bansuri, piano aur ghanti ki pyari dhun, mann halka aur explore karne ka mann kare. Yahi app/website me bajega, koi download nahi.",
+            description = "Hamara apna original instrumental — bansuri, piano aur ghanti ki pyari dhun, mann halka aur explore karne ka mann kare. Yahi app me bajega, koi download nahi.",
             youtubeSearchUrl = ""
         ),
         PlaylistCategory(
