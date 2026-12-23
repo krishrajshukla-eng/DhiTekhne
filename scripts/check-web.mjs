@@ -21,6 +21,12 @@ check("chatkaara greeting 1 ghanta", js.includes("lage raho malik, achha karoge"
 check("chatkaara greeting 2 ghanta", js.includes("aaj to mood me hi ho, dhoom macha doge"));
 check("chatkaara greeting hindi", js.includes("लगे रहो मालिक, अच्छा करोगे") && js.includes("धूम मचा दोगे"));
 check("app.js me </script nahi (prerender inline surakshit)", !js.includes("</script"));
+// Prerender app.js/news ko function replacer se inline kare: string
+// replacement "$$" ko "$" bana deta hai, jis se "$" helper "$$" se badal
+// kar poori script ruk jati thi aur GitHub Pages deploy fail hota tha.
+const prerender = fs.readFileSync(path.resolve("scripts/prerender.mjs"), "utf8");
+check("prerender function replacer use karta hai ($$ suraksha)",
+  prerender.includes("() => \"<script>") && prerender.includes("() => '<script type=\"application/json\""));
 check("canonical primary domain pages.dev", html.includes('<link rel="canonical" href="https://dhitekhne.pages.dev/" />'));
 check("CSP maujood", html.includes("Content-Security-Policy"));
 check("referrer policy maujood", html.includes('name="referrer"'));
