@@ -143,8 +143,12 @@ async function buildNews() {
     if (!byCat.has(it.cat)) byCat.set(it.cat, []);
     byCat.get(it.cat).push(it);
   }
-  for (const list of byCat.values()) {
+  for (const [cat, list] of byCat) {
     list.sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
+    // Bahut purani evergreen khabar (khaas kar Bing route) hatao;
+    // shreni khaali na ho isliye sabse taaza 3 hamesha rakho.
+    const cutoff = Date.now() - 180 * 24 * 60 * 60 * 1000;
+    byCat.set(cat, list.filter((it, i) => i < 3 || (Date.parse(it.date) || 0) >= cutoff));
   }
   const out = [];
   let added = true;
