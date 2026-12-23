@@ -1,8 +1,8 @@
 # DhiTekhne Privacy Policy
 
-Last updated: 2026-12-21
+Last updated: 2026-12-23
 
-DhiTekhne is a free, open-source learning app and web workspace. This page
+DhiTekhne is a learning app and web workspace whose core learning is free; its code is under the DhiTekhne Proprietary License. This page
 explains, in plain language, what data is stored, why, and how you can delete
 it. It describes the product as it actually behaves today; if behaviour
 changes, this page changes with it.

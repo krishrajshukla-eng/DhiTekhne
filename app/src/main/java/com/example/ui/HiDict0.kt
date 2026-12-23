@@ -45,7 +45,7 @@ internal object HiDict0 {
         "1. Predict & Measure MSE Loss" to "1. पूर्वानुमान और MSE हानि मापिए",
         "1. SaaS LTV / CAC Health Ratio" to "1. SaaS LTV / CAC स्वास्थ्य अनुपात",
         "1. Team banao" to "1. टीम बनाइए",
-        "100% Offline Quiz Mode" to "100% ऑफ़लाइन क्विज़ मोड",
+        "Offline Quiz Mode" to "ऑफ़लाइन क्विज़ मोड",
         "2 minute ki kahani: dikkat, hal, live demo, aage ka plan. Backup video rakho, internet na ho to bhi demo chale. Slide kam, demo zyada." to "2 मिनट की कहानी: कठिनाई, हल, लाइव डेमो, आगे की योजना। बैकअप वीडियो रखिए, इंटरनेट न हो तो भी डेमो चले। स्लाइड कम, डेमो ज़्यादा।",
         "2 select lines choose among 2^2 = 4 inputs." to "2 चयन पंक्तियाँ 2^2 = 4 इनपुट में से चुनती हैं।",
         "2. Bot Protection & Zero-Trust Identity Layer" to "2. बॉट सुरक्षा और ज़ीरो-ट्रस्ट पहचान परत",
@@ -78,7 +78,8 @@ internal object HiDict0 {
         "5-Min Recap: Trace where leakage happens if StandardScaler().fit_transform(X) is called before train_test_split." to "5-मिनट दोहराव: खोजिए रिसाव कहाँ होता है यदि StandardScaler().fit_transform(X) train_test_split से पहले बुलाया जाए।",
         "5-min busy-day shortcut idea" to "व्यस्त दिन के लिए 5-मिनट का छोटा विचार",
         "5. Presentation aur demo" to "5. प्रस्तुति और डेमो",
-        "5000+ Scale" to "5000+ पैमाना",
+        
+        "Study catalog inside the app" to "पढ़ाई की सूची ऐप के अंदर है",
         "6. Aam galtiyaan" to "6. आम गलतियाँ",
         "66.7% utilization leaves safe headroom for traffic bursts." to "66.7% उपयोग ट्रैफ़िक विस्फोट के लिए सुरक्षित अतिरिक्त स्थान छोड़ता है।",
         "7-Day Rolling Revenue Average (SQL)" to "7-दिन चलता राजस्व औसत (SQL)",

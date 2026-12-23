@@ -14,7 +14,7 @@ class SpecialGreetingsTest {
         assertTrue(SpecialGreetings.message(60, "hindi", "Krish", 10)
             .contains("लगे रहो मालिक, अच्छा करोगे"))
         assertTrue(SpecialGreetings.message(75, "english", "Krish", 10)
-            .contains("keep going, boss, you will do great"))
+            .contains("keep going, you will do great"))
     }
 
     @Test

@@ -454,7 +454,7 @@ private fun LearnHeroCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     AccentPill(
-                        text = "OFFLINE READY",
+                        text = tr("Study catalog inside the app"),
                         accentColor = CyanPrimaryDark,
                         icon = Icons.Rounded.OfflinePin
                     )

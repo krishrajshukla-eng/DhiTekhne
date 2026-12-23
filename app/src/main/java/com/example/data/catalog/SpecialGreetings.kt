@@ -37,7 +37,7 @@ object SpecialGreetings {
                 else -> "☕ Nabbe minute ka focus, $who. Ek cup chai, aankhon ko aaram — agla aadha ghanta tumhara hai."
             }
             mins >= 60 -> when (lang) {
-                "english" -> "💪 One hour done, $who — keep going, boss, you will do great! Lage raho malik, achha karoge!"
+                "english" -> "💪 One hour done, $who — keep going, you will do great! Lage raho malik, achha karoge!"
                 "hindi" -> "💪 एक घंटा पूरा, $who — लगे रहो मालिक, अच्छा करोगे!"
                 else -> "💪 Ek ghanta poora, $who — lage raho malik, achha karoge!"
             }

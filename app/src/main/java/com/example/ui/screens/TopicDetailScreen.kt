@@ -281,7 +281,7 @@ fun TopicDetailScreen(
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = tr("100% Offline Quiz Mode"),
+                                    text = tr("Offline Quiz Mode"),
                                     style = MaterialTheme.typography.titleSmall,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
