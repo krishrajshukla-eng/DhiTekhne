@@ -4,6 +4,8 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
+- **Civil bhasha + photo ek baar + upcoming board (v2.0.21 / web 2.0.31)**: Civil Services & Recruitment ka poora text ab English mode me English aur भाषा mode me Hindi hai (pehle anuvaad hi nahi tha, har mode me Hinglish dikhta tha) — app aur web dono. Officer photo ab do baar nahi, sirf ek baar role ki paribhasha ke saath hai (formation wali dohari kataar hatayi). Neeche upcoming board laga hai — aane wali bhartiyon ki soochi, bina kisi tareekh ke daave ke, form/tareekh/fees sirf official notification se.
+
 - **News API Bing route (web 2.0.30)**: Google News Cloudflare server ko automated-query keh kar rok deta hai, isliye apni News API me sirf 6 shreni aayi. Ab Google News wali shreni ke liye Bing News RSS doosra route hai (headline, asal srot naam, tariq, official link hi) — API me bhi aur deploy ki embedded khabar me bhi.
 
 - **Apni News API (web 2.0.29)**: browser se muft proxy (rss2json/allorigins) ke sahare khabar laane par kabhi-kabhi 1-3 shreni khaali reh jaati thi, aur mirror site branch se serve hoti hai isliye wahan embedded khabar bhi nahi milti. Ab asal website (Cloudflare) par apni News API hai (`docs/_worker.js`, `/api/news`): server se seedha official feed, headline/srot/tariq/official link hi, 15 minute cache, koi secret nahi. Website pehle yahi API padhti hai (mirror bhi asal website ki API), adhoori/band ho to purana browser fetch sahara hai.
