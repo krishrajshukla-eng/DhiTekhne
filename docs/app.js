@@ -4225,7 +4225,7 @@
         ["Finance", "Economic Times Economy", "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms"],
         ["Finance", "BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"]
       ];
-      var liveNews = null, newsFetching = false;
+      var liveNews = null, newsFetching = false, fallbackNews = [];
       var NEWS_REQUIRED_CATS = NEWS_CATS.filter(function (c) { return c !== "Sab"; });
       function newsCatsComplete(items) {
         var have = {};
@@ -4254,12 +4254,13 @@
         var embedded = [];
         var el = document.getElementById("news-data");
         if (el) { try { embedded = JSON.parse(el.textContent || "[]"); } catch (e) { embedded = []; } }
-        if (!liveNews || !liveNews.length) return embedded;
-        // Merge live headlines into the build-time set instead of replacing
-        // it: a slow/blocked feed proxy must never empty a category that
-        // already had headlines from the last deploy.
+        /* Asal website (Cloudflare) par embedded khabar nahi aati;
+           wahan apni hi mirror site ki embedded khabar sahara hai
+           (fallbackNews), taaki live proxy rukne par koi shreni
+           khaali na dikhe. Tariq card par sachhi dikhti hai. */
+        var base = embedded.concat(fallbackNews);
         var seen = {}, merged = [];
-        liveNews.concat(embedded).forEach(function (n) {
+        (liveNews && liveNews.length ? liveNews.concat(base) : base).forEach(function (n) {
           if (n && n.title && !seen[n.title]) { seen[n.title] = 1; merged.push(n); }
         });
         // Cap round-robin across categories so fresh high-volume feeds
@@ -4283,8 +4284,51 @@
         } catch (e) {}
         return out;
       }
+      /* Apni hi mirror site (GitHub Pages) ki embedded khabar sahara
+         ke roop me lao — wahan prerender har deploy par saari 15
+         shreni bhar kar deta hai. Asal website par embedded khaali
+         hota hai aur live proxy (rss2json rate-limit) kabhi-kabhi
+         1-2 shreni khaali chhod deta tha (2026-12-23: Govt Jobs/
+         Banking). Mirror par khud embedded hai, wahan ye nahi chalega. */
+      function fetchMirrorFallback() {
+        var el = document.getElementById("news-data");
+        var embedded = [];
+        if (el) { try { embedded = JSON.parse(el.textContent || "[]"); } catch (e) { embedded = []; } }
+        if (embedded.length || fallbackNews.length) return;
+        var ctrl = ("AbortController" in window) ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+        fetch("https://krishrajshukla-eng.github.io/DhiTekhne/", ctrl ? { signal: ctrl.signal } : {})
+          .then(function (r) { if (timer) clearTimeout(timer); return r.ok ? r.text() : ""; })
+          .then(function (html) {
+            if (!html) return;
+            var doc = new DOMParser().parseFromString(html, "text/html");
+            var node = doc.getElementById("news-data");
+            if (!node) return;
+            var items = JSON.parse(node.textContent || "[]");
+            if (items && items.length) { fallbackNews = items; renderNews(); }
+          })
+          .catch(function () { if (timer) clearTimeout(timer); });
+      }
+      /* rss2json par ek samay me sirf ek maang, beech me 1.2 second
+         antar — chahe feed koi bhi ho. Parallel maangein muft
+         rate-limit tod kar shreni khaali chhod deti thi. */
+      var rss2jsonChain = Promise.resolve();
+      function fetchRss2jsonQueued(url) {
+        var run = rss2jsonChain.then(function () {
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+          return fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(
+            function (r) { if (timer) clearTimeout(timer); return r; },
+            function (e) { if (timer) clearTimeout(timer); throw e; });
+        });
+        rss2jsonChain = run.then(
+          function () { return new Promise(function (r) { setTimeout(r, 1200); }); },
+          function () { return new Promise(function (r) { setTimeout(r, 1200); }); });
+        return run;
+      }
       function fetchLiveNews() {
         if (newsFetching) return;
+        fetchMirrorFallback();
         try {
           var cached = JSON.parse(sessionStorage.getItem("df-news") || "null");
           /* Adhoora cache kabhi istemal nahi: Trading/Business gayab
@@ -4319,8 +4363,14 @@
           }
           function attemptOnce(i) {
             var ctrl = ("AbortController" in window) ? new AbortController() : null;
-            var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
-            return fetch(urls[i], ctrl ? { signal: ctrl.signal } : {}).then(function (r) {
+            /* allorigins band ho to 20 second atka rehta tha; use 8
+               second me chhod kar agla route try karo. */
+            var waitMs = urls[i].indexOf("allorigins") >= 0 ? 8000 : 20000;
+            var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, waitMs) : null;
+            var request = urls[i].indexOf("rss2json") >= 0
+              ? fetchRss2jsonQueued(urls[i])
+              : fetch(urls[i], ctrl ? { signal: ctrl.signal } : {});
+            return request.then(function (r) {
               if (timer) clearTimeout(timer);
               return r.ok ? r.text() : "";
             }).then(function (body) {
