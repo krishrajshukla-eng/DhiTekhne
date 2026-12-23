@@ -44,13 +44,14 @@ check("welcome theme selector hai", html.includes('id="welcome-theme-select"'));
 check("DT slogan hai", html.includes("DT — Buddhi aur kaushal, apna raasta khud banao."));
 check("account banner me logo hai", html.includes('class="prof-cover-banner"><img src="logo.svg"'));
 check("Wanda open-source galat daava nahi", !js.includes("open-source workspace") && !js.includes("open-source platform") && !js.includes("open-source मंच") && !js.includes("free open-source learning site") && !js.includes("open-source web edition") && js.includes("kya( kya)? kar sakti")); check("boss shabd nahi, APK size taaza", !html.includes(", boss.") && !js.includes("keep going, boss") && html.includes("lagbhag 11 MB") && !js.includes("about 6 MB"));
-check("web build 2.0.37", html.includes("Web build 2.0.37"));
+check("web build 2.0.38", html.includes("Web build 2.0.38"));
 check("civil lock coming soon hai, content band hai", html.includes('id="upsc-coming-soon"') && html.includes("Coming Soon — jald aa raha hai") && !html.includes("upsc-upcoming-board") && !html.includes("data-upsc-officer="));
 check("apne gaane website par nahi, sirf app feature", !html.includes("excitement-song-card") && !js.includes("dhitekhne-instrumental") && !js.includes("playDtSong") && !js.includes("EXCITEMENT_LYRICS") && !js.includes("initExcitementSong") && js.includes("playlist-grid") && js.includes("YouTube search"));
 const loginHtml = fs.readFileSync(path.join(docs, "login.html"), "utf8");
 check("login branches AIML AIFS", (loginHtml.match(/AIML/g) || []).length >= 2 && (loginHtml.match(/>AIFS</g) || []).length >= 2);
 check("login core save profileComplete par nahi rukta", !loginHtml.includes("guardianConsent: merged.guardianConsent, profileComplete: true"));
 check("login pakka username effective hai", loginHtml.includes("claimedUsername") && loginHtml.includes("effectiveUsername"));
+check("login save par user atke nahi, repair hai", loginHtml.includes("const repair = {}") && loginHtml.includes("df-profile") && !loginHtml.includes("Save nahi ho paya"));
 check("premium notes 199 engineering 499 banking", html.includes('id="premium-notes"') && html.includes("Banking Notes — Pro ₹499") && js.includes("FIELD_NOTES_SAMPLE"));
 check("news trending SSC UPSC banking categories", js.includes('"SSC"') && js.includes('"UPSC"') && js.includes('"Banking"') && js.includes('"Income Tax"'));
 // Prerender ki embedded khabar me bhi saari nayi shreni hon, warna live
@@ -64,7 +65,7 @@ check("live news rss2json sirf Google News pehle, khaali shreni dobara",
   && js.includes("googleQueue") && js.includes("retryMissingNews")
   && js.includes("fetchApiNews") && js.includes("fetchRss2jsonQueued")
   && fs.readFileSync(path.join(docs, "_worker.js"), "utf8").includes("/api/news"));
-check("civil services recruitment lock section hai", html.includes("Civil Services & Recruitment") && html.includes("upsc-coming-soon"));
+check("civil services recruitment lock section hai", html.includes("Civil Services &amp; Recruitment") && html.includes("upsc-coming-soon"));
 check("news channel legal name badge hai", js.includes("newsSourceBadge") && css.includes(".news-source-badge"));
 check("welcome Explore ka suraksha jaal hai", html.includes('getElementById("welcome-explore")'));
 check("welcome Kalam photo bundle hai (andar, bahar link nahi)", html.includes('<script src="kalam-photo.js"></script>') && js.includes("window.DT_LEGEND_PHOTOS") && (fs.readFileSync(path.join(docs, "legends-photos.js"), "utf8").match(/data:image\/jpeg;base64,/g) || []).length >= 24 && fs.readFileSync(path.join(docs, "kalam-photo.js"), "utf8").includes("data:image/jpeg;base64,"));

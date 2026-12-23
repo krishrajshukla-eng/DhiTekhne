@@ -34,8 +34,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.lazy.items
@@ -119,109 +117,82 @@ fun WellnessMotivationScreen(
         RefreshmentCatalog.legendOfTheDay(Calendar.getInstance().get(Calendar.DAY_OF_YEAR))
     }
 
-    val pagerState = rememberPagerState(initialPage = 0, pageCount = { 3 })
-    val scope = rememberCoroutineScope()
-    LaunchedEffect(pagerState.currentPage) { activeTab = pagerState.currentPage }
-
-    Column(modifier = modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Text(text = tr("Refreshment"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Text(
-                text = tr("Thak gaye ho? Saans lo, legend se seekho. Ungli se slide karo ya upar ke tab dabao."),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            // Professional hero: upar hi Legends ki asal photo + saaf maksad.
-            Surface(
-                shape = RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.primaryContainer,
-                modifier = Modifier.fillMaxWidth().testTag("refreshment_hero")
-            ) {
-                Row(
-                    modifier = Modifier.padding(14.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically
+    // Poora page ek hi scroll (AI Helper jaisa): header, hero aur
+    // tab bhi scroll ke saath upar jate hain — kuch fixed nahi atakta.
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(text = tr("Refreshment"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    modifier = Modifier.fillMaxWidth().testTag("refreshment_hero")
                 ) {
-                    Row(horizontalArrangement = Arrangement.spacedBy((-14).dp)) {
-                        listOf("kalam", "ramanujan", "aryabhata", "marie_curie").forEach { id ->
-                            RefreshmentCatalog.legends.firstOrNull { it.id == id }?.let { legend ->
-                                LegendPhoto(legend = legend, sizeDp = 52)
-                            }
-                        }
-                    }
-                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = tr("Padhai ke beech professional reset"),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = tr("51 Legends ki seekh, Mind Chill aur playlist — 2 minute ruko, phir taaza mann se wapas padho."),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-            Spacer(Modifier.height(10.dp))
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                SegmentedButton(selected = activeTab == 0, onClick = { scope.launch { pagerState.animateScrollToPage(0) } }, shape = SegmentedButtonDefaults.itemShape(0, 3), modifier = Modifier.weight(1f).testTag("refreshment_tab_legends")) { Text(tr("Legends"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
-                SegmentedButton(selected = activeTab == 1, onClick = { scope.launch { pagerState.animateScrollToPage(1) } }, shape = SegmentedButtonDefaults.itemShape(1, 3), modifier = Modifier.weight(1f).testTag("refreshment_tab_mind_chill")) { Text(tr("Mind Chill"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
-                SegmentedButton(selected = activeTab == 2, onClick = { scope.launch { pagerState.animateScrollToPage(2) } }, shape = SegmentedButtonDefaults.itemShape(2, 3), modifier = Modifier.weight(1f).testTag("refreshment_tab_playlist")) { Text(tr("Playlist"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
-            }
-            Spacer(Modifier.height(8.dp))
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-                repeat(3) { i ->
-                    Box(
-                        modifier = Modifier
-                            .padding(horizontal = 4.dp)
-                            .size(if (i == activeTab) 10.dp else 8.dp)
-                            .background(
-                                color = if (i == activeTab) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-                                shape = CircleShape
-                            )
-                    )
-                }
-            }
-        }
-
-        HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                when (page) {
-                    0 -> {
-                        item { SectionHeader(title = "Aaj ke Legend", subtitle = "Roz ek naya legend, card par tap karke seekh kholo") }
-                        item { LegendFlipCard(legend = todayLegend, isToday = true) }
-                        item { SectionHeader(title = "Sab Legends", subtitle = "Har card me ek seekh aur aaj ka ek chhota action") }
-                        item {
-                            Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                RefreshmentCatalog.categories.forEach { category ->
-                                    FilterChip(selected = selectedCategory == category, onClick = { selectedCategory = category }, label = { Text(tr(category)) }, modifier = Modifier.testTag("legend_category_$category"))
+                    Row(
+                        modifier = Modifier.padding(14.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(horizontalArrangement = Arrangement.spacedBy((-14).dp)) {
+                            listOf("kalam", "ramanujan", "aryabhata", "marie_curie").forEach { id ->
+                                RefreshmentCatalog.legends.firstOrNull { it.id == id }?.let { legend ->
+                                    LegendPhoto(legend = legend, sizeDp = 52)
                                 }
                             }
                         }
-                        items(RefreshmentCatalog.legendsInCategory(selectedCategory), key = { it.id }) { legend ->
-                            LegendFlipCard(legend = legend, isToday = legend.id == todayLegend.id)
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                text = tr("Padhai ke beech professional reset"),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = tr("51 Legends ki seekh, Mind Chill aur playlist — 2 minute ruko, phir taaza mann se wapas padho."),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     }
-                    1 -> {
-                        item { BreathingCard() }
-                        item { EyeRuleCard() }
-                        item { StretchCard() }
-                    }
-                    else -> {
-                        item { SectionHeader(title = "Legend Playlist", subtitle = "Pehle hamara apna gaana, phir YouTube par official channel ke gaane — app me kuch download nahi hota") }
-                        item { ExcitementSongCard() }
-                        items(RefreshmentCatalog.playlist, key = { it.id }) { category ->
-                            PlaylistCard(category = category, onOpen = { openUrl(category.youtubeSearchUrl) })
+                }
+                Spacer(Modifier.height(4.dp))
+                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                    SegmentedButton(selected = activeTab == 0, onClick = { activeTab = 0 }, shape = SegmentedButtonDefaults.itemShape(0, 3), modifier = Modifier.weight(1f).testTag("refreshment_tab_legends")) { Text(tr("Legends"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
+                    SegmentedButton(selected = activeTab == 1, onClick = { activeTab = 1 }, shape = SegmentedButtonDefaults.itemShape(1, 3), modifier = Modifier.weight(1f).testTag("refreshment_tab_mind_chill")) { Text(tr("Mind Chill"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
+                    SegmentedButton(selected = activeTab == 2, onClick = { activeTab = 2 }, shape = SegmentedButtonDefaults.itemShape(2, 3), modifier = Modifier.weight(1f).testTag("refreshment_tab_playlist")) { Text(tr("Playlist"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
+                }
+            }
+        }
+        when (activeTab) {
+            0 -> {
+                item { SectionHeader(title = "Aaj ke Legend", subtitle = "Roz ek naya legend, card par tap karke seekh kholo") }
+                item { LegendFlipCard(legend = todayLegend, isToday = true) }
+                item { SectionHeader(title = "Sab Legends", subtitle = "Har card me ek seekh aur aaj ka ek chhota action") }
+                item {
+                    Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        RefreshmentCatalog.categories.forEach { category ->
+                            FilterChip(selected = selectedCategory == category, onClick = { selectedCategory = category }, label = { Text(tr(category)) }, modifier = Modifier.testTag("legend_category_$category"))
                         }
                     }
+                }
+                items(RefreshmentCatalog.legendsInCategory(selectedCategory), key = { it.id }) { legend ->
+                    LegendFlipCard(legend = legend, isToday = legend.id == todayLegend.id)
+                }
+            }
+            1 -> {
+                item { BreathingCard() }
+                item { EyeRuleCard() }
+                item { StretchCard() }
+            }
+            else -> {
+                item { SectionHeader(title = "Legend Playlist", subtitle = "Pehle hamara apna gaana, phir YouTube par official channel ke gaane — app me kuch download nahi hota") }
+                item { ExcitementSongCard() }
+                        item { MotivationSongCard() }
+                items(RefreshmentCatalog.playlist, key = { it.id }) { category ->
+                    PlaylistCard(category = category, onOpen = { openUrl(category.youtubeSearchUrl) })
                 }
             }
         }
@@ -733,6 +704,157 @@ private fun ExcitementSongCard() {
             if (showLyrics) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     EXCITEMENT_LYRICS.forEach { line ->
+                        Text(line, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+/** DhiTekhne Motivation Song — poora original bol + dhun (2026-12-23).
+ *  Koi copyrighted gaana/sample nahi, isliye YouTube par upload
+ *  karne par bhi copyright claim ka khatra nahi (asal recording
+ *  file alag se di gayi hai). Awaaz phone ki Hindi TTS + app beat. */
+private val MOTIVATION_LYRICS = listOf(
+        "उठो साथी, सुबह तुम्हारी है,",
+        "मंज़िल अब भी पास तुम्हारी है।",
+        "गिरकर उठना ही तो जीत है,",
+        "हार मानना कब रीत है?",
+        "रोज़ एक कदम, रोज़ सुधार,",
+        "मेहनत से खुलता हर द्वार।",
+        "किताब खोलो, कलम उठाओ,",
+        "अपने सपनों को सच बनाओ।",
+        "धी बुद्धि है, टेक्ने कौशल,",
+        "रास्ता अपना, हौसला अटल।",
+        "धीटेख्ने साथ चलेगा,",
+        "अंधेरों में दीप जलेगा।",
+        "चलते रहो, रुकना नहीं,",
+        "मंज़िल से पहले झुकना नहीं!"
+)
+
+@Composable
+private fun MotivationSongCard() {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var playing by remember { mutableStateOf(false) }
+    var showLyrics by remember { mutableStateOf(false) }
+    var tts by remember { mutableStateOf<TextToSpeech?>(null) }
+    var beatJob by remember { mutableStateOf<Job?>(null) }
+    fun stopSong() {
+        tts?.stop()
+        beatJob?.cancel()
+        beatJob = null
+        playing = false
+    }
+    DisposableEffect(Unit) {
+        onDispose {
+            tts?.stop()
+            tts?.shutdown()
+            tts = null
+            beatJob?.cancel()
+        }
+    }
+    Surface(
+        modifier = Modifier.fillMaxWidth().testTag("motivation_song_card"),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, TrackDeAccent.copy(alpha = 0.55f))
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Box(
+                modifier = Modifier.fillMaxWidth().height(110.dp)
+                    .background(
+                        Brush.linearGradient(listOf(Color(0xFF1D4ED8), Color(0xFF0EA5E9), Color(0xFFF97316))),
+                        RoundedCornerShape(14.dp)
+                    )
+                    .testTag("motivation_song_cover"),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("🔥", style = MaterialTheme.typography.displaySmall)
+                    Text(
+                        tr("DhiTekhne Motivation Song"),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+            }
+            AccentPill(text = tr("Apna original gaana"), accentColor = TrackDeAccent, icon = Icons.Rounded.MusicNote)
+            Text(
+                tr("Poora original motivation gaana — bol aur dhun hamare apne hain, koi copyrighted gaana/sample nahi. YouTube par upload karne ke liye bhi surakshit hai."),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Button(
+                onClick = {
+                    if (playing) {
+                        stopSong()
+                    } else {
+                        playing = true
+                        beatJob = scope.launch { playExcitementBeat() }
+                        val speakAll: (TextToSpeech) -> Unit = { engine ->
+                            engine.setAudioAttributes(
+                                AudioAttributes.Builder()
+                                    .setUsage(AudioAttributes.USAGE_GAME)
+                                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                                    .build()
+                            )
+                            engine.language = Locale("hi", "IN")
+                            engine.setPitch(1.05f)
+                            engine.setSpeechRate(0.9f)
+                            engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                                override fun onStart(utteranceId: String?) {}
+                                override fun onDone(utteranceId: String?) {
+                                    if (utteranceId == "motivation-last") {
+                                        Handler(Looper.getMainLooper()).post { stopSong() }
+                                    }
+                                }
+                                @Deprecated("Deprecated in Java")
+                                override fun onError(utteranceId: String?) {}
+                            })
+                            MOTIVATION_LYRICS.forEachIndexed { index, line ->
+                                val mode = if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
+                                val id = if (index == MOTIVATION_LYRICS.lastIndex) "motivation-last" else "motivation-$index"
+                                engine.speak(line, mode, null, id)
+                            }
+                        }
+                        val existing = tts
+                        if (existing != null) {
+                            speakAll(existing)
+                        } else {
+                            tts = TextToSpeech(context) { status ->
+                                if (status == TextToSpeech.SUCCESS) {
+                                    tts?.let(speakAll)
+                                }
+                            }
+                        }
+                    }
+                },
+                modifier = Modifier.fillMaxWidth().testTag("motivation_song_toggle")
+            ) {
+                Icon(
+                    imageVector = if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(tr(if (playing) "⏹ Gaana roko" else "▶ Gaana chalao"))
+            }
+            OutlinedButton(
+                onClick = { showLyrics = !showLyrics },
+                modifier = Modifier.fillMaxWidth().testTag("motivation_lyrics_toggle")
+            ) {
+                Text(tr(if (showLyrics) "Bol band karo" else "Bol (lyrics) dekho"))
+            }
+            if (showLyrics) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    MOTIVATION_LYRICS.forEach { line ->
                         Text(line, style = MaterialTheme.typography.bodyMedium)
                     }
                 }

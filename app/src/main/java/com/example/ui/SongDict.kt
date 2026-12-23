@@ -12,7 +12,9 @@ internal object SongDict {
         "▶ Gaana chalao" to "▶ Play the song",
         "⏹ Gaana roko" to "⏹ Stop the song",
         "Bol (lyrics) dekho" to "Show the lyrics",
-        "Bol band karo" to "Hide the lyrics"
+        "Bol band karo" to "Hide the lyrics",
+        "DhiTekhne Motivation Song" to "DhiTekhne Motivation Song",
+        "Poora original motivation gaana — bol aur dhun hamare apne hain, koi copyrighted gaana/sample nahi. YouTube par upload karne ke liye bhi surakshit hai." to "A fully original motivation song — the lyrics and tune are our own, with no copyrighted song or sample. It is safe to upload on YouTube too."
     )
     val hindi: Map<String, String> = mapOf(
         "DhiTekhne Excitement Poetry Song" to "DhiTekhne Excitement Poetry Song",
@@ -22,6 +24,8 @@ internal object SongDict {
         "▶ Gaana chalao" to "▶ गाना चलाइए",
         "⏹ Gaana roko" to "⏹ गाना रोकिए",
         "Bol (lyrics) dekho" to "बोल (lyrics) देखिए",
-        "Bol band karo" to "बोल बंद कीजिए"
+        "Bol band karo" to "बोल बंद कीजिए",
+        "DhiTekhne Motivation Song" to "DhiTekhne Motivation Song",
+        "Poora original motivation gaana — bol aur dhun hamare apne hain, koi copyrighted gaana/sample nahi. YouTube par upload karne ke liye bhi surakshit hai." to "पूरी तरह मूल प्रेरणा गाना — बोल और धुन हमारे अपने हैं, कोई copyrighted गाना/sample नहीं। YouTube पर upload करने के लिए भी सुरक्षित है।"
     )
 }
