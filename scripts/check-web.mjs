@@ -60,7 +60,8 @@ check("prerender news saari shreni rakhta hai",
   ["Trending", "SSC", "UPSC", "Interview", "DSA", "Govt Jobs", "Income Tax", "HR", "Banking"]
     .every((c) => prerender.includes('["' + c + '", "Google News')));
 check("live news rss2json sirf Google News pehle, khaali shreni dobara",
-  js.includes('f[2].indexOf("news.google.com") >= 0') && js.includes("runFeeds(missing)"));
+  js.includes('f[2].indexOf("news.google.com") >= 0') && js.includes("runFeeds(missing)")
+  && js.includes("googleQueue") && js.includes("retryMissingNews"));
 check("civil services recruitment official sources", html.includes("Civil Services & Recruitment") && html.includes("https://upsc.gov.in") && html.includes("https://www.ibps.in"));
 check("news channel legal name badge hai", js.includes("newsSourceBadge") && css.includes(".news-source-badge"));
 check("welcome Explore ka suraksha jaal hai", html.includes('getElementById("welcome-explore")'));
