@@ -4,7 +4,14 @@ import com.example.ui.tr
 import com.example.ui.trf
 
 import android.content.Intent
+import android.media.AudioFormat
+import android.media.AudioManager
+import android.media.AudioTrack
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
@@ -54,6 +61,7 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -81,7 +89,14 @@ import com.example.ui.theme.TrackDaAccent
 import com.example.ui.theme.TrackDeAccent
 import com.example.ui.theme.TrackDsAccent
 import java.util.Calendar
+import java.util.Locale
+import kotlin.math.PI
+import kotlin.math.sin
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
 
 /**
  * Refreshment section: padhai ke beech saans lene ki jagah.
@@ -201,7 +216,8 @@ fun WellnessMotivationScreen(
                         item { StretchCard() }
                     }
                     else -> {
-                        item { SectionHeader(title = "Legend Playlist", subtitle = "Gaane YouTube par official channel se khulenge, app me kuch download nahi hota") }
+                        item { SectionHeader(title = "Legend Playlist", subtitle = "Pehle hamara apna gaana, phir YouTube par official channel ke gaane — app me kuch download nahi hota") }
+                        item { ExcitementSongCard() }
                         items(RefreshmentCatalog.playlist, key = { it.id }) { category ->
                             PlaylistCard(category = category, onOpen = { openUrl(category.youtubeSearchUrl) })
                         }
@@ -538,6 +554,198 @@ private fun PlaylistCard(category: PlaylistCategory, onOpen: () -> Unit) {
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(tr("YouTube par suno (bahar khulega)"))
             }
+        }
+    }
+}
+
+/** DhiTekhne ka apna original excitement poetry song (2026-12-23).
+ *  Bol original Hindi kavita hain; awaaz phone ki apni Hindi TTS se
+ *  lay me aati hai aur halki beat app ke andar AudioTrack synth se
+ *  bajti hai — koi copyrighted gaana/sample nahi, kuch download nahi. */
+private val EXCITEMENT_LYRICS = listOf(
+        "रुको! सुनो! ये कैसी रोशनी आई है!",
+        "धीटेख्ने ने नई सुबह जगाई है!",
+        "बुद्धि है धी, कौशल है टेख्ने,",
+        "अपना रास्ता खुद बनाना सिखाई है!",
+        "सीखो यहाँ, अभ्यास करो,",
+        "करियर की ऊँची उड़ान भरो!",
+        "गेट हो, कोडिंग हो, डेटा की दुनिया,",
+        "हर सवाल का जवाब यहाँ खोजो!",
+        "वांडा साथ है, दोस्त की तरह,",
+        "ए आई के औज़ार, एक ही जगह!",
+        "खबरें ताज़ा, हैकाथॉन का जोश,",
+        "सिविल सेवा, बैंकिंग, सबका होश!",
+        "रोज़ थोड़ा बेहतर, यही काइज़ेन है,",
+        "रिफ्रेशमेंट में मुस्कान का मौसम है!",
+        "रील्स में ज्ञान, दिल में उमंग,",
+        "धीटेख्ने के साथ, हर दिन नया रंग!",
+        "आओ, खोलो, एक्सप्लोर करो!",
+        "सपनों को सच में बदल कर दिखाओ!",
+        "धीटेख्ने! धीटेख्ने!",
+        "बुद्धि और कौशल, अपना रास्ता बनाओ!"
+)
+
+@Composable
+private fun ExcitementSongCard() {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var playing by remember { mutableStateOf(false) }
+    var showLyrics by remember { mutableStateOf(false) }
+    var tts by remember { mutableStateOf<TextToSpeech?>(null) }
+    var beatJob by remember { mutableStateOf<Job?>(null) }
+
+    fun stopSong() {
+        tts?.stop()
+        beatJob?.cancel()
+        beatJob = null
+        playing = false
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            tts?.stop()
+            tts?.shutdown()
+            tts = null
+            beatJob?.cancel()
+        }
+    }
+
+    Surface(
+        modifier = Modifier.fillMaxWidth().testTag("excitement_song_card"),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, TrackDeAccent.copy(alpha = 0.55f))
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Box(
+                modifier = Modifier.fillMaxWidth().height(110.dp)
+                    .background(
+                        Brush.linearGradient(listOf(Color(0xFF7C2D12), Color(0xFFF97316), Color(0xFF16A34A))),
+                        RoundedCornerShape(14.dp)
+                    )
+                    .testTag("excitement_song_cover"),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("🎵", style = MaterialTheme.typography.displaySmall)
+                    Text(
+                        tr("DhiTekhne Excitement Poetry Song"),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+            }
+            AccentPill(text = tr("Apna original gaana"), accentColor = TrackDeAccent, icon = Icons.Rounded.MusicNote)
+            Text(
+                tr("Hamara apna original Hindi josh-geet — Play dabao, phone ki Hindi awaaz lay ke saath gaayegi aur halki beat app ke andar hi bajegi. Koi copyrighted gaana nahi, kuch download nahi hota."),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Button(
+                onClick = {
+                    if (playing) {
+                        stopSong()
+                    } else {
+                        playing = true
+                        beatJob = scope.launch { playExcitementBeat() }
+                        val speakAll: (TextToSpeech) -> Unit = { engine ->
+                            engine.language = Locale("hi", "IN")
+                            engine.setPitch(1.1f)
+                            engine.setSpeechRate(0.92f)
+                            engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                                override fun onStart(utteranceId: String?) {}
+                                override fun onDone(utteranceId: String?) {
+                                    if (utteranceId == "excitement-last") {
+                                        Handler(Looper.getMainLooper()).post { stopSong() }
+                                    }
+                                }
+                                @Deprecated("Deprecated in Java")
+                                override fun onError(utteranceId: String?) {}
+                            })
+                            EXCITEMENT_LYRICS.forEachIndexed { index, line ->
+                                val mode = if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
+                                val id = if (index == EXCITEMENT_LYRICS.lastIndex) "excitement-last" else "excitement-$index"
+                                engine.speak(line, mode, null, id)
+                            }
+                        }
+                        val existing = tts
+                        if (existing != null) {
+                            speakAll(existing)
+                        } else {
+                            tts = TextToSpeech(context) { status ->
+                                if (status == TextToSpeech.SUCCESS) {
+                                    tts?.let(speakAll)
+                                }
+                            }
+                        }
+                    }
+                },
+                modifier = Modifier.fillMaxWidth().testTag("excitement_song_toggle")
+            ) {
+                Icon(
+                    imageVector = if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(tr(if (playing) "⏹ Gaana roko" else "▶ Gaana chalao"))
+            }
+            OutlinedButton(
+                onClick = { showLyrics = !showLyrics },
+                modifier = Modifier.fillMaxWidth().testTag("excitement_lyrics_toggle")
+            ) {
+                Text(tr(if (showLyrics) "Bol band karo" else "Bol (lyrics) dekho"))
+            }
+            if (showLyrics) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    EXCITEMENT_LYRICS.forEach { line ->
+                        Text(line, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Halki original synth beat: ek bar ka buffer baar-baar, rokne par band. */
+private suspend fun playExcitementBeat() {
+    withContext(Dispatchers.IO) {
+        val sampleRate = 44100
+        val noteSeconds = 0.30
+        val samplesPerNote = (sampleRate * noteSeconds).toInt()
+        // Sa-Re-Ga-Pa jaisi original dhun, kisi gaane ki copy nahi.
+        val notes = listOf(261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 392.00)
+        val buffer = ShortArray(samplesPerNote * notes.size)
+        notes.forEachIndexed { index, freq ->
+            for (i in 0 until samplesPerNote) {
+                val t = i.toDouble() / sampleRate
+                val envelope = sin(PI * i / samplesPerNote)
+                val value = sin(2 * PI * freq * t) * envelope * 0.22 +
+                    sin(2 * PI * freq * 2 * t) * envelope * 0.06
+                buffer[index * samplesPerNote + i] = (value * Short.MAX_VALUE).toInt().toShort()
+            }
+        }
+        @Suppress("DEPRECATION")
+        val track = AudioTrack(
+            AudioManager.STREAM_MUSIC, sampleRate,
+            AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT,
+            buffer.size * 2, AudioTrack.MODE_STATIC
+        )
+        try {
+            while (isActive) {
+                track.stop()
+                track.reloadStaticData()
+                track.write(buffer, 0, buffer.size)
+                track.play()
+                delay((noteSeconds * notes.size * 1000).toLong())
+            }
+        } finally {
+            runCatching { track.stop() }
+            track.release()
         }
     }
 }

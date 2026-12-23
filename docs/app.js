@@ -1956,10 +1956,113 @@
         btn.textContent = "Start breathing";
         btn.setAttribute("aria-pressed", "false");
       }
+      /* DhiTekhne Excitement Poetry Song (2026-12-23): original Hindi bol,
+         browser ki Hindi awaaz (speechSynthesis) + halki WebAudio beat.
+         Koi copyrighted gaana/sample nahi, kuch download nahi hota. */
+      var EXCITEMENT_LYRICS = [
+          "रुको! सुनो! ये कैसी रोशनी आई है!",
+          "धीटेख्ने ने नई सुबह जगाई है!",
+          "बुद्धि है धी, कौशल है टेख्ने,",
+          "अपना रास्ता खुद बनाना सिखाई है!",
+          "सीखो यहाँ, अभ्यास करो,",
+          "करियर की ऊँची उड़ान भरो!",
+          "गेट हो, कोडिंग हो, डेटा की दुनिया,",
+          "हर सवाल का जवाब यहाँ खोजो!",
+          "वांडा साथ है, दोस्त की तरह,",
+          "ए आई के औज़ार, एक ही जगह!",
+          "खबरें ताज़ा, हैकाथॉन का जोश,",
+          "सिविल सेवा, बैंकिंग, सबका होश!",
+          "रोज़ थोड़ा बेहतर, यही काइज़ेन है,",
+          "रिफ्रेशमेंट में मुस्कान का मौसम है!",
+          "रील्स में ज्ञान, दिल में उमंग,",
+          "धीटेख्ने के साथ, हर दिन नया रंग!",
+          "आओ, खोलो, एक्सप्लोर करो!",
+          "सपनों को सच में बदल कर दिखाओ!",
+          "धीटेख्ने! धीटेख्ने!",
+          "बुद्धि और कौशल, अपना रास्ता बनाओ!"
+      ];
+      var excitementState = { playing: false, beatTimer: null, audioCtx: null };
+      function stopExcitementSong(msg) {
+        excitementState.playing = false;
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        if (excitementState.beatTimer) { clearInterval(excitementState.beatTimer); excitementState.beatTimer = null; }
+        if (excitementState.audioCtx) { excitementState.audioCtx.close().catch(function () {}); excitementState.audioCtx = null; }
+        var btn = $("#excitement-song-toggle");
+        if (btn) { btn.textContent = "▶ Gaana chalao"; btn.setAttribute("aria-pressed", "false"); }
+        var status = $("#excitement-song-status");
+        if (status) status.textContent = msg || "";
+      }
+      function playExcitementBeat() {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ctx = new AC();
+        excitementState.audioCtx = ctx;
+        var notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 392.0];
+        var step = 0;
+        var tick = function () {
+          if (!excitementState.playing) return;
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = notes[step % notes.length];
+          step += 1;
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 0.3);
+        };
+        tick();
+        excitementState.beatTimer = setInterval(tick, 300);
+      }
+      function initExcitementSong() {
+        var btn = $("#excitement-song-toggle");
+        var lyricsBtn = $("#excitement-lyrics-toggle");
+        var lyrics = $("#excitement-lyrics");
+        if (!btn) return;
+        if (lyricsBtn && lyrics) {
+          lyricsBtn.addEventListener("click", function () {
+            var open = lyrics.hidden;
+            lyrics.hidden = !open;
+            lyricsBtn.textContent = open ? "Bol band karo" : "Bol (lyrics) dekho";
+            lyricsBtn.setAttribute("aria-expanded", String(open));
+          });
+        }
+        btn.addEventListener("click", function () {
+          if (excitementState.playing) { stopExcitementSong("Gaana ruk gaya. Jab mann kare, phir chalao."); return; }
+          excitementState.playing = true;
+          btn.textContent = "⏹ Gaana roko";
+          btn.setAttribute("aria-pressed", "true");
+          var status = $("#excitement-song-status");
+          playExcitementBeat();
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            var voices = window.speechSynthesis.getVoices() || [];
+            var hindiVoice = null;
+            for (var i = 0; i < voices.length; i++) {
+              if ((voices[i].lang || "").toLowerCase().indexOf("hi") === 0) { hindiVoice = voices[i]; break; }
+            }
+            EXCITEMENT_LYRICS.forEach(function (line, index) {
+              var u = new SpeechSynthesisUtterance(line);
+              u.lang = "hi-IN";
+              if (hindiVoice) u.voice = hindiVoice;
+              u.pitch = 1.1;
+              u.rate = 0.92;
+              if (index === EXCITEMENT_LYRICS.length - 1) {
+                u.onend = function () { if (excitementState.playing) stopExcitementSong("Gaana poora hua — buddhi aur kaushal, apna raasta banao!"); };
+              }
+              window.speechSynthesis.speak(u);
+            });
+            if (status) status.textContent = "Gaana chal raha hai — awaaz aur beat dono yahin se.";
+          } else if (status) {
+            status.textContent = "Is browser me awaaz nahi hai, sirf beat baj rahi hai. Bol neeche padh sakte ho.";
+          }
+        });
+      }
       function initRefreshment() {
         renderLegendFilters();
         renderLegends();
         renderPlaylist();
+        initExcitementSong();
         $("#legend-filters").addEventListener("click", function (e) {
           var btn = e.target.closest("button[data-legend-cat]");
           if (!btn) return;
@@ -5045,6 +5148,21 @@
           function (m) { return "The web login Firebase config is still incomplete — " + m[1] + " is left to fill (owner: add the Web app through FIREBASE-SETUP.md steps and fill docs/firebase-config.js). Until then log in from the app — the same account will work."; },
           function (m) { return "Web login का Firebase config अभी अधूरा है — " + m[1] + " भरना बाकी है (मालिक: FIREBASE-SETUP.md के चरण से Web app जोड़कर docs/firebase-config.js में भरिए)। तब तक app से login कीजिए — खाता वही चलेगा।"; }]
       ];
+      /* Excitement song card strings (2026-12-23). Bol asal Hindi me rehte hain. */
+      Object.assign(DF_TR, {
+        "Apna original gaana": ["Our own original song", "अपना मूल गाना"],
+        "DhiTekhne Excitement Poetry Song": ["DhiTekhne Excitement Poetry Song", "DhiTekhne Excitement Poetry Song"],
+        "Hamara apna original Hindi josh-geet — Play dabao, browser ki Hindi awaaz lay ke saath gaayegi aur halki beat yahin bajegi. Koi copyrighted gaana nahi, kuch download nahi hota.": ["Our own original Hindi excitement song — press Play and your browser's Hindi voice will sing it in rhythm with a light beat right here. No copyrighted song, nothing is downloaded.", "हमारा अपना मूल Hindi जोश-गीत — Play दबाइए, browser की Hindi आवाज़ लय के साथ गाएगी और हल्की beat यहीं बजेगी। कोई copyrighted गाना नहीं, कुछ download नहीं होता।"],
+        "Pehle hamara apna original gaana yahin chalega; baaki gaane YouTube search links hain — wo official channel par hi chalenge, views aur credit unhi ko milega.": ["First our own original song plays right here; the rest are YouTube search links — those play only on the official channels, and the views and credit go to them.", "पहले हमारा अपना मूल गाना यहीं चलेगा; बाकी गाने YouTube search links हैं — वे आधिकारिक channel पर ही चलेंगे, views और credit उन्हीं को मिलेगा।"],
+        "▶ Gaana chalao": ["▶ Play the song", "▶ गाना चलाइए"],
+        "⏹ Gaana roko": ["⏹ Stop the song", "⏹ गाना रोकिए"],
+        "Bol (lyrics) dekho": ["Show the lyrics", "बोल (lyrics) देखिए"],
+        "Bol band karo": ["Hide the lyrics", "बोल बंद कीजिए"],
+        "Gaana chal raha hai — awaaz aur beat dono yahin se.": ["The song is playing — both voice and beat come from here.", "गाना चल रहा है — आवाज़ और beat दोनों यहीं से।"],
+        "Gaana ruk gaya. Jab mann kare, phir chalao.": ["The song stopped. Play it again whenever you like.", "गाना रुक गया। जब मन करे, फिर चलाइए।"],
+        "Gaana poora hua — buddhi aur kaushal, apna raasta banao!": ["Song finished — wisdom and skill, make your own path!", "गाना पूरा हुआ — बुद्धि और कौशल, अपना रास्ता बनाओ!"],
+        "Is browser me awaaz nahi hai, sirf beat baj rahi hai. Bol neeche padh sakte ho.": ["This browser has no voice, only the beat is playing. You can read the lyrics below.", "इस browser में आवाज़ नहीं है, सिर्फ़ beat बज रही है। बोल नीचे पढ़ सकते हैं।"]
+      });
       var dfLang = "hinglish";
       var dfOrigText = new WeakMap();
       var dfOrigAttr = new WeakMap();
