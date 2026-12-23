@@ -713,7 +713,37 @@
         </div>
 
         <h3 class="subhead">Legend Playlist</h3>
-        <p class="subnote">Pehla gaana DhiTekhne ka apna original instrumental hai, yahi bajega. Baaki gaane YouTube search links hain — official channel par hi chalenge, views aur credit unhi ko milega.</p>
+        <p class="subnote">Pehle hamara apna original gaana yahin chalega; baaki gaane YouTube search links hain — wo official channel par hi chalenge, views aur credit unhi ko milega.</p>
+                <article class="resource-card" id="excitement-song-card">
+          <div class="resource-top"><span class="kind-tag">Apna original gaana</span></div>
+          <h3>DhiTekhne Excitement Poetry Song</h3>
+          <p>Hamara apna original Hindi josh-geet — Play dabao, browser ki Hindi awaaz lay ke saath gaayegi aur halki beat yahin bajegi. Koi copyrighted gaana nahi, kuch download nahi hota.</p>
+          <button type="button" class="btn-primary" id="excitement-song-toggle" aria-pressed="false">▶ Gaana chalao</button>
+          <button type="button" class="link-btn" id="excitement-lyrics-toggle" aria-expanded="false">Bol (lyrics) dekho</button>
+          <p class="breath-phase" id="excitement-song-status" aria-live="polite"></p>
+          <div id="excitement-lyrics" data-df-notr hidden>
+              <p>रुको! सुनो! ये कैसी रोशनी आई है!</p>
+              <p>धीटेख्ने ने नई सुबह जगाई है!</p>
+              <p>बुद्धि है धी, कौशल है टेख्ने,</p>
+              <p>अपना रास्ता खुद बनाना सिखाई है!</p>
+              <p>सीखो यहाँ, अभ्यास करो,</p>
+              <p>करियर की ऊँची उड़ान भरो!</p>
+              <p>गेट हो, कोडिंग हो, डेटा की दुनिया,</p>
+              <p>हर सवाल का जवाब यहाँ खोजो!</p>
+              <p>वांडा साथ है, दोस्त की तरह,</p>
+              <p>ए आई के औज़ार, एक ही जगह!</p>
+              <p>खबरें ताज़ा, हैकाथॉन का जोश,</p>
+              <p>सिविल सेवा, बैंकिंग, सबका होश!</p>
+              <p>रोज़ थोड़ा बेहतर, यही काइज़ेन है,</p>
+              <p>रिफ्रेशमेंट में मुस्कान का मौसम है!</p>
+              <p>रील्स में ज्ञान, दिल में उमंग,</p>
+              <p>धीटेख्ने के साथ, हर दिन नया रंग!</p>
+              <p>आओ, खोलो, एक्सप्लोर करो!</p>
+              <p>सपनों को सच में बदल कर दिखाओ!</p>
+              <p>धीटेख्ने! धीटेख्ने!</p>
+              <p>बुद्धि और कौशल, अपना रास्ता बनाओ!</p>
+          </div>
+        </article>
         <div class="card-grid" id="playlist-grid"></div>
       </div>
     </section>
@@ -768,11 +798,7 @@
           <p>Asal logo copy nahi kiya — naam badge sach me dikhana legal hai, jaankari official site se hi pakki karo.</p></div>
         </div>
         <div class="card" style="margin:18px 0;" id="upsc-punctuality-manners"><h3>Samay ki pabandi aur official manner</h3><p>1) Samay se 15 minute pehle pahuncho — der matlab pehla impression kharab. 2) Dress saaf aur official rakho, jute chamke hue. 3) File me kagaz kram se: photo, ID, certificate ki copy. 4) Phone silent, baat shaant aur saaf shabdo me. 5) Kataar ka samman karo, kisi se behes nahi. 6) Kaam khatm par dhanyavaad kaho — yahi adhikari wala vyavhaar hai.</p></div>
-        <div class="card upsc-formation" id="upsc-officer-formation" style="margin:18px 0;">
-          <h3>Officer formation</h3>
-          <div class="upsc-formation-row"><figure><img data-upsc-officer="collector" alt="Collector (DM) officer character" /><figcaption>Collector (DM)</figcaption></figure><figure><img data-upsc-officer="ips" alt="IPS Officer officer character" /><figcaption>IPS Officer</figcaption></figure><figure><img data-upsc-officer="dsp" alt="DSP officer character" /><figcaption>DSP</figcaption></figure><figure><img data-upsc-officer="ssp" alt="SSP officer character" /><figcaption>SSP</figcaption></figure><figure><img data-upsc-officer="divisional" alt="Divisional Commissioner officer character" /><figcaption>Divisional Commissioner</figcaption></figure></div>
-          <p>Har photo ke upar field work aur neeche office me baithe kaam dikhaya gaya hai.</p>
-        </div>
+        <p class="section-lead">Har photo ke upar field work aur neeche office me baithe kaam dikhaya gaya hai.</p>
         <div class="upsc-avatar-grid">
           <div class="upsc-avatar-card"><img class="upsc-avatar-svg upsc-officer-photo" data-upsc-officer="collector" alt="Collector (DM) — upar field work, neeche office me baithe kaam" /><h3>Collector (DM)</h3><p>Collector (DM) jile ka prashasanik pramukh hota hai — kanoon-vyavastha, vikas yojana, aapda prabandhan aur sarkari vibhagon ka samanvay uski zimmedari hai.</p></div>
           <div class="upsc-avatar-card"><img class="upsc-avatar-svg upsc-officer-photo" data-upsc-officer="ips" alt="IPS Officer — upar field work, neeche office me baithe kaam" /><h3>IPS Officer</h3><p>IPS Officer police seva ka varishth adhikari hota hai — kanoon-vyavastha, apradh roktham, jaanch ki nigrani aur police bal ka netritva karta hai.</p></div>
@@ -780,6 +806,7 @@
           <div class="upsc-avatar-card"><img class="upsc-avatar-svg upsc-officer-photo" data-upsc-officer="ssp" alt="SSP — upar field work, neeche office me baithe kaam" /><h3>SSP</h3><p>SSP bade jile ki police ka pramukh hota hai — poore jile ki suraksha, thano ka niyantran aur badi ghatnaon me netritva uski zimmedari hai.</p></div>
           <div class="upsc-avatar-card"><img class="upsc-avatar-svg upsc-officer-photo" data-upsc-officer="divisional" alt="Divisional Commissioner — upar field work, neeche office me baithe kaam" /><h3>Divisional Commissioner</h3><p>Divisional Commissioner kai jilon wale mandal ka varishth prashasak hota hai — jilon ke kaam ki nigrani, vikas yojanaon ka samanvay aur apeel sambandhi kaam dekhta hai.</p></div>
         </div>
+        <div class="card" style="margin:18px 0;" id="upsc-upcoming-board"><h3>Upcoming board — aane wali bhartiyan</h3><p>Neeche woh bhartiyan hain jinpar nazar rakhni hai. Form, tareekh aur fees sirf official notification se pakki karo — yahan koi tareekh ka daava nahi hai.</p><ul><li>UPSC Civil Services — official notification ka intezaar karo</li><li>SSC CGL / CHSL / JE — official notification ka intezaar karo</li><li>IBPS PO / Clerk — official notification ka intezaar karo</li><li>SBI PO / Clerk — official notification ka intezaar karo</li><li>RBI Grade B / Assistant — official notification ka intezaar karo</li><li>Income Tax bharti — official notification ka intezaar karo</li></ul></div>
         <figure class="tiranga-ending" id="upsc-tiranga-ending"><img id="tiranga-ending-img" alt="Tiranga" /></figure>
       </div>
     </section>
@@ -1463,7 +1490,7 @@
         <p><strong>No job guarantee:</strong> DhiTekhne seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Core learning free hai; Premium ₹199/month aur Pro ₹499/month hai. Premium payment manual UPI se hota hai — sign in karke transaction / UTR ID jama karte hi 72 ghante ka provisional access account par milta hai (web + app), aur owner ke bhugtan verify karke approve karne par poore 30 din usi account par sakriya hote hain. Naye grahak ko activation code nahi chahiye; purana code sirf legacy website unlock hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · DhiTekhne Proprietary License — All Rights Reserved · <span id="site-build">Web build 2.0.32</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · DhiTekhne Proprietary License — All Rights Reserved · <span id="site-build">Web build 2.0.34</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
