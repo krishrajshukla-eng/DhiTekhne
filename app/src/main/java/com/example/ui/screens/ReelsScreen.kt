@@ -7,11 +7,11 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.net.Uri
-import android.speech.tts.TextToSpeech
 import android.util.Base64
 import android.widget.VideoView
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,12 +24,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -58,9 +57,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.catalog.BrandSlogans
 import com.example.data.catalog.ReelCard
 import com.example.data.catalog.ReelsCatalog
-import com.example.ui.L10n
 import com.example.ui.components.AccentPill
-import com.example.ui.theme.TrackDeAccent
 import kotlin.math.PI
 import kotlin.math.sin
 import kotlinx.coroutines.Dispatchers
@@ -70,11 +67,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * 30-second Reels videography ke saath: har reel par animated scene
- * (sooraj, baadal, pahadi, raasta, student dost) chalti hai, upar-neeche
- * slide hota hai. Pehli reel DT ka apna slogan-gaana hai jo app me
- * bajta hai. Asal app video bane to catalog ke videoUrl se khulega.
- * Sab original hai — koi copy kiya video ya gaana nahi.
+ * Reels: poora page ek hi scroll (AI Helper jaisa) — upar koi
+ * fixed header/explanation nahi, engineer khud explore kare.
+ * Har card me tricky sawal: options ho to tap par turant
+ * sahi/galat aur wajah; warna jawab reveal. Koi awaaz button nahi.
  */
 @Composable
 fun ReelsScreen(modifier: Modifier = Modifier) {
@@ -82,127 +78,60 @@ fun ReelsScreen(modifier: Modifier = Modifier) {
     val prefs = remember { context.getSharedPreferences("dhitekhne_reels", android.content.Context.MODE_PRIVATE) }
     var savedIds by remember { mutableStateOf((prefs.getStringSet("saved_reel_ids", emptySet()) ?: emptySet()).toSet()) }
     var showSaved by remember { mutableStateOf(false) }
-    // Saari reels post karke rakhi hain — schedule user ko nahi
-    // dikhta, jo post hai woh seedha dikhta hai (2026-12-23).
     val reels = if (showSaved) ReelsCatalog.reels.filter { it.id in savedIds } else ReelsCatalog.reels
-    val pagerState = rememberPagerState(pageCount = { reels.size })
-    var secondsLeft by remember { mutableIntStateOf(30) }
-    var paused by remember { mutableStateOf(false) }
 
-    // Tab badalte hi pehle page par — purana page number chhoti Saved
-    // list par atke/crash na kare (Save glitch).
+    // Insta Shorts jaisa: ek reel poori screen, upar-neeche swipe
+    // par agli reel snap hoti hai. Upar sirf Reels + Saved chip,
+    // koi explanation nahi — engineer khud explore kare.
+    val pagerState = rememberPagerState(pageCount = { reels.size.coerceAtLeast(1) })
     LaunchedEffect(showSaved) {
         if (pagerState.currentPage != 0) pagerState.scrollToPage(0)
     }
-    LaunchedEffect(pagerState.currentPage, showSaved) {
-        secondsLeft = 30
-        while (secondsLeft > 0) {
-            if (!paused) {
-                delay(1000)
-                secondsLeft -= 1
-            } else {
-                delay(200)
+    Box(modifier = modifier.fillMaxSize().testTag("reels_shorts")) {
+        if (reels.isEmpty()) {
+            Text(
+                tr("Abhi koi reel save nahi hai. Kisi reel par Save chunein — woh yahan surakshit rahegi."),
+                modifier = Modifier.padding(16.dp),
+                style = MaterialTheme.typography.bodyMedium
+            )
+        } else {
+            VerticalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
+                val reel = reels[page.coerceIn(0, reels.lastIndex)]
+                ReelPage(
+                    reel = reel,
+                    page = page,
+                    saved = reel.id in savedIds,
+                    onToggleSave = {
+                        savedIds = if (reel.id in savedIds) savedIds - reel.id else savedIds + reel.id
+                        prefs.edit().putStringSet("saved_reel_ids", savedIds.toSet()).commit()
+                    }
+                )
             }
         }
-        if (pagerState.currentPage < reels.lastIndex) {
-            pagerState.animateScrollToPage(pagerState.currentPage + 1)
-        }
-    }
-
-    Column(modifier = modifier.fillMaxSize()) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(tr("Reels — 30 second seekh"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text(
-                    tr(BrandSlogans.accountLine),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+            Text(tr("Reels"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(selected = !showSaved, onClick = { showSaved = false }, label = { Text(tr("Reels")) }, modifier = Modifier.testTag("reels_daily_tab"))
+                FilterChip(selected = showSaved, onClick = { showSaved = true }, label = { Text(tr("Saved") + " (" + savedIds.size + ")") }, modifier = Modifier.testTag("reels_saved_tab"))
             }
-            OutlinedButton(onClick = { paused = !paused }, modifier = Modifier.testTag("reels_pause")) {
-                Text(tr(if (paused) "Chalao" else "Roko"))
-            }
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            OutlinedButton(onClick = { showSaved = false }, modifier = Modifier.testTag("reels_daily_tab")) {
-                Text(tr("Reels"))
-            }
-            OutlinedButton(onClick = { showSaved = true }, modifier = Modifier.testTag("reels_saved_tab")) {
-                Text(tr("Saved — hamesha") + " (" + savedIds.size + ")")
-            }
-        }
-        LinearProgressIndicator(
-            progress = { secondsLeft / 30f },
-            modifier = Modifier.fillMaxWidth().height(4.dp),
-            color = TrackDeAccent,
-            trackColor = MaterialTheme.colorScheme.surfaceVariant
-        )
-        if (reels.isEmpty()) {
-            Text(
-                tr("Abhi koi reel save nahi hai. Reel par Save dabao — woh hamesha yahan rahegi."),
-                modifier = Modifier.padding(16.dp),
-                style = MaterialTheme.typography.bodyMedium
-            )
-        }
-        VerticalPager(
-            state = pagerState,
-            modifier = Modifier.fillMaxSize().testTag("reels_pager")
-        ) { page ->
-            val safePage = page.coerceIn(0, (reels.size - 1).coerceAtLeast(0))
-            if (reels.isNotEmpty()) ReelPage(
-                reel = reels[safePage],
-                page = safePage,
-                total = reels.size,
-                progress = 1f - secondsLeft / 30f,
-                isCurrent = pagerState.currentPage == page,
-                saved = reels[safePage].id in savedIds,
-                onToggleSave = {
-                    val id = reels[safePage].id
-                    savedIds = if (id in savedIds) savedIds - id else savedIds + id
-                    // commit: Save turant pakka, app band ho jaye tab bhi rahe.
-                    prefs.edit().putStringSet("saved_reel_ids", savedIds.toSet()).commit()
-                }
-            )
         }
     }
 }
 
 @Composable
-private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isCurrent: Boolean, saved: Boolean = false, onToggleSave: () -> Unit = {}) {
+private fun ReelPage(reel: ReelCard, page: Int, saved: Boolean = false, onToggleSave: () -> Unit = {}) {
     var showAnswer by remember(reel.id) { mutableStateOf(false) }
+    var chosen by remember(reel.id) { mutableIntStateOf(-1) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var songJob by remember(reel.id) { mutableStateOf<Job?>(null) }
     var songPlaying by remember(reel.id) { mutableStateOf(false) }
-    LaunchedEffect(isCurrent) {
-        if (!isCurrent && songPlaying) {
-            songJob?.cancel()
-            songPlaying = false
-        }
-    }
-    // Ladka-ladki awaaz: baari-baari, phone ki apni muft TTS awaaz.
-    val girlVoice = (reel.id.removePrefix("r").toIntOrNull() ?: 0) % 2 == 1
-    var speaking by remember(reel.id) { mutableStateOf(false) }
-    var tts by remember(reel.id) { mutableStateOf<TextToSpeech?>(null) }
     DisposableEffect(reel.id) {
-        onDispose {
-            tts?.stop()
-            tts?.shutdown()
-            tts = null
-        }
-    }
-    LaunchedEffect(isCurrent) {
-        if (!isCurrent && speaking) {
-            tts?.stop()
-            speaking = false
-        }
+        onDispose { songJob?.cancel() }
     }
     val colors = listOf(
         listOf(Color(0xFF1D4ED8), Color(0xFF0EA5E9)),
@@ -211,12 +140,12 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
         listOf(Color(0xFF9A3412), Color(0xFFF97316))
     )[page % 4]
     Box(
-        modifier = Modifier.fillMaxSize().padding(16.dp)
-            .background(Brush.verticalGradient(colors), RoundedCornerShape(28.dp))
-            .padding(20.dp)
+        modifier = Modifier.fillMaxSize()
+            .background(Brush.verticalGradient(colors))
     ) {
         Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                .padding(start = 16.dp, end = 76.dp, top = 64.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Row(
@@ -225,21 +154,15 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 AccentPill(text = tr(reel.category), accentColor = Color.White)
-                OutlinedButton(onClick = onToggleSave, modifier = Modifier.testTag("reel_save_" + reel.id)) {
-                    Text(tr(if (saved) "★ Saved" else "☆ Save — hamesha"))
-                }
-                Text(
-                    "${page + 1} / $total • 30s",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = Color.White.copy(alpha = 0.9f)
-                )
             }
-            Box(
-                modifier = Modifier.fillMaxWidth().height(190.dp)
-                    .clip(RoundedCornerShape(20.dp))
-                    .testTag("reel_scene_" + reel.id)
-            ) {
-                ReelScene(progress = if (isCurrent) progress else 0f, emoji = reel.emoji, question = tr(reel.question))
+            if (reel.videoAsset.isBlank()) {
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(170.dp)
+                        .clip(RoundedCornerShape(20.dp))
+                        .testTag("reel_scene_" + reel.id)
+                ) {
+                    ReelScene(progress = 0.35f, emoji = reel.emoji, question = tr(reel.question))
+                }
             }
             Text(
                 tr(reel.title),
@@ -248,36 +171,6 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
                 color = Color.White
             )
             Text(tr(reel.body), style = MaterialTheme.typography.titleMedium, color = Color.White)
-            OutlinedButton(
-                onClick = {
-                    if (speaking) {
-                        tts?.stop()
-                        speaking = false
-                    } else {
-                        val text = tr(reel.title) + ". " + tr(reel.body) + " " + tr(reel.question)
-                        val existing = tts
-                        if (existing != null) {
-                            existing.setAudioAttributes(android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_GAME).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build())
-                            existing.language = if (L10n.lang == "english") java.util.Locale("en", "IN") else java.util.Locale("hi", "IN")
-                            existing.setPitch(if (girlVoice) 1.25f else 0.85f)
-                            existing.speak(text, TextToSpeech.QUEUE_FLUSH, null, "reel-" + reel.id)
-                        } else {
-                            tts = TextToSpeech(context) { status ->
-                                if (status == TextToSpeech.SUCCESS) {
-                                    tts?.setAudioAttributes(android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_GAME).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build())
-                                    tts?.language = if (L10n.lang == "english") java.util.Locale("en", "IN") else java.util.Locale("hi", "IN")
-                                    tts?.setPitch(if (girlVoice) 1.25f else 0.85f)
-                                    tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "reel-" + reel.id)
-                                }
-                            }
-                        }
-                        speaking = true
-                    }
-                },
-                modifier = Modifier.testTag("reel_voice_" + reel.id)
-            ) {
-                Text(tr(if (speaking) "⏹ Awaaz roko" else if (girlVoice) "🔊 Ladki awaaz suno" else "🔊 Ladka awaaz suno"))
-            }
             if (reel.id == "r0") {
                 Button(
                     onClick = {
@@ -297,11 +190,11 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
                     },
                     modifier = Modifier.testTag("reel_slogan_song")
                 ) {
-                    Text(tr(if (songPlaying) "Gaana roko" else "🎵 Slogan song suno"))
+                    Text(tr(if (songPlaying) "Geet rokiye" else "Slogan geet suniye"))
                 }
             }
             if (reel.videoAsset.isNotBlank()) {
-                ReelVideoPlayer(asset = reel.videoAsset, isCurrent = isCurrent)
+                ReelVideoPlayer(asset = reel.videoAsset, isCurrent = true)
             }
             if (reel.videoUrl.isNotBlank()) {
                 Button(
@@ -314,19 +207,53 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
                     },
                     modifier = Modifier.testTag("reel_video_" + reel.id)
                 ) {
-                    Text(tr("▶ Video dekho"))
+                    Text(tr("Video dekhiye"))
                 }
             }
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = Color.White.copy(alpha = 0.16f)
             ) {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        tr(reel.question), style = MaterialTheme.typography.titleSmall,
+                        tr(reel.question), style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold, color = Color.White
                     )
-                    if (showAnswer) {
+                    if (reel.options.isNotEmpty()) {
+                        reel.options.forEachIndexed { idx, option ->
+                            val isCorrect = idx == reel.correctOption
+                            val isChosen = idx == chosen
+                            val bg = when {
+                                chosen < 0 -> Color.White.copy(alpha = 0.14f)
+                                isCorrect -> Color(0xFF16A34A).copy(alpha = 0.85f)
+                                isChosen -> Color(0xFFDC2626).copy(alpha = 0.85f)
+                                else -> Color.White.copy(alpha = 0.10f)
+                            }
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = bg,
+                                modifier = Modifier.fillMaxWidth()
+                                    .clickable { if (chosen < 0) chosen = idx }
+                                    .testTag("reel_option_" + reel.id + "_" + idx)
+                            ) {
+                                Text(
+                                    ("ABCD"[idx].toString()) + ".  " + tr(option),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = Color.White,
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
+                                )
+                            }
+                        }
+                        if (chosen >= 0) {
+                            Text(
+                                tr(if (chosen == reel.correctOption) "Sahi jawab" else "Galat chayan") + " — " + tr(reel.answer),
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
+                            )
+                        }
+                    } else if (showAnswer) {
                         Text(tr(reel.answer), style = MaterialTheme.typography.bodyLarge, color = Color.White)
                     } else {
                         Button(
@@ -338,7 +265,27 @@ private fun ReelPage(reel: ReelCard, page: Int, total: Int, progress: Float, isC
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(2.dp))
+        }
+        // Shorts jaisa right rail: Save gol button kinare par.
+        Column(
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 12.dp, bottom = 96.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Surface(
+                shape = RoundedCornerShape(50),
+                color = Color.Black.copy(alpha = 0.35f),
+                modifier = Modifier.clickable { onToggleSave() }.testTag("reel_save_" + reel.id)
+            ) {
+                Text(
+                    if (saved) "★" else "☆",
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = if (saved) Color(0xFFFACC15) else Color.White,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                )
+            }
+            Text(tr(if (saved) "★ Saved" else "☆ Save — hamesha"), style = MaterialTheme.typography.labelSmall, color = Color.White)
         }
     }
 }

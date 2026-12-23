@@ -4,34 +4,34 @@ import com.example.data.catalog.SpecialGreetings
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Chatkaare greetings: aate hi, 1 ghanta, 2 ghanta — teeno bhasha. */
+/** Professional greetings: aate hi, 1 ghanta, 2 ghanta — teeno bhasha, koi slang nahi. */
 class SpecialGreetingsTest {
 
     @Test
-    fun oneHour_malikLine_allLanguages() {
+    fun oneHour_professionalLine_allLanguages() {
         assertTrue(SpecialGreetings.message(60, "hinglish", "Krish Raj", 10)
-            .contains("lage raho malik, achha karoge"))
+            .contains("Nirantar prayaas se sthir pragati"))
         assertTrue(SpecialGreetings.message(60, "hindi", "Krish", 10)
-            .contains("लगे रहो मालिक, अच्छा करोगे"))
+            .contains("निरंतर प्रयास से स्थिर प्रगति"))
         assertTrue(SpecialGreetings.message(75, "english", "Krish", 10)
-            .contains("keep going, you will do great"))
+            .contains("Consistent effort brings steady progress"))
     }
 
     @Test
-    fun twoHours_dhoomLine_allLanguages() {
+    fun twoHours_professionalLine_allLanguages() {
         assertTrue(SpecialGreetings.message(120, "hinglish", "Krish", 20)
-            .contains("aaj to mood me hi ho, dhoom macha doge"))
+            .contains("Do ghante ka nirantar prayaas"))
         assertTrue(SpecialGreetings.message(120, "hindi", "Krish", 20)
-            .contains("धूम मचा दोगे"))
+            .contains("दो घंटे का निरंतर प्रयास"))
         assertTrue(SpecialGreetings.message(150, "english", "Krish", 20)
-            .contains("full mood today"))
+            .contains("discipline today is commendable"))
     }
 
     @Test
     fun arrival_usesFirstNameAndTimeOfDay() {
         val morning = SpecialGreetings.message(0, "hinglish", "Krish Raj Shukla", 8)
         assertTrue(morning.contains("Krish"))
-        assertTrue(morning.contains("Subah-subah"))
+        assertTrue(morning.contains("Good morning"))
         assertTrue(SpecialGreetings.message(0, "hindi", "", 19).contains("दोस्त"))
         assertTrue(SpecialGreetings.message(0, "english", "", 23).contains("friend"))
     }

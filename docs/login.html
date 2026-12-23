@@ -355,7 +355,21 @@ async function ensureProfile(user, name, username, age, guardianConsent, extra) 
       createdAt: fsMod.serverTimestamp(), updatedAt: fsMod.serverTimestamp()
     });
   } else {
-    await fsMod.updateDoc(ref, { displayName, email: (user.email || "").slice(0, 120), ...(merged.username ? { username: merged.username } : {}), ...(merged.age ? { age: merged.age, guardianConsent: merged.guardianConsent } : {}), updatedAt: fsMod.serverTimestamp() });
+    // Purana aadha doc har update rukwa deta tha: gayab field ke
+    // surakshit default jodo, maujood asal data overwrite nahi.
+    const repair = {};
+    if (!old.userId) repair.userId = user.uid;
+    if (!old.track) repair.track = "DATA_SCIENTIST";
+    if (!old.skillLevel) repair.skillLevel = "BEGINNER";
+    if (old.dailyMinutes == null) repair.dailyMinutes = 45;
+    if (old.xp == null) repair.xp = 0;
+    if (old.streakDays == null) repair.streakDays = 0;
+    if (!Array.isArray(old.completedTopicIds)) repair.completedTopicIds = [];
+    if (!Array.isArray(old.solvedChallengeIds)) repair.solvedChallengeIds = [];
+    if (!Array.isArray(old.bookmarkedResourceIds)) repair.bookmarkedResourceIds = [];
+    if (!Array.isArray(old.upvotedPostIds)) repair.upvotedPostIds = [];
+    if (!old.createdAt) repair.createdAt = fsMod.serverTimestamp();
+    await fsMod.updateDoc(ref, { ...repair, displayName, email: (user.email || "").slice(0, 120), ...(merged.username ? { username: merged.username } : {}), ...(merged.age ? { age: merged.age, guardianConsent: merged.guardianConsent } : {}), updatedAt: fsMod.serverTimestamp() });
   }
   // Professional details alag kadam: nayi rules publish na hui ho to bhi
   // naam/username/umar ka save upar ho chuka hai, ye rukawat nahi banega.
@@ -568,7 +582,22 @@ $("pc-save").addEventListener("click", async () => {
     showStatus(t().done);
     setTimeout(backHome, 700);
   } catch (err) {
-    pcErr(err && err.message === "username-taken" ? t().userTaken : friendly(err));
+    if (err && err.message === "username-taken") {
+      pcErr(t().userTaken);
+    } else {
+      // Cloud sync ki aam dikkat par user setup par atke nahi:
+      // details is browser me save karke app kholo, sync baad me hoga.
+      try {
+        localStorage.setItem("df-profile", JSON.stringify({
+          name, username, age, branch: $("pc-branch").value,
+          status: $("pc-status").value, institute: $("pc-institute").value.trim(),
+          goal: $("pc-goal").value.trim()
+        }));
+        localStorage.setItem("df-user-name", name);
+      } catch (e) {}
+      showStatus(t().done);
+      setTimeout(backHome, 700);
+    }
   } finally {
     btn.disabled = false;
   }

@@ -1,27 +1,33 @@
 package com.example.ui
 
-// DhiTekhne Excitement Poetry Song card ki linein — teeno bhasha (2026-12-23).
-// Gaane ke bol original Hindi kavita hain, wo har bhasha me asal roop me
+// DhiTekhne ke original geet cards ki linein — teeno bhasha.
+// Geet ke bol original Hindi me hain aur har bhasha me asal roop me
 // rehte hain; sirf card ka varnan/button anuvaad hota hai.
 internal object SongDict {
     val english: Map<String, String> = mapOf(
         "DhiTekhne Excitement Poetry Song" to "DhiTekhne Excitement Poetry Song",
-        "Apna original gaana" to "Our own original song",
-        "Pehle hamara apna gaana, phir YouTube par official channel ke gaane — app me kuch download nahi hota" to "First our own song, then songs from official channels on YouTube — nothing is downloaded in the app",
-        "Hamara apna original Hindi josh-geet — Play dabao, phone ki Hindi awaaz lay ke saath gaayegi aur halki beat app ke andar hi bajegi. Koi copyrighted gaana nahi, kuch download nahi hota." to "Our own original Hindi excitement song — press Play and your phone's Hindi voice will sing it in rhythm with a light beat generated inside the app. No copyrighted song, nothing is downloaded.",
-        "▶ Gaana chalao" to "▶ Play the song",
-        "⏹ Gaana roko" to "⏹ Stop the song",
-        "Bol (lyrics) dekho" to "Show the lyrics",
-        "Bol band karo" to "Hide the lyrics"
+        "Original rachna" to "Original composition",
+        "DhiTekhne ke original geet aur YouTube ke official channel ke geet — app me kuch download nahi hota" to "DhiTekhne's original songs and songs from official YouTube channels — nothing is downloaded in the app",
+        "DhiTekhne ka original Hindi geet. Bol aur dhun original hain; koi copyrighted geet ya sample istemal nahi hua hai. Awaaz aapke phone ki Hindi text-to-speech se aati hai." to "An original Hindi song by DhiTekhne. The lyrics and tune are original; no copyrighted song or sample is used. The voice comes from your phone's Hindi text-to-speech.",
+        "Geet chalaiye" to "Play the song",
+        "Geet rokiye" to "Stop the song",
+        "Geet suniye" to "Listen to the song",
+        "Bol dekhiye" to "Show the lyrics",
+        "Bol chhupaiye" to "Hide the lyrics",
+        "DhiTekhne Motivation Song" to "DhiTekhne Motivation Song",
+        "DhiTekhne ka original prerna-geet. Bol aur dhun original hain; koi copyrighted geet ya sample istemal nahi hua hai. Awaaz aapke phone ki Hindi text-to-speech se aati hai." to "An original motivational song by DhiTekhne. The lyrics and tune are original; no copyrighted song or sample is used. The voice comes from your phone's Hindi text-to-speech."
     )
     val hindi: Map<String, String> = mapOf(
         "DhiTekhne Excitement Poetry Song" to "DhiTekhne Excitement Poetry Song",
-        "Apna original gaana" to "अपना मूल गाना",
-        "Pehle hamara apna gaana, phir YouTube par official channel ke gaane — app me kuch download nahi hota" to "पहले हमारा अपना गाना, फिर YouTube पर आधिकारिक channel के गाने — app में कुछ download नहीं होता",
-        "Hamara apna original Hindi josh-geet — Play dabao, phone ki Hindi awaaz lay ke saath gaayegi aur halki beat app ke andar hi bajegi. Koi copyrighted gaana nahi, kuch download nahi hota." to "हमारा अपना मूल Hindi जोश-गीत — Play दबाइए, phone की Hindi आवाज़ लय के साथ गाएगी और हल्की beat app के अंदर ही बजेगी। कोई copyrighted गाना नहीं, कुछ download नहीं होता।",
-        "▶ Gaana chalao" to "▶ गाना चलाइए",
-        "⏹ Gaana roko" to "⏹ गाना रोकिए",
-        "Bol (lyrics) dekho" to "बोल (lyrics) देखिए",
-        "Bol band karo" to "बोल बंद कीजिए"
+        "Original rachna" to "मूल रचना",
+        "DhiTekhne ke original geet aur YouTube ke official channel ke geet — app me kuch download nahi hota" to "DhiTekhne के मूल गीत और YouTube के आधिकारिक channel के गीत — app में कुछ download नहीं होता",
+        "DhiTekhne ka original Hindi geet. Bol aur dhun original hain; koi copyrighted geet ya sample istemal nahi hua hai. Awaaz aapke phone ki Hindi text-to-speech se aati hai." to "DhiTekhne का मूल हिंदी गीत। बोल और धुन मूल हैं; कोई copyrighted गीत या sample इस्तेमाल नहीं हुआ है। आवाज़ आपके phone की हिंदी text-to-speech से आती है।",
+        "Geet chalaiye" to "गीत चलाइए",
+        "Geet rokiye" to "गीत रोकिए",
+        "Geet suniye" to "गीत सुनिए",
+        "Bol dekhiye" to "बोल देखिए",
+        "Bol chhupaiye" to "बोल छिपाइए",
+        "DhiTekhne Motivation Song" to "DhiTekhne Motivation Song",
+        "DhiTekhne ka original prerna-geet. Bol aur dhun original hain; koi copyrighted geet ya sample istemal nahi hua hai. Awaaz aapke phone ki Hindi text-to-speech se aati hai." to "DhiTekhne का मूल प्रेरणा-गीत। बोल और धुन मूल हैं; कोई copyrighted गीत या sample इस्तेमाल नहीं हुआ है। आवाज़ आपके phone की हिंदी text-to-speech से आती है।"
     )
 }

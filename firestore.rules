@@ -554,7 +554,14 @@ service cloud.firestore {
                        incoming().username.matches('^[a-z0-9_]{3,20}$') &&
                        incoming().createdAt == request.time &&
                        getAfter(/databases/$(database)/documents/usernames/$(incoming().username)).data.uid == uid;
-      allow update: if false;
+      // Aadha/blank purana record sahi karna: sirf tab jab naya
+      // username doc bhi saath bane aur apne uid ka ho.
+      allow update: if isOwner(uid) &&
+                       (!('username' in existing()) || existing().username == '') &&
+                       incoming().keys().hasOnly(['username', 'createdAt']) &&
+                       incoming().username is string &&
+                       incoming().username.matches('^[a-z0-9_]{3,20}$') &&
+                       getAfter(/databases/$(database)/documents/usernames/$(incoming().username)).data.uid == uid;
       allow delete: if isOwnerAdmin() ||
                        (isOwner(uid) &&
                         !existsAfter(/databases/$(database)/documents/usernames/$(existing().username)));
@@ -590,9 +597,11 @@ service cloud.firestore {
                         (exists(/databases/$(database)/documents/user_usernames/$(request.auth.uid)) &&
                          get(/databases/$(database)/documents/user_usernames/$(request.auth.uid)).data.username == incoming().username)) &&
                        isValidUserProfile(incoming()) &&
-                       incoming().userId == existing().userId &&
-                       incoming().createdAt == existing().createdAt &&
+                       incoming().userId == request.auth.uid &&
+                       (!('userId' in existing()) || incoming().userId == existing().userId) &&
+                       (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt) &&
                        incoming().diff(existing()).affectedKeys().hasOnly([
+                         'userId', 'createdAt',
                          'displayName', 'email', 'username', 'age', 'guardianConsent', 'profileComplete', 'branch', 'professionalStatus', 'careerGoal', 'institute', 'photoData', 'track', 'skillLevel', 'dailyMinutes',
                          'xp', 'streakDays', 'completedTopicIds', 'solvedChallengeIds',
                          'bookmarkedResourceIds', 'upvotedPostIds', 'updatedAt'

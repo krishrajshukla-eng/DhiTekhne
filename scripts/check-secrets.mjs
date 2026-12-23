@@ -51,6 +51,9 @@ function walk(dir) {
       hits.push(`${rel} :: secret-file-name`);
       continue;
     }
+    // Bundle video ki .b64 file binary data hai — usme AKIA jaisa
+    // akshar-sanyog nakli alarm deta hai, asal key nahi hoti.
+    if (rel.endsWith(".b64")) continue;
     const buf = readFileSync(path);
     if (buf.includes(0)) continue; // binary file, text jaanch nahi
     const lines = buf.toString("utf8").split("\n");

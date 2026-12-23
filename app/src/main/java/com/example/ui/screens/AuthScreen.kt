@@ -793,7 +793,14 @@ fun savePersonalProfile(
             .setDisplayName(full.name).build()
     )
     claimUsername(user.uid, full.username) { effectiveUsername, taken ->
-        if (effectiveUsername.isNullOrBlank()) { onDone(false, taken); return@claimUsername }
+        if (effectiveUsername.isNullOrBlank()) {
+            // Username sach me kisi aur ka ho tabhi roko. Network/rules
+            // ki aam dikkat par user ko setup par atkana galat hai:
+            // profile phone me pakki save hai, app khulega aur account
+            // sync agle khulne par peeche se phir koshish karega.
+            onDone(!taken && full.isComplete, taken)
+            return@claimUsername
+        }
         val saved = full.copy(username = effectiveUsername)
         savePendingPersonalProfile(context, user.uid, saved)
         val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
@@ -812,8 +819,25 @@ fun savePersonalProfile(
                 "guardianConsent" to consent,
                 "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
             )
+            // Purana aadha doc (kuch field gayab) har update ko rules
+            // se rukwa deta tha — gayab field ke surakshit default
+            // saath jodo, maujood asal data kabhi overwrite nahi.
+            val repair = mutableMapOf<String, Any>()
+            if (snap.exists()) {
+                if (snap.getString("userId").isNullOrBlank()) repair["userId"] = user.uid
+                if (snap.getString("track").isNullOrBlank()) repair["track"] = "DATA_SCIENTIST"
+                if (snap.getString("skillLevel").isNullOrBlank()) repair["skillLevel"] = "BEGINNER"
+                if (snap.getLong("dailyMinutes") == null) repair["dailyMinutes"] = 45L
+                if (snap.getLong("xp") == null) repair["xp"] = 0L
+                if (snap.getLong("streakDays") == null) repair["streakDays"] = 1L
+                if (snap.get("completedTopicIds") == null) repair["completedTopicIds"] = emptyList<String>()
+                if (snap.get("solvedChallengeIds") == null) repair["solvedChallengeIds"] = emptyList<String>()
+                if (snap.get("bookmarkedResourceIds") == null) repair["bookmarkedResourceIds"] = emptyList<String>()
+                if (snap.get("upvotedPostIds") == null) repair["upvotedPostIds"] = emptyList<String>()
+                if (snap.getTimestamp("createdAt") == null) repair["createdAt"] = com.google.firebase.firestore.FieldValue.serverTimestamp()
+            }
             val coreTask = if (snap.exists()) {
-                ref.update(core)
+                ref.update(core + repair)
             } else {
                 ref.set(core + mapOf(
                     "userId" to user.uid,
@@ -839,8 +863,10 @@ fun savePersonalProfile(
                         "age" to saved.age.toLong(),
                         "guardianConsent" to consent,
                         "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
-                    )).addOnCompleteListener { retry ->
-                        onDone(retry.isSuccessful, false)
+                    ) + repair).addOnCompleteListener { retry ->
+                        // Cloud sync fail ho to bhi user atke nahi:
+                        // profile phone me pakki hai, sync peeche chalega.
+                        onDone(retry.isSuccessful || saved.isComplete, false)
                     }
                     return@addOnCompleteListener
                 }
@@ -853,9 +879,9 @@ fun savePersonalProfile(
                     "careerGoal" to saved.goal.take(120),
                     "institute" to saved.institute.take(120),
                     "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
-                )).addOnCompleteListener { onDone(coreResult.isSuccessful, false) }
+                )).addOnCompleteListener { onDone(coreResult.isSuccessful || saved.isComplete, false) }
             }
-        }.addOnFailureListener { onDone(false, false) }
+        }.addOnFailureListener { onDone(saved.isComplete, false) }
     }
 }
 
@@ -1004,7 +1030,7 @@ fun ProfileSetupScreen(initialName: String, onDone: () -> Unit) {
                                 else error = if (taken)
                                     "Ye username kisi aur ne liya hua hai. Doosra username chun kar phir koshish karo — naam aur umar save ho chuke hain, dobara nahi bharna padega."
                                 else
-                                    "Save nahi ho paya — internet jaanch karke phir Save dabao. Naam, umar aur details phone me save hain, dobara nahi bharna padega."
+                                    "Save nahi ho paya — saari details bhar kar phir Save dabao."
                             }
                         }
                     }
