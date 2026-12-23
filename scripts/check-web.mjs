@@ -53,6 +53,14 @@ check("login core save profileComplete par nahi rukta", !loginHtml.includes("gua
 check("login pakka username effective hai", loginHtml.includes("claimedUsername") && loginHtml.includes("effectiveUsername"));
 check("premium notes 199 engineering 499 banking", html.includes('id="premium-notes"') && html.includes("Banking Notes — Pro ₹499") && js.includes("FIELD_NOTES_SAMPLE"));
 check("news trending SSC UPSC banking categories", js.includes('"SSC"') && js.includes('"UPSC"') && js.includes('"Banking"') && js.includes('"Income Tax"'));
+// Prerender ki embedded khabar me bhi saari nayi shreni hon, warna live
+// proxy rukne par Govt Jobs/Income Tax/HR/Banking khaali dikhte hain
+// (2026-12-23). Live fetch me rss2json sirf Google News ke liye pehle.
+check("prerender news saari shreni rakhta hai",
+  ["Trending", "SSC", "UPSC", "Interview", "DSA", "Govt Jobs", "Income Tax", "HR", "Banking"]
+    .every((c) => prerender.includes('["' + c + '", "Google News')));
+check("live news rss2json sirf Google News pehle, khaali shreni dobara",
+  js.includes('f[2].indexOf("news.google.com") >= 0') && js.includes("runFeeds(missing)"));
 check("civil services recruitment official sources", html.includes("Civil Services & Recruitment") && html.includes("https://upsc.gov.in") && html.includes("https://www.ibps.in"));
 check("news channel legal name badge hai", js.includes("newsSourceBadge") && css.includes(".news-source-badge"));
 check("welcome Explore ka suraksha jaal hai", html.includes('getElementById("welcome-explore")'));

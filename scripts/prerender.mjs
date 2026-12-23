@@ -33,6 +33,20 @@ vc.on("jsdomError", (e) => errors.push(String(e.message || e)));
 // Fetch top news headlines from official RSS feeds at build time (headline,
 // source, date, official link only — article text is never copied).
 const FEEDS = [
+  // Nayi shreni (Trending/SSC/UPSC/Interview/DSA/Govt Jobs/Income Tax/
+  // HR/Banking) app.js ke NEWS_FEEDS jaisi hi — pehle ye sirf live fetch
+  // me thi, isliye embedded khabar me ye 9 shreni thi hi nahi aur live
+  // proxy rukne par Govt Jobs/Income Tax/HR/Banking khaali dikhe
+  // (2026-12-23). Quality gate ab in sab par bhi lagta hai.
+  ["Trending", "Google News India", "https://news.google.com/rss/search?q=India+trending+students+jobs&hl=en-IN&gl=IN&ceid=IN:en"],
+  ["SSC", "Google News SSC", "https://news.google.com/rss/search?q=SSC+exam+recruitment+India&hl=en-IN&gl=IN&ceid=IN:en"],
+  ["UPSC", "Google News UPSC", "https://news.google.com/rss/search?q=UPSC+civil+services+exam&hl=en-IN&gl=IN&ceid=IN:en"],
+  ["Interview", "Google News Interview", "https://news.google.com/rss/search?q=job+interview+tips+India&hl=en-IN&gl=IN&ceid=IN:en"],
+  ["DSA", "Google News DSA", "https://news.google.com/rss/search?q=data+structures+algorithms+coding+interview&hl=en-IN&gl=IN&ceid=IN:en"],
+  ["Govt Jobs", "Google News Govt Jobs", "https://news.google.com/rss/search?q=government+jobs+recruitment+India&hl=en-IN&gl=IN&ceid=IN:en"],
+  ["Income Tax", "Google News Income Tax", "https://news.google.com/rss/search?q=income+tax+India+update&hl=en-IN&gl=IN&ceid=IN:en"],
+  ["HR", "Google News HR", "https://news.google.com/rss/search?q=HR+hiring+recruitment+India&hl=en-IN&gl=IN&ceid=IN:en"],
+  ["Banking", "Google News Banking", "https://news.google.com/rss/search?q=banking+exam+IBPS+SBI+recruitment&hl=en-IN&gl=IN&ceid=IN:en"],
   ["AI Launch", "Gadgets 360", "https://feeds.feedburner.com/gadgets360-latest"],
   ["AI Launch", "Google AI Blog", "https://blog.google/technology/ai/rss/"],
   ["Trading", "Economic Times Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"],
@@ -121,8 +135,8 @@ async function fetchFeed(cat, source, url) {
   return [];
 }
 async function fetchNews() {
-  // Small concurrency: 12 parallel hits (3x BBC, 3x Economic Times) invite
-  // rate-limiting from the build runner's datacenter IP.
+  // Small concurrency: saare feed ek saath (9x Google News, 3x BBC,
+  // 3x Economic Times) rate-limit bula sakte hain, isliye teen-teen karke.
   const items = [];
   const queue = [...FEEDS];
   await Promise.all([0, 1, 2].map(async () => {
