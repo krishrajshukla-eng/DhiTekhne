@@ -43,8 +43,8 @@ check("Practice par analytics ka imaandar sanket hai", html.includes('id="dsa-an
 check("welcome theme selector hai", html.includes('id="welcome-theme-select"'));
 check("DT slogan hai", html.includes("DT — Buddhi aur kaushal, apna raasta khud banao."));
 check("account banner me logo hai", html.includes('class="prof-cover-banner"><img src="logo.svg"'));
-check("Wanda open-source galat daava nahi", !js.includes("open-source workspace") && !js.includes("open-source platform") && !js.includes("open-source मंच") && js.includes("kya( kya)? kar sakti"));
-check("web build 2.0.36", html.includes("Web build 2.0.36"));
+check("Wanda open-source galat daava nahi", !js.includes("open-source workspace") && !js.includes("open-source platform") && !js.includes("open-source मंच") && !js.includes("free open-source learning site") && !js.includes("open-source web edition") && js.includes("kya( kya)? kar sakti")); check("boss shabd nahi, APK size taaza", !html.includes(", boss.") && !js.includes("keep going, boss") && html.includes("lagbhag 11 MB") && !js.includes("about 6 MB"));
+check("web build 2.0.37", html.includes("Web build 2.0.37"));
 check("civil lock coming soon hai, content band hai", html.includes('id="upsc-coming-soon"') && html.includes("Coming Soon — jald aa raha hai") && !html.includes("upsc-upcoming-board") && !html.includes("data-upsc-officer="));
 check("apne gaane website par nahi, sirf app feature", !html.includes("excitement-song-card") && !js.includes("dhitekhne-instrumental") && !js.includes("playDtSong") && !js.includes("EXCITEMENT_LYRICS") && !js.includes("initExcitementSong") && js.includes("playlist-grid") && js.includes("YouTube search"));
 const loginHtml = fs.readFileSync(path.join(docs, "login.html"), "utf8");

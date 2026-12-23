@@ -83,7 +83,7 @@ private val demoSteps = listOf(
     DemoStep(
         emoji = "🌿",
         title = "Refreshment + suraksha",
-        body = "Thak jao to Wellness section me saans aur motivation. Aur peeche privacy, bot protection aur signed release — production level ki neev, free/open-source par.",
+        body = "Thak jao to Wellness section me saans aur motivation. Aur peeche privacy, bot protection aur signed release — production level ki neev, muft sevaon par — apna code apne proprietary license ke saath.",
         judgeLine = "Band karo is line par: student ka dost, production ki taiyaari ke saath."
     )
 )

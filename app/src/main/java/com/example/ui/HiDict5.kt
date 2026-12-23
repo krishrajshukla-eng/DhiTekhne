@@ -50,7 +50,7 @@ internal object HiDict5 {
         "Within a single partition" to "एकल विभाजन के अंदर",
         "Wk %1\$s • %2\$s" to "सप्ताह %1\$s • %2\$s",
         "Working set exceeds available frames" to "कार्य सेट उपलब्ध फ़्रेमों से अधिक है",
-        "Works 100% offline • Linear Algebra, Probability, Algorithms, DBMS & ML" to "100% ऑफ़लाइन चलता है • रैखिक बीजगणित, प्रायिकता, एल्गोरिदम, DBMS और ML",
+        "Practice questions live inside the app, so they work without internet too • Linear Algebra, Probability, Algorithms, DBMS & ML" to "अभ्यास के सवाल ऐप के अंदर हैं, इसलिए बिना इंटरनेट भी चलते हैं • रैखिक बीजगणित, प्रायिकता, एल्गोरिदम, DBMS और ML",
         "World Wide Web ke aavishkarak" to "World Wide Web के आविष्कारक",
         "Write `cosine_similarity(a, b)` for two equal-length embedding vectors used in RAG semantic search, guarding against zero-norm vectors." to "RAG अर्थ खोज में उपयोग होने वाले दो समान-लंबाई एम्बेडिंग वेक्टर के लिए `cosine_similarity(a, b)` लिखिए, शून्य-मानक वेक्टर से रक्षा करते हुए।",
         "Write a SQL query over `daily_sales(sale_date, revenue)` that returns `sale_date`, `revenue`, and a 7-day moving average `rolling_7d_avg` ordered by `sale_date`." to "`daily_sales(sale_date, revenue)` पर SQL क्वेरी लिखिए जो `sale_date`, `revenue` और 7-दिन चलता औसत `rolling_7d_avg` `sale_date` क्रम में लौटाए।",

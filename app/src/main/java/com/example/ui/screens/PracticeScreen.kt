@@ -847,7 +847,7 @@ fun PracticeScreen(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = tr("Works 100% offline • Linear Algebra, Probability, Algorithms, DBMS & ML"),
+                                text = tr("Practice questions live inside the app, so they work without internet too • Linear Algebra, Probability, Algorithms, DBMS & ML"),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

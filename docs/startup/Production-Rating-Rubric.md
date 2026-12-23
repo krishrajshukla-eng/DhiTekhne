@@ -7,7 +7,7 @@ kul 10. Aadha number tab katega jab shart aadhi poori ho. Saboot na ho to number
 
 ## Hamare usool (har jaanch me pehle ye dekho)
 
-1. **Free aur open-source hi** — paid service bina owner ki haan ke nahi.
+1. **Free seva hi, apna code proprietary** — paid service bina owner ki haan ke nahi; DhiTekhne ka code DhiTekhne Proprietary License ke tahat hai, open source nahi.
 2. **Legal hi push hoga** — kisi ki copy nahi (plagiarism bilkul nahi): saari seekh, sawal aur
    samjhaya hua apne shabdo me; photo sirf legal license wali, credit aur license ke saath;
    gaane sirf official link, download/rehost kabhi nahi; nakli quote ya kisi ke naam par jhoothi

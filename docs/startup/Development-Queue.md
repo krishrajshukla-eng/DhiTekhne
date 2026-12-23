@@ -1,7 +1,7 @@
 # DhiTekhne — Development Queue (bacha hua kaam, kram se)
 
 Ye queue isliye likhi hai taaki kuch bhool na jaye aur koi nakli daava na ho.
-Usool har kaam par: free/open-source hi, legal hi push, copy/plagiarism bilkul nahi,
+Usool har kaam par: free seva hi (apna code proprietary license par), legal hi push, copy/plagiarism bilkul nahi,
 humanised, user pehle, web aur app barabar, production level.
 Rating ka pakka mapdand: `Production-Rating-Rubric.md` (abhi 7.5/10).
 

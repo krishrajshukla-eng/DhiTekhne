@@ -247,7 +247,7 @@
     },
     "SystemScaleConfig": {
       "title": "SystemScaleConfig",
-      "description": "Owner-managed ecosystem scaling, 5000+ concurrency capacity, refresh interval, and bot protection settings.",
+      "description": "Owner-managed ecosystem scaling target (not a tested capacity), refresh interval, and bot protection settings.",
       "type": "object",
       "properties": {
         "maxConcurrentUsersTarget": { "type": "integer" },
@@ -296,7 +296,7 @@
     },
     "/system_config/{configId}": {
       "schema": { "$ref": "#/entities/SystemScaleConfig" },
-      "description": "Owner-configured 5000+ user concurrency, 5-minute refresh, and bot protection settings."
+      "description": "Owner-configured concurrency target (load test not done), 5-minute refresh, and bot protection settings."
     },
     "/research_posts/{postId}": {
       "schema": { "$ref": "#/entities/ResearchPost" },
