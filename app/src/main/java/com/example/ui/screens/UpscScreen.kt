@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.L10n
 import com.example.ui.tr
 
 import android.content.Intent
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -43,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.ui.components.AccentPill
 import com.example.ui.components.SectionHeader
+import com.example.ui.components.rememberTiranga
 import com.example.ui.components.rememberUpscOfficer
 import com.example.ui.theme.TrackDeAccent
 import kotlin.math.PI
@@ -57,26 +60,26 @@ private data class UpscAvatar(
 
 private val UPSC_AVATARS = listOf(
     UpscAvatar("collector", "Collector (DM)",
-        "Jile ka prashasan, vikas yojana aur aapda prabandhan",
+        "Collector (DM) jile ka prashasanik pramukh hota hai — kanoon-vyavastha, vikas yojana, aapda prabandhan aur sarkari vibhagon ka samanvay uski zimmedari hai.",
         Color(0xFF1D4ED8), Color(0xFF0EA5E9), uniform = false, stars = 0, coat = Color(0xFF1E3A5F)),
     UpscAvatar("ips", "IPS Officer",
-        "Rajya ki kanoon-vyavastha aur police netritva",
+        "IPS Officer police seva ka varishth adhikari hota hai — kanoon-vyavastha, apradh roktham, jaanch ki nigrani aur police bal ka netritva karta hai.",
         Color(0xFF065F46), Color(0xFF10B981), uniform = true, stars = 3, coat = Color(0xFF8A7B4F)),
     UpscAvatar("dsp", "DSP",
-        "Up-jile me police ka kaam aur jaanch ki dekh-rekh",
+        "DSP up-jile (sub-division) ki police vyavastha sambhalta hai — thano ki nigrani, jaanch ki dekh-rekh aur shanti-vyavastha banaye rakhna uska kaam hai.",
         Color(0xFF7C3AED), Color(0xFFDB2777), uniform = true, stars = 2, coat = Color(0xFF8A7B4F)),
     UpscAvatar("ssp", "SSP",
-        "Bade jile ki police vyavastha ki zimmedari",
+        "SSP bade jile ki police ka pramukh hota hai — poore jile ki suraksha, thano ka niyantran aur badi ghatnaon me netritva uski zimmedari hai.",
         Color(0xFF9A3412), Color(0xFFF97316), uniform = true, stars = 3, coat = Color(0xFF7C6A42)),
     UpscAvatar("divisional", "Divisional Commissioner",
-        "Kai jilon ke prashasan ki dekh-rekh aur samanvay",
+        "Divisional Commissioner kai jilon wale mandal ka varishth prashasak hota hai — jilon ke kaam ki nigrani, vikas yojanaon ka samanvay aur apeel sambandhi kaam dekhta hai.",
         Color(0xFF334155), Color(0xFF64748B), uniform = false, stars = 0, coat = Color(0xFF2F3E55))
 )
 
 /**
  * UPSC Civil Services — locked upcoming section.
- * Avatar sidhe banaye gaye hain (original drawing, prerna ke liye —
- * asal adhikari ki photo nahi), poora section jald aa raha hai.
+ * Har role ki paribhasha ke saath officer artwork — upar field work,
+ * neeche office me baithe kaam.
  */
 @Composable
 fun UpscScreen(modifier: Modifier = Modifier) {
@@ -100,7 +103,7 @@ fun UpscScreen(modifier: Modifier = Modifier) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(tr("Bharti ki asal jaankari sirf official site se"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(
-                        tr("Neeche official recruitment source aur roadmap hai. 5 AI avatar prerna ke liye hain — asal adhikariyon ki photo nahi. Naukri ke naam par paisa maange to woh dhokha hai."),
+                        tr("Neeche official recruitment source, roadmap aur har adhikari ke role ki paribhasha hai. Naukri ke naam par paisa maange to woh dhokha hai."),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -172,27 +175,27 @@ fun UpscScreen(modifier: Modifier = Modifier) {
             }
         }
         item {
-            // Formation: paanchon officer ek kataar me khade — ladka-ladki character hi officer dress me
+            // Officer formation: paanchon role ek kataar me
             Surface(
                 modifier = Modifier.fillMaxWidth().testTag("upsc_officer_formation"),
                 shape = RoundedCornerShape(20.dp),
                 color = MaterialTheme.colorScheme.surfaceContainerLow
             ) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(tr("Officer formation — kataar me khade prerna adhikari"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(tr("Officer formation"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
                         UPSC_AVATARS.forEach { avatar ->
                             val bmp = rememberUpscOfficer(avatar.id)
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 if (bmp != null) {
                                     Image(bitmap = bmp, contentDescription = tr(avatar.post),
-                                        modifier = Modifier.size(width = 58.dp, height = 148.dp), contentScale = ContentScale.Fit)
+                                        modifier = Modifier.size(width = 58.dp, height = 164.dp), contentScale = ContentScale.Fit)
                                 }
                                 Text(tr(avatar.post), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
-                    Text(tr("Ye wahi ladka-ladki character hain, officer dress-up me — prerna ke liye, asal adhikariyon ki photo nahi."),
+                    Text(tr("Har photo ke upar field work aur neeche office me baithe kaam dikhaya gaya hai."),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -212,11 +215,8 @@ fun UpscScreen(modifier: Modifier = Modifier) {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.weight(1f)) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(tr(avatar.post), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                            AccentPill(text = "AI Avatar", accentColor = TrackDeAccent)
                         }
                         Text(tr(avatar.kaam), style = MaterialTheme.typography.bodyMedium)
-                        Text(tr("Prerna avatar"), style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.Bold, color = TrackDeAccent)
                     }
                 }
             }
@@ -253,6 +253,15 @@ fun UpscScreen(modifier: Modifier = Modifier) {
             }
         }
         item {
+            // Page ki ending: bhasha ke hisaab se tiranga photo, poori chaudai me fit
+            val tiranga = rememberTiranga(L10n.lang)
+            if (tiranga != null) {
+                Image(bitmap = tiranga, contentDescription = tr("Tiranga"),
+                    modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(20.dp)).testTag("upsc_tiranga_ending"),
+                    contentScale = ContentScale.Crop)
+            }
+        }
+        item {
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 tr("Roz ki trending khabar News me aur hackathon Hackathon section me alag milti hai."),
@@ -267,7 +276,7 @@ fun UpscScreen(modifier: Modifier = Modifier) {
 @Composable
 private fun OfficerAvatar(avatar: UpscAvatar) {
     Box(
-        modifier = Modifier.size(width = 92.dp, height = 168.dp).clip(RoundedCornerShape(24.dp))
+        modifier = Modifier.size(width = 112.dp, height = 316.dp).clip(RoundedCornerShape(24.dp))
             .background(Brush.linearGradient(listOf(avatar.start, avatar.end)))
             .testTag("upsc_avatar_canvas_" + avatar.post.lowercase().replace(" ", "_")),
         contentAlignment = Alignment.Center
