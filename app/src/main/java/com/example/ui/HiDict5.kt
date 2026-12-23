@@ -66,7 +66,7 @@ internal object HiDict5 {
         "You want to keep only the latest order per customer without losing order columns. Which SQL construct is cleanest?" to "आप ऑर्डर स्तंभ खोए बिना प्रति ग्राहक केवल नवीनतम ऑर्डर रखना चाहते हैं। कौन-सी SQL संरचना सबसे साफ़ है?",
         "YouTube par suno (bahar khulega)" to "YouTube पर सुनिए (बाहर खुलेगा)",
         "DhiTekhne Instrumental — Roshni Ka Raasta" to "धीतेखने इंस्ट्रुमेंटल — रोशनी का रास्ता",
-        "Hamara apna original instrumental — bansuri, piano aur ghanti ki pyari dhun, mann halka aur explore karne ka mann kare. Yahi app/website me bajega, koi download nahi." to "हमारा अपना ओरिजिनल इंस्ट्रुमेंटल — बाँसुरी, पियानो और घंटी की प्यारी धुन, मन हल्का हो और explore करने का मन करे। यही app/website में बजेगा, कोई download नहीं।",
+        "Hamara apna original instrumental — bansuri, piano aur ghanti ki pyari dhun, mann halka aur explore karne ka mann kare. Yahi app me bajega, koi download nahi." to "हमारा अपना ओरिजिनल इंस्ट्रुमेंटल — बाँसुरी, पियानो और घंटी की प्यारी धुन, मन हल्का हो और explore करने का मन करे। यही app में बजेगा, कोई download नहीं।",
         "Gaana suno" to "गाना सुनिए",
         "Gaana roko" to "गाना रोकिए",
         "Your %1\$s Workspace" to "आपका %1\$s कार्यक्षेत्र",

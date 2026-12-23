@@ -268,7 +268,7 @@ internal object EnDict1 {
         "Ye demo offline chalta hai, koi data save nahi hota." to "This demo runs offline; no data is saved.",
         "YouTube par suno (bahar khulega)" to "Listen on YouTube (opens externally)",
         "DhiTekhne Instrumental — Roshni Ka Raasta" to "DhiTekhne Instrumental — Path of Light",
-        "Hamara apna original instrumental — bansuri, piano aur ghanti ki pyari dhun, mann halka aur explore karne ka mann kare. Yahi app/website me bajega, koi download nahi." to "Our own original instrumental — a lovely flute, piano and bell melody to lighten the mind and make you want to explore. It plays right here in the app/website, no download.",
+        "Hamara apna original instrumental — bansuri, piano aur ghanti ki pyari dhun, mann halka aur explore karne ka mann kare. Yahi app me bajega, koi download nahi." to "Our own original instrumental — a lovely flute, piano and bell melody to lighten the mind and make you want to explore. It plays right here in the app, no download.",
         "Gaana suno" to "Play the song",
         "Gaana roko" to "Stop the song",
         "abhi save nahi (user ke agle login par aa jayegi)" to "not saved yet (it will appear at the user's next sign-in)",
