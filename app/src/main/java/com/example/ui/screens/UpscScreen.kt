@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.L10n
 import com.example.ui.tr
 
 import android.content.Intent
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -43,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.ui.components.AccentPill
 import com.example.ui.components.SectionHeader
+import com.example.ui.components.rememberTiranga
 import com.example.ui.components.rememberUpscOfficer
 import com.example.ui.theme.TrackDeAccent
 import kotlin.math.PI
@@ -247,6 +250,15 @@ fun UpscScreen(modifier: Modifier = Modifier) {
                     style = MaterialTheme.typography.bodyMedium)
                 Text(tr("Banking guide: IBPS/SBI/RBI ke official notification dekho, quant-reasoning speed banao, banking awareness (RBI, budget, yojana) roz padho. Career section me Banking & Govt Exams ka poora approach bhi hai."),
                     style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        item {
+            // Page ki ending: bhasha ke hisaab se tiranga photo, poori chaudai me fit
+            val tiranga = rememberTiranga(L10n.lang)
+            if (tiranga != null) {
+                Image(bitmap = tiranga, contentDescription = tr("Tiranga"),
+                    modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(20.dp)).testTag("upsc_tiranga_ending"),
+                    contentScale = ContentScale.Crop)
             }
         }
         item {

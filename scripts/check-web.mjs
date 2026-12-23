@@ -38,6 +38,8 @@ check("welcome theme selector hai", html.includes('id="welcome-theme-select"'));
 check("DT slogan hai", html.includes("DT — Buddhi aur kaushal, apna raasta khud banao."));
 check("account banner me logo hai", html.includes('class="prof-cover-banner"><img src="logo.svg"'));
 check("UPSC officer role artwork + formation", html.includes("upsc-officer-formation") && html.includes("data-upsc-officer") && html.includes("Har photo ke upar field work aur neeche office me baithe kaam") && !html.includes("ladka-ladki character") && !html.includes("Prerna avatar") && !html.includes("AI Avatar") && (fs.readFileSync(path.join(docs, "upsc-officers.js"), "utf8").match(/data:image\/jpeg;base64,/g) || []).length >= 5 && js.includes("DT_UPSC_OFFICERS"));
+check("tiranga Hindi English ending fit hai", html.includes('id="upsc-tiranga-ending"') && html.includes('<script src="tiranga.js"></script>') && js.includes("DT_TIRANGA") && js.includes('lang === "english" ? window.DT_TIRANGA.english : window.DT_TIRANGA.hindi') && css.includes(".tiranga-ending img") && (fs.readFileSync(path.join(docs, "tiranga.js"), "utf8").match(/data:image\/jpeg;base64,/g) || []).length >= 2);
+check("Wanda open-source galat daava nahi", !js.includes("open-source workspace") && !js.includes("open-source platform") && !js.includes("open-source मंच") && js.includes("kya( kya)? kar sakti"));
 check("web build 2.0.25", html.includes("Web build 2.0.25"));
 const loginHtml = fs.readFileSync(path.join(docs, "login.html"), "utf8");
 check("login branches AIML AIFS", (loginHtml.match(/AIML/g) || []).length >= 2 && (loginHtml.match(/>AIFS</g) || []).length >= 2);

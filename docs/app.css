@@ -2130,3 +2130,6 @@ body[data-theme="dark"] .welcome-slogan { color:#7fb2ff; }
 .upsc-formation-row img { width:100%; max-width:150px; border-radius:12px; height:auto; display:block; margin:0 auto; }
 .upsc-formation-row figcaption { font-size:12px; font-weight:700; margin-top:4px; }
 .upsc-officer-photo { width:150px; height:auto; aspect-ratio:384/1080; object-fit:contain; border-radius:14px; }
+
+.tiranga-ending { margin:22px 0 4px; }
+.tiranga-ending img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; display:block; border-radius:20px; }

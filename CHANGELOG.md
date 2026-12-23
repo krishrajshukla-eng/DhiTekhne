@@ -4,7 +4,7 @@ All notable changes to **DhiTekhne** are documented in this file. Purani entries
 
 ## [Unreleased]
 
-- **UPSC dress-up sahi + role paribhasha (v2.0.20 / web 2.0.25)**: officer dress ab shareer par sahi fit hai (chipki hui patti jaisi nahi), har photo ke upar field work aur neeche office me baithe kaam hai. Faltu varnan hatakar sirf har role (Collector, IPS, DSP, SSP, Divisional Commissioner) ki saaf paribhasha rakhi hai — app aur web dono.
+- **UPSC dress-up sahi + role paribhasha (v2.0.20 / web 2.0.25)**: officer dress ab shareer par sahi fit hai (chipki hui patti jaisi nahi), har photo ke upar field work aur neeche office me baithe kaam hai. Faltu varnan hatakar sirf har role (Collector, IPS, DSP, SSP, Divisional Commissioner) ki saaf paribhasha rakhi hai. Page ki ending me tiranga photo bhasha ke hisaab se (English par English, Hindi/Hinglish par Hindi) poori chaudai me fit hai, aur Wanda ka galat open-source daava hataya — app aur web dono. Page ki ending me tiranga photo bhasha ke hisaab se fit hoti hai — English chuna to English, Hindi/Hinglish me Hindi.
 
 - **UPSC officer character replace + formation (v2.0.19 / web 2.0.24)**: purane cartoon avatar hata kar levantine ke diye ladka-ladki character hi officer dress-up me — Collector/Divisional Commissioner suit-tie me, IPS/DSP/SSP vardi, topi aur sitaro ke saath. Upar paanchon officer kataar (formation) me khade dikhte hain. Photo app/website ke andar bundle hai. Prerna avatar hai, asal adhikariyon ki photo nahi.
 

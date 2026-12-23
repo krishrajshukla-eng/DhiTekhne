@@ -2923,11 +2923,16 @@
                            "<p>Maine aapke liye <strong>Competitors</strong> tab khol diya hai. Wahan Wanda ki tulna ChatGPT, Google Gemini, Claude, Perplexity, Khanmigo aur GitHub Copilot se hai, aur ye bhi hai ki DhiTekhne freeCodeCamp, LeetCode aur Kaggle jaise platforms ke beech kahan hai.</p>"),
                    suggestions: wandaLocalSuggestions("career") };
         }
-        if (/(what can you (do|help)|how (can|do) you help|^help\b|what is dhitekhne|about (this|the) (site|app|website|platform)|features of|tum kya kar sakti|aap kya kar sakti|kya madad kar sakti|madad kar sakti ho|dhitekhne kya hai|ye (site|app) kya hai|तुम क्या कर सकती|आप क्या कर सकती|क्या मदद कर सकती|मदद कर सकती हैं|DhiTekhne क्या है|मदद करो)/.test(t)) {
+        if (/(ek line|one line|एक पंक्ति|एक लाइन)/.test(t) && /(kya( kya)? kar sakti|क्या(-क्या)? कर सकती|what( all)? can you)/.test(t)) {
+          return { html: P("<p>मैं field, DSA, GATE, coding, career, banking और civil services की तैयारी में मदद कर सकती हूँ।</p>",
+                           "<p>Main field, DSA, GATE, coding, career, banking aur civil services ki taiyaari me madad kar sakti hu.</p>"),
+                   suggestions: wandaDefaultSuggestions() };
+        }
+        if (/(what( all)? can you (do|help)|how (can|do) you help|^help\b|what is dhitekhne|about (this|the) (site|app|website|platform)|features of|tum kya( kya)? kar sakti|aap kya( kya)? kar sakti|kya kya kar sakti|kya madad kar sakti|madad kar sakti ho|dhitekhne kya hai|ye (site|app) kya hai|तुम क्या(-क्या)? कर सकती|आप क्या(-क्या)? कर सकती|क्या-क्या कर सकती|क्या मदद कर सकती|मदद कर सकती हैं|DhiTekhne क्या है|मदद करो)/.test(t)) {
           var capGreetHi = /(कैसी हैं|कैसे हैं|कैसी हो|कैसे हो|नमस्ते)/.test(t) ? "नमस्ते! मैं ठीक हूँ, धन्यवाद! " : "";
           var capGreetHg = /(kaise ho|kaisi ho|namaste)/.test(t) ? "Hello! Main theek hu, shukriya! " : (/^(hi|hello|hey)\b/.test(t) ? "Hello! " : "");
-          return { html: P("<p>" + capGreetHi + "<strong>DhiTekhne</strong> engineering छात्रों और शुरुआती builders के लिए मुफ़्त, open-source मंच है। मैं ऐसे मदद कर सकती हूँ:</p><ul><li><strong>Field Explorer</strong> — computer science, AI/ML, electrical, mechanical और civil की 5 असली engineering समस्याएँ।</li><li><strong>Coding Library</strong> — Python, JavaScript, Java, C++ समेत चुने हुए मुफ़्त संसाधन।</li><li><strong>DSA Practice</strong> — 100 सवाल, प्रगति इसी ब्राउज़र में सहेजी जाती है।</li><li><strong>Pathway Builder</strong> — field, अनुभव और साप्ताहिक घंटों से हफ़्तों का अनुमान।</li><li><strong>Plans, startup research और प्रेरणा</strong> — साथ में प्रतिस्पर्धी तुलना tab।</li></ul><p>मुझसे पूछिए: “GATE की तैयारी कैसे करूँ?” या “Python कैसे सीखूँ?”</p>",
-                           "<p>" + capGreetHg + "<strong>DhiTekhne</strong> engineering students aur shuruaati builders ke liye free, open-source platform hai. Main aise madad kar sakti hu:</p><ul><li><strong>Field Explorer</strong> — computer science, AI/ML, electrical, mechanical aur civil ki 5 asal engineering samasyayein.</li><li><strong>Coding Library</strong> — Python, JavaScript, Java, C++ samet chune hue free resources.</li><li><strong>DSA Practice</strong> — 100 sawal, progress isi browser me save hoti hai.</li><li><strong>Pathway Builder</strong> — field, anubhav aur hafte ke ghanto se hafton ka anumaan.</li><li><strong>Plans, startup research aur prerna</strong> — saath me Competitors tab.</li></ul><p>Mujhse poochhiye: “GATE ki taiyaari kaise karu?” ya “Python kaise seekhu?”</p>"),
+          return { html: P("<p>" + capGreetHi + "<strong>DhiTekhne</strong> engineering छात्रों और शुरुआती builders के लिए मुफ़्त सीखने का मंच है (मुख्य सीख मुफ़्त है)। मैं ऐसे मदद कर सकती हूँ:</p><ul><li><strong>Field Explorer</strong> — computer science, AI/ML, electrical, mechanical और civil की 5 असली engineering समस्याएँ।</li><li><strong>Coding Library</strong> — Python, JavaScript, Java, C++ समेत चुने हुए मुफ़्त संसाधन।</li><li><strong>DSA Practice</strong> — 100 सवाल, प्रगति इसी ब्राउज़र में सहेजी जाती है।</li><li><strong>Pathway Builder</strong> — field, अनुभव और साप्ताहिक घंटों से हफ़्तों का अनुमान।</li><li><strong>Plans, startup research और प्रेरणा</strong> — साथ में प्रतिस्पर्धी तुलना tab।</li></ul><p>मुझसे पूछिए: “GATE की तैयारी कैसे करूँ?” या “Python कैसे सीखूँ?”</p>",
+                           "<p>" + capGreetHg + "<strong>DhiTekhne</strong> engineering students aur shuruaati builders ke liye free learning platform hai (core learning free hai). Main aise madad kar sakti hu:</p><ul><li><strong>Field Explorer</strong> — computer science, AI/ML, electrical, mechanical aur civil ki 5 asal engineering samasyayein.</li><li><strong>Coding Library</strong> — Python, JavaScript, Java, C++ samet chune hue free resources.</li><li><strong>DSA Practice</strong> — 100 sawal, progress isi browser me save hoti hai.</li><li><strong>Pathway Builder</strong> — field, anubhav aur hafte ke ghanto se hafton ka anumaan.</li><li><strong>Plans, startup research aur prerna</strong> — saath me Competitors tab.</li></ul><p>Mujhse poochhiye: “GATE ki taiyaari kaise karu?” ya “Python kaise seekhu?”</p>"),
                    suggestions: wandaDefaultSuggestions() };
         }
         if (/(sign in|signin|log in|login|account|register|password|साइन इन|लॉगिन|खाता|पासवर्ड)/.test(t)) {
@@ -3127,9 +3132,12 @@
         if (/^(who|what) are (you|u)\b|your name|about wanda|what is wanda|introduce yourself|are you (a )?(bot|robot|ai|human)\b/.test(t)) {
           return { html: "<p>I'm <strong>Wanda</strong>, the AI helper built into the DhiTekhne web workspace. I answer from DhiTekhne's own content first (fields, problems, coding resources, DSA practice, pathways, plans), and for general questions I can use online AI when you keep the toggle on. I'm free and I don't need an account.</p>", suggestions: ["What can you do?", "Which field should I start with?", "Who are your competitors?"] };
         }
-        if (dl === "english" && /(what can you (do|help)|how (can|do) you help|^help\b|what is dhitekhne|about (this|the) (site|app|website|platform)|features of)/.test(t)) {
+        if (dl === "english" && /(one line)/.test(t) && /(what( all)? can you)/.test(t)) {
+          return { html: "<p>I can help with fields, DSA, GATE, coding, career, banking and civil-services preparation.</p>", suggestions: wandaDefaultSuggestions() };
+        }
+        if (dl === "english" && /(what( all)? can you (do|help)|how (can|do) you help|^help\b|what is dhitekhne|about (this|the) (site|app|website|platform)|features of)/.test(t)) {
           var capGreetEn = wandaGreet || (/^(hi|hello|hey)\b/.test(t) ? "Hello! " : "");
-          return { html: "<p>" + capGreetEn + "<strong>DhiTekhne</strong> is a free, open-source workspace for engineering students and early-career builders. Here is how I can help:</p><ul><li><strong>Field Explorer</strong> — walk through 5 real engineering problems across computer science, AI/ML, electrical, mechanical and civil.</li><li><strong>Coding Library</strong> — find curated Python, JavaScript, TypeScript, Java, Kotlin, C++, Rust, Go, SQL Advanced, HTML/CSS and Vibe Coding resources.</li><li><strong>DSA Practice</strong> — search 100 LeetCode-linked problems and track progress in your browser.</li><li><strong>Pathway Builder</strong> — estimate weeks and milestones from your field, experience and weekly hours.</li><li><strong>Plans, startup research and reflections</strong> — plus a competitor comparison tab.</li></ul><p>Ask me things like “Explain the traffic spike problem” or “Give me a 6-hour AI/ML plan”.</p>", suggestions: wandaDefaultSuggestions() };
+          return { html: "<p>" + capGreetEn + "<strong>DhiTekhne</strong> is a free learning workspace (core learning is free) for engineering students and early-career builders. Here is how I can help:</p><ul><li><strong>Field Explorer</strong> — walk through 5 real engineering problems across computer science, AI/ML, electrical, mechanical and civil.</li><li><strong>Coding Library</strong> — find curated Python, JavaScript, TypeScript, Java, Kotlin, C++, Rust, Go, SQL Advanced, HTML/CSS and Vibe Coding resources.</li><li><strong>DSA Practice</strong> — search 100 LeetCode-linked problems and track progress in your browser.</li><li><strong>Pathway Builder</strong> — estimate weeks and milestones from your field, experience and weekly hours.</li><li><strong>Plans, startup research and reflections</strong> — plus a competitor comparison tab.</li></ul><p>Ask me things like “Explain the traffic spike problem” or “Give me a 6-hour AI/ML plan”.</p>", suggestions: wandaDefaultSuggestions() };
         }
         if (/(sign in|signin|log in|login|account|register|password)/.test(t)) {
           return { html: "<p>You don't need an account on this website. All free tools work without signing in, and your DSA progress is saved locally in this browser — tap the <strong>Sign in</strong> button (top) to export/import that progress as JSON. Google sign-in and sync live in the Android app; the download button is separate.</p>", suggestions: ["How is my DSA progress saved?", "What's in the free plan?", "Build a 6-hour AI/ML study plan"] };
@@ -3843,7 +3851,7 @@
           /* "Tum kya kar sakti ho / kya madad kar sakti ho" bhi pakka
              local: online jawab is par sirf greeting ya aam baat deta tha,
              Hinglish me site-khoj ke bekaar link aa jaate the (2026-12-22 jaanch). */
-          || /(what can you (do|help)|how (can|do) you help|tum kya kar sakti|aap kya kar sakti|kya madad kar sakti|madad kar sakti ho|तुम क्या कर सकती|आप क्या कर सकती|क्या मदद कर सकती|मदद कर सकती हैं)/i.test(text)
+          || /(what( all)? can you (do|help)|how (can|do) you help|tum kya( kya)? kar sakti|aap kya( kya)? kar sakti|kya kya kar sakti|kya madad kar sakti|madad kar sakti ho|तुम क्या(-क्या)? कर सकती|आप क्या(-क्या)? कर सकती|क्या-क्या कर सकती|क्या मदद कर सकती|मदद कर सकती हैं)/i.test(text)
           /* "Machine learning kya hai / in simple words" par roadmap
              lecture nahi, seedhi paribhasha (2026-12-22 11:20 jaanch). */
           || /(machine learning|मशीन लर्निंग)/i.test(text) && /(what is|simple|kya hai|क्या है|samjhao|explain|asaan|आसान)/i.test(text)
@@ -5027,6 +5035,10 @@
       }
       function dfApplySiteLang(lang) {
         dfLang = lang;
+        var tirangaImg = document.getElementById("tiranga-ending-img");
+        if (tirangaImg && window.DT_TIRANGA) {
+          tirangaImg.src = lang === "english" ? window.DT_TIRANGA.english : window.DT_TIRANGA.hindi;
+        }
         document.documentElement.lang = lang === "hindi" ? "hi" : "en";
         if (dfOrigTitle === null) dfOrigTitle = document.title;
         document.title = dfTranslateCore(dfOrigTitle, lang);
