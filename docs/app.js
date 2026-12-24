@@ -2923,12 +2923,12 @@
                            "<p>Maine aapke liye <strong>Competitors</strong> tab khol diya hai. Wahan Wanda ki tulna ChatGPT, Google Gemini, Claude, Perplexity, Khanmigo aur GitHub Copilot se hai, aur ye bhi hai ki DhiTekhne freeCodeCamp, LeetCode aur Kaggle jaise platforms ke beech kahan hai.</p>"),
                    suggestions: wandaLocalSuggestions("career") };
         }
-        if (/(ek line|one line|एक पंक्ति|एक लाइन)/.test(t) && /(kya( kya)? kar sakti|क्या(-क्या)? कर सकती|what( all)? can you)/.test(t)) {
+        if (/(ek line|one line|एक पंक्ति|एक लाइन)/.test(t) && /(kya( kya)? kar sakti|madad kar sakti|क्या(-क्या)? कर सकती|मदद कर सकती|what( all)? can you|how (can|do) you help)/.test(t)) {
           return { html: P("<p>मैं field, DSA, GATE, coding, career, banking और civil services की तैयारी में मदद कर सकती हूँ।</p>",
                            "<p>Main field, DSA, GATE, coding, career, banking aur civil services ki taiyaari me madad kar sakti hu.</p>"),
                    suggestions: wandaDefaultSuggestions() };
         }
-        if (/(what( all)? can you (do|help)|how (can|do) you help|^help\b|what is dhitekhne|about (this|the) (site|app|website|platform)|features of|tum kya( kya)? kar sakti|aap kya( kya)? kar sakti|kya kya kar sakti|kya madad kar sakti|madad kar sakti ho|dhitekhne kya hai|ye (site|app) kya hai|तुम क्या(-क्या)? कर सकती|आप क्या(-क्या)? कर सकती|क्या-क्या कर सकती|क्या मदद कर सकती|मदद कर सकती हैं|DhiTekhne क्या है|मदद करो)/.test(t)) {
+        if (/(what( all)? can you (do|help)|how (can|do) you help|^help\b|what is dhitekhne|about (this|the) (site|app|website|platform)|features of|tum kya( kya)? kar sakti|aap kya( kya)? kar sakti|kya kya kar sakti|kya madad kar sakti|kaise madad kar sakti|madad kar sakti ho|dhitekhne kya hai|ye (site|app) kya hai|तुम क्या(-क्या)? कर सकती|आप क्या(-क्या)? कर सकती|क्या-क्या कर सकती|क्या मदद कर सकती|मदद कर सकती (हो|हैं)|कैसे मदद कर सकती|DhiTekhne क्या है|मदद करो)/.test(t)) {
           var capGreetHi = /(कैसी हैं|कैसे हैं|कैसी हो|कैसे हो|नमस्ते)/.test(t) ? "नमस्ते! मैं ठीक हूँ, धन्यवाद! " : "";
           var capGreetHg = /(kaise ho|kaisi ho|namaste)/.test(t) ? "Hello! Main theek hu, shukriya! " : (/^(hi|hello|hey)\b/.test(t) ? "Hello! " : "");
           return { html: P("<p>" + capGreetHi + "<strong>DhiTekhne</strong> engineering छात्रों और शुरुआती builders के लिए मुफ़्त सीखने का मंच है (मुख्य सीख मुफ़्त है)। मैं ऐसे मदद कर सकती हूँ:</p><ul><li><strong>Field Explorer</strong> — computer science, AI/ML, electrical, mechanical और civil की 5 असली engineering समस्याएँ।</li><li><strong>Coding Library</strong> — Python, JavaScript, Java, C++ समेत चुने हुए मुफ़्त संसाधन।</li><li><strong>DSA Practice</strong> — 100 सवाल, प्रगति इसी ब्राउज़र में सहेजी जाती है।</li><li><strong>Pathway Builder</strong> — field, अनुभव और साप्ताहिक घंटों से हफ़्तों का अनुमान।</li><li><strong>Plans, startup research और प्रेरणा</strong> — साथ में प्रतिस्पर्धी तुलना tab।</li></ul><p>मुझसे पूछिए: “GATE की तैयारी कैसे करूँ?” या “Python कैसे सीखूँ?”</p>",
@@ -3276,7 +3276,7 @@
       }
 
       var WANDA_AI_KEY = "dataforge.wanda.ai.v1";
-      var WANDA_SYSTEM_PROMPT = "You are Wanda, the warm and concise AI helper inside DhiTekhne, a learning site for engineering students and early-career builders (core learning is free; DhiTekhne code is under its owner's proprietary licence, never call it open source). DhiTekhne has: Field Explorer with 5 real engineering problems (computer science, AI/ML, electrical, mechanical, civil), a Coding Learning Library (Vibe Coding, Python, JavaScript, TypeScript, Java, Kotlin, C++, Rust, Go, SQL Advanced, HTML & CSS), DSA Practice with 100 LeetCode-linked problems and browser-saved progress, a Pathway Builder estimating study weeks from field, experience and weekly hours, Startup Opportunity Research with a validation checklist, People & Perspective reflections, and plans (core learning free; Premium ₹199/month, Pro ₹499/month; sign in, manual UPI payment, submit transaction / UTR ID, 72-hour provisional access on the account for web + app, owner verifies and approves for the full 30 days on the same account; new customers need no activation code, an old code is only a legacy website unlock). Answer in at most 70 words, warm and practical. Give only the answer that was asked; no extra follow-up, offer or lecture unless the user asks. Use short paragraphs or dashes. Use markdown links like [text](https://example.com) when helpful. Never claim to see the user's saved progress or account. If asked about DhiTekhne-specific facts you are unsure of, say what you know and suggest exploring the matching section. Answer exactly what was asked, first and directly, like a friendly companion: for greetings or small talk reply briefly and warmly with no lecture and no study advice unless asked; only give study guidance when the question is about studies. A short message gets a short reply. Remember earlier messages. Never say online AI is unavailable.";
+      var WANDA_SYSTEM_PROMPT = "You are Wanda, the warm and concise AI helper inside DhiTekhne, a learning site for engineering students and early-career builders (core learning is free; DhiTekhne code is under its owner's proprietary licence, never call it open source). DhiTekhne has: Field Explorer with 5 real engineering problems (computer science, AI/ML, electrical, mechanical, civil), a Coding Learning Library (Vibe Coding, Python, JavaScript, TypeScript, Java, Kotlin, C++, Rust, Go, SQL Advanced, HTML & CSS), DSA Practice with 100 LeetCode-linked problems and browser-saved progress, a Pathway Builder estimating study weeks from field, experience and weekly hours, Startup Opportunity Research with a validation checklist, People & Perspective reflections, and plans (core learning free; Premium ₹199/month, Pro ₹499/month; sign in, manual UPI payment, submit transaction / UTR ID, 72-hour provisional access on the account for web + app, owner verifies and approves for the full 30 days on the same account; new customers need no activation code, an old code is only a legacy website unlock). Answer in at most 70 words, warm and practical. Give only the answer that was asked; no extra follow-up, offer or lecture unless the user asks. Use short paragraphs or dashes. Use markdown links like [text](https://example.com) when helpful. Never claim to see the user's saved progress or account. If asked about DhiTekhne-specific facts you are unsure of, say what you know and suggest exploring the matching section. Answer exactly what was asked, first and directly, like a friendly companion: for greetings or small talk reply briefly and warmly with no lecture and no study advice unless asked; only give study guidance when the question is about studies. A short message gets a short reply. Remember earlier messages. Never say online AI is unavailable. You are Wanda only: never claim to be Nemotron or any other named model, and never say who trained you or which company made you.";
 
       function wandaLoadAiConfig() {
         try {
@@ -3354,7 +3354,7 @@
 
       function wandaAskHorde(text) {
         /* AI Horde (aihorde.net): open-source crowdsourced network, anonymous key works without signup. */
-        var hordeSystem = "You are Wanda, a warm, genuine AI helper inside DhiTekhne for engineering students. Answer exactly what was asked, first and directly: greetings and small talk get a brief warm reply with no lecture; study advice only when asked. Remember the conversation. At most 70 words. Only the asked answer, nothing extra. Never say online AI is unavailable. Plans: core learning free, Premium ₹199/month, Pro ₹499/month, manual UPI, sign in and submit transaction / UTR ID for 72-hour provisional access on the account (web + app), owner verifies and approves for full 30 days on the same account, new customers need no activation code."; hordeSystem = wandaLangInstruction() + hordeSystem;
+        var hordeSystem = "You are Wanda, a warm, genuine AI helper inside DhiTekhne for engineering students. Answer exactly what was asked, first and directly: greetings and small talk get a brief warm reply with no lecture; study advice only when asked. Remember the conversation. At most 70 words. Only the asked answer, nothing extra. Never say online AI is unavailable. You are Wanda only: never claim to be Nemotron or any other named model, and never say who trained you. Plans: core learning free, Premium ₹199/month, Pro ₹499/month, manual UPI, sign in and submit transaction / UTR ID for 72-hour provisional access on the account (web + app), owner verifies and approves for full 30 days on the same account, new customers need no activation code."; hordeSystem = wandaLangInstruction() + hordeSystem;
         var hist = wandaHistoryForLang().map(function (m) { return "<|im_start|>" + (m.role === "assistant" ? "assistant" : "user") + "\n" + m.content + "<|im_end|>"; }).join("\n");
         var prompt = "<|im_start|>system\n" + hordeSystem + "<|im_end|>\n" + (hist ? hist + "\n" : "") + "<|im_start|>user\n" + text + "<|im_end|>\n<|im_start|>assistant\n";
         return wandaFetchJSON("https://aihorde.net/api/v2/generate/text/async", {
@@ -3785,13 +3785,21 @@
         }
         return r;
       }
-      function wandaReplyAcceptable(reply) {
+      function wandaReplyAcceptable(reply, question) {
         /* Asal jawab me role-marker leak ho to bacha hua tukda bhi mat
            dikhao — woh aksar sawal ka jawab hota hi nahi; pakka local
            jawab usse behtar hai. */
         if (/<\|im_(?:start|end)\|>|<\/?(?:assistant|user)>|(?:^|\n|\s)(?:user|assistant|system)\s*[:：]|(?:[.!?।…]\s+)(?:assistant|user|system)(?=\s)/i.test(String(reply || ""))) return false;
         var r = wandaCleanReply(reply);
         if (r.length < 25) return false;
+        /* Pehchan leak (2026-12-24 jaanch): online model kabhi khud ko
+           "Nemotron, NVIDIA ke shodhkartaon dwara prashikshit" keh deta
+           hai — ye Wanda nahi hai, aisa jawab rok kar pakka local jawab
+           do. Sawaal khud usi vishay par ho to jawab chalne do. */
+        if (!/(nemotron|नेमोट्रॉन|nvidia|एनवीडिया|एनवीआईडिया)/i.test(String(question || "")) &&
+            /(nemotron|नेमोट्रॉन)/i.test(r)) return false;
+        if (!/(nvidia|एनवीडिया|एनवीआईडिया|trained|प्रशिक्षित)/i.test(String(question || "")) &&
+            /((trained by|प्रशिक्षित).{0,40}(nvidia|एनवीडिया|एनवीआईडिया|researchers|शोधकर्ता)|(nvidia|एनवीडिया|एनवीआईडिया).{0,40}(trained|प्रशिक्षित))/i.test(r)) return false;
         if (/\uFFFD/.test(r)) return false; /* toota akshar */
         var want = wandaLang();
         /* Hindi/Hinglish jawab me akela angrezi "assistant" shabd leak hai,
@@ -3851,7 +3859,7 @@
           /* "Tum kya kar sakti ho / kya madad kar sakti ho" bhi pakka
              local: online jawab is par sirf greeting ya aam baat deta tha,
              Hinglish me site-khoj ke bekaar link aa jaate the (2026-12-22 jaanch). */
-          || /(what( all)? can you (do|help)|how (can|do) you help|tum kya( kya)? kar sakti|aap kya( kya)? kar sakti|kya kya kar sakti|kya madad kar sakti|madad kar sakti ho|तुम क्या(-क्या)? कर सकती|आप क्या(-क्या)? कर सकती|क्या-क्या कर सकती|क्या मदद कर सकती|मदद कर सकती हैं)/i.test(text)
+          || /(what( all)? can you (do|help)|how (can|do) you help|tum kya( kya)? kar sakti|aap kya( kya)? kar sakti|kya kya kar sakti|kya madad kar sakti|kaise madad kar sakti|madad kar sakti ho|तुम क्या(-क्या)? कर सकती|आप क्या(-क्या)? कर सकती|क्या-क्या कर सकती|क्या मदद कर सकती|मदद कर सकती (हो|हैं)|कैसे मदद कर सकती)/i.test(text)
           /* "Machine learning kya hai / in simple words" par roadmap
              lecture nahi, seedhi paribhasha (2026-12-22 11:20 jaanch). */
           || /(machine learning|मशीन लर्निंग)/i.test(text) && /(what is|simple|kya hai|क्या है|samjhao|explain|asaan|आसान)/i.test(text)
@@ -3879,7 +3887,7 @@
           wandaAskAI(text).then(function (res) {
             wandaTypingOff();
             var reply = wandaCleanReply((res && res.reply) || "");
-            if (!wandaReplyAcceptable(reply)) {
+            if (!wandaReplyAcceptable(reply, text)) {
               var goodLocal = wandaSafeFallback(text);
               wandaAddMessage("bot", goodLocal.html);
               wandaSetSuggestions(goodLocal.suggestions && goodLocal.suggestions.length ? goodLocal.suggestions : wandaDefaultSuggestions());

@@ -108,6 +108,22 @@ class WandaLocalKnowledgeTest {
     }
 
     @Test
+    fun capabilityQuestion_getsDirectAnswerInEveryLanguage() {
+        assertTrue(WandaLocalKnowledge.answer("Hello Wanda, how are you? What can you help me with?", "english").contains("I can help"))
+        assertTrue(WandaLocalKnowledge.answer("Namaste Wanda, tum kaisi ho? Meri padhai me kaise madad kar sakti ho?", "hinglish").contains("madad kar sakti hu"))
+        val hindi = WandaLocalKnowledge.answer("नमस्ते वांडा, तुम कैसी हो? मेरी पढ़ाई में कैसे मदद कर सकती हो?", "hindi")
+        assertTrue(hindi.contains("मदद कर सकती हूँ"))
+        assertFalse(hindi.contains("नेमोट्रॉन"))
+    }
+
+    @Test
+    fun identityLeakReply_isRejected() {
+        assertFalse(WandaLocalKnowledge.matchesLanguage("मैं नेमोट्रॉन हूँ, NVIDIA के शोधकर्ताओं द्वारा प्रशिक्षित।", "hindi"))
+        assertFalse(WandaLocalKnowledge.matchesLanguage("I am Nemotron, a language model trained by NVIDIA researchers.", "english"))
+        assertTrue(WandaLocalKnowledge.matchesLanguage("मैं ठीक हूँ, धन्यवाद! आप कैसे हैं?", "hindi"))
+    }
+
+    @Test
     fun sqlQuestion_getsSqlAnswer() {
         assertTrue(WandaLocalKnowledge.answer("SQL database samjhao").contains("SQL"))
     }

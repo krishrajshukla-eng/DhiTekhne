@@ -85,6 +85,15 @@ object WandaLocalKnowledge {
     fun matchesLanguage(text: String, lang: String): Boolean {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return false
+        // Pehchan leak (2026-12-24 web jaanch): online model khud ko
+        // "Nemotron / NVIDIA dwara prashikshit" keh de to woh Wanda ka
+        // jawab nahi hai — rok kar pakka local jawab chalega.
+        val lower = trimmed.lowercase()
+        if (lower.contains("nemotron") || trimmed.contains("नेमोट्रॉन")) return false
+        if ((lower.contains("trained by") || trimmed.contains("प्रशिक्षित")) &&
+            (lower.contains("nvidia") || trimmed.contains("एनवीडिया") ||
+                trimmed.contains("एनवीआईडिया") || lower.contains("researchers") ||
+                trimmed.contains("शोधकर्ता"))) return false
         val devanagari = devanagariCount(trimmed)
         val words = latinWords(trimmed)
         val markers = markerCount(words)
@@ -166,6 +175,12 @@ object WandaLocalKnowledge {
         if (lang == "english") return englishAnswer(q)
         if (lang == "hindi") return hindiAnswer(q)
         return when {
+            containsAny(q, "madad kar sakti", "kya kar sakti", "kaise madad") ->
+                "Main theek hu, shukriya! Main aise madad kar sakti hu: field chunna, " +
+                    "coding seekhna, DSA practice, GATE aur career ki taiyaari, aur " +
+                    "hafto ka study plan. Poochho jaise: 'GATE ki taiyaari kaise karu?' " +
+                    "ya 'Python kaise seekhu?'"
+
             containsAny(q, "dhitekhne", "naam ka matlab", "naam kyu", "name meaning", "kaizen", "lumiere", "lumière") ->
                 "DhiTekhne naam paanch bhasha ki kahani hai: Sanskrit Dhi matlab buddhi, Greek Techne matlab " +
                     "kala aur kaushal, Hindi Marg matlab raasta, Japanese Kaizen matlab roz thoda sudhaar — " +
@@ -256,6 +271,7 @@ object WandaLocalKnowledge {
     }
 
     private fun englishAnswer(q: String): String = when {
+        containsAny(q, "what can you", "how can you help", "how do you help") -> "I'm doing well, thank you! I can help with choosing a field, learning coding, DSA practice, GATE and career preparation, and a week-wise study plan. Ask me things like 'How do I prepare for GATE?' or 'How do I learn Python?'"
         containsAny(q, "dhitekhne", "name meaning", "kaizen", "lumiere", "lumière") -> "DhiTekhne carries five languages: Sanskrit Dhi (wisdom), Greek Techne (craft and skill), Hindi Marg (the path), Japanese Kaizen (small daily improvement — that is why the app has a daily goal), and French Lumière (light, seen in the logo's light dot and in my help). Build your path with wisdom and craft, improve daily, move toward the light."
         containsAny(q, "gate") -> "For GATE: clear concepts, previous-year questions daily, and one mock test every week. GATE drills are in the Practice section."
         containsAny(q, "dsa", "leetcode", "coding", "problem") -> "For DSA: start with arrays and strings, then two pointers and sliding window, then trees and graphs. Two problems a day, understood properly."
@@ -270,6 +286,7 @@ object WandaLocalKnowledge {
     }
 
     private fun hindiAnswer(q: String): String = when {
+        containsAny(q, "मदद कर सकती", "क्या कर सकती", "कैसे मदद") -> "नमस्ते! मैं ठीक हूँ, धन्यवाद! मैं ऐसे मदद कर सकती हूँ: field चुनना, coding सीखना, DSA अभ्यास, GATE और career की तैयारी, और हफ़्तों की अध्ययन योजना। मुझसे पूछिए: 'GATE की तैयारी कैसे करूँ?' या 'Python कैसे सीखूँ?'"
         containsAny(q, "dhitekhne", "नाम का मतलब", "kaizen", "lumière") -> "DhiTekhne नाम पाँच भाषा की कहानी है: संस्कृत Dhi मतलब बुद्धि, Greek Techne मतलब कला और कौशल, Hindi Marg मतलब रास्ता, Japanese Kaizen मतलब रोज़ थोड़ा सुधार — इसीलिए app में आज का लक्ष्य है — और French Lumière मतलब रोशनी, जो logo के रोशनी बिंदु और मेरी मदद में दिखती है।"
         containsAny(q, "gate", "गेट") -> "GATE के लिए: concepts साफ़ रखो, रोज़ पिछले साल के सवाल लगाओ, हर हफ़्ते एक mock test दो। Practice हिस्से में GATE drills मिलेंगे।"
         containsAny(q, "dsa", "coding", "कोडिंग") -> "DSA के लिए: पहले array और string, फिर two-pointer और sliding window, फिर tree और graph। रोज़ 2 सवाल, समझकर।"

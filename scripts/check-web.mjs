@@ -45,7 +45,7 @@ check("DT slogan hai", html.includes("DT — Buddhi aur kaushal, apna raasta khu
 check("account banner me logo hai", html.includes('class="prof-cover-banner"><img src="logo.svg"'));
 check("Wanda open-source galat daava nahi", !js.includes("open-source workspace") && !js.includes("open-source platform") && !js.includes("open-source मंच") && !js.includes("free open-source learning site") && !js.includes("open-source web edition") && js.includes("kya( kya)? kar sakti")); check("boss shabd nahi, APK size taaza", !html.includes(", boss.") && !js.includes("keep going, boss") && html.includes("lagbhag 11 MB") && !js.includes("about 6 MB")); check("unprofessional slang nahi", !js.includes("lage raho malik") && !js.includes("dhoom macha") && !js.includes("Arre wah") && !js.includes("mood me hi ho"));
 const loginHtml = fs.readFileSync(path.join(docs, "login.html"), "utf8");
-check("web build 2.0.39", html.includes("Web build 2.0.39"));
+check("web build 2.0.40", html.includes("Web build 2.0.40"));
 check("login puzzle sirf ek (sum nahi)", loginHtml.includes("bot-puzzle") && !loginHtml.includes("bot-answer") && !loginHtml.includes("Sum:"));
 check("founder line professional", !html.includes("chai pi li") && !js.includes("chai pi li"));
 check("91 AI tools guide label", html.includes("AI tools guide") && !html.includes("AI agent guide"));
