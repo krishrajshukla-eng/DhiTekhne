@@ -11,6 +11,10 @@
 // edge cache me rehta hai, isliye muft seema ke andar aaram se hai.
 const FEEDS = [
   ["Trending", "Google News India", "https://news.google.com/rss/search?q=India+trending+students+jobs&hl=en-IN&gl=IN&ceid=IN:en"],
+  // 2026-12-28: Bing route se Trending me sirf 1 purani (16 Dec) khabar
+  // aayi; Livemint ka apna taaza news feed (Trading me pehle se istemal
+  // srot) Trending ko roz taaza rakhega. Headline/srot/tariq/link hi.
+  ["Trending", "Livemint", "https://www.livemint.com/rss/news"],
   ["SSC", "Google News SSC", "https://news.google.com/rss/search?q=SSC+exam+recruitment+India&hl=en-IN&gl=IN&ceid=IN:en"],
   ["UPSC", "Google News UPSC", "https://news.google.com/rss/search?q=UPSC+civil+services+exam&hl=en-IN&gl=IN&ceid=IN:en"],
   ["Interview", "Google News Interview", "https://news.google.com/rss/search?q=job+interview+tips+India&hl=en-IN&gl=IN&ceid=IN:en"],
