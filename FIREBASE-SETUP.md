@@ -94,3 +94,44 @@ owner ko console me ek baar karne hain:
 
 Repo me aage koi gupt cheez galti se na jaye, iske liye
 `npm run check:secrets` jaanch `npm test` ke saath chalti hai.
+
+## 8. Turant update alert (FCM push) — owner ka ek baar ka kadam
+
+App me FCM ka code taiyaar hai: app "app_updates" topic se judta hai aur
+naya release aate hi phone par notification aata hai, tap karne par App
+Update section khulta hai. FCM muft hai, Spark plan par koi card ya bill
+nahi lagta. Push bhejne ke liye GitHub Actions ko Firebase ki ek service
+account key chahiye — ye key sirf owner bana sakta hai, aur **kabhi chat
+ya kisi ko bhejni nahi hai**:
+
+1. Firebase Console kholo > apna project > gear icon > **Project
+   settings** > **Service accounts** tab.
+2. **Generate new private key** dabao, phir **Generate key** — ek JSON
+   file download hogi. Ye file gupt hai, sambhal kar rakho, share mat karo.
+3. GitHub repo kholo > **Settings** > **Secrets and variables** >
+   **Actions** > **New repository secret**.
+4. Naam rakho `FCM_SERVICE_ACCOUNT_JSON` aur value me us JSON file ka
+   poora content paste karke **Add secret** dabao.
+5. Apne computer se wo JSON file hata do (secret GitHub me surakshit hai).
+
+Iske baad har naye release par workflow khud push bhej dega. Jab tak ye
+secret nahi hai, workflow push wala kadam chhod kar release aaram se
+poora karta hai, aur app launch par + har 12 ghante peeche jaanch karke
+alert deta rehta hai.
+
+Ek aur kadam baki hai: Muse GitHub connection ko workflow file badalne
+ki anumati nahi hai (403), isliye `.github/workflows/android-ci.yml` ke
+release job me, "Publish signed APK to GitHub Release" kadam ke baad ye
+kadam owner ko ek baar browser se jodna hai (push bhejne wala script
+repo me `scripts/send-update-push.py` taiyaar hai):
+
+```yaml
+      - name: Send update push notification (FCM, optional)
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: python3 scripts/send-update-push.py
+```
+
+Secret na ho to script notice dekar ruk jata hai — release kabhi nahi
+rukta.

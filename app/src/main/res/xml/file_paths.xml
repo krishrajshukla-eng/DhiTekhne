@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Update APK sirf app ke cache se installer ko diya jata hai. -->
+<paths>
+    <cache-path
+        name="updates"
+        path="updates/" />
+</paths>
