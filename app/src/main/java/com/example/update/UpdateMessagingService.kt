@@ -19,14 +19,11 @@ import com.google.firebase.messaging.RemoteMessage
 object UpdatePush {
     const val TOPIC = "app_updates"
 
-    fun subscribe(context: Context) {
+    fun subscribe() {
+        // Topic subscription ko koi niji jaankari nahi chahiye.
         runCatching {
             FirebaseMessaging.getInstance().subscribeToTopic(TOPIC)
         }
-        // context sirf aage ke upyog ke liye rakha hai; topic subscription
-        // ko koi niji jaankari nahi chahiye.
-        @Suppress("UNUSED_EXPRESSION")
-        context
     }
 }
 
@@ -51,6 +48,6 @@ class UpdateMessagingService : FirebaseMessagingService() {
 
     override fun onNewToken(token: String) {
         // Topic wala bandobast hai, token kahin bhejna nahi hai.
-        UpdatePush.subscribe(this)
+        UpdatePush.subscribe()
     }
 }

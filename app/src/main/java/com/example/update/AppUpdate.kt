@@ -1,6 +1,7 @@
 package com.example.update
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -268,6 +269,9 @@ object AppUpdate {
      * Update notification. Ek version ke liye ek hi baar — baar-baar
      * pareshan nahi. Tap karne par app ka Update section khulta hai.
      */
+    // Anumati upar hasNotificationPermission se jaanchi jaati hai;
+    // lint helper ke andar ki jaanch nahi pehchanta.
+    @SuppressLint("MissingPermission")
     fun notifyUpdate(context: Context, info: UpdateInfo, lang: String): Boolean {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (prefs.getString(KEY_NOTIFIED, "") == info.version) return false

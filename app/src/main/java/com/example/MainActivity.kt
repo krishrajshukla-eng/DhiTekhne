@@ -530,7 +530,7 @@ private fun DhiTekhneMainShell(
     }
     LaunchedEffect(Unit) {
         AppUpdate.schedulePeriodicCheck(context)
-        UpdatePush.subscribe(context)
+        UpdatePush.subscribe()
         val prefs = context.getSharedPreferences(AppUpdate.PREFS, Context.MODE_PRIVATE)
         val openedFromNotification = (context as? ComponentActivity)
             ?.intent?.getBooleanExtra(AppUpdate.EXTRA_OPEN_UPDATE, false) == true
