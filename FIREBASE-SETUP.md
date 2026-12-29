@@ -118,3 +118,20 @@ Iske baad har naye release par workflow khud push bhej dega. Jab tak ye
 secret nahi hai, workflow push wala kadam chhod kar release aaram se
 poora karta hai, aur app launch par + har 12 ghante peeche jaanch karke
 alert deta rehta hai.
+
+Ek aur kadam baki hai: Muse GitHub connection ko workflow file badalne
+ki anumati nahi hai (403), isliye `.github/workflows/android-ci.yml` ke
+release job me, "Publish signed APK to GitHub Release" kadam ke baad ye
+kadam owner ko ek baar browser se jodna hai (push bhejne wala script
+repo me `scripts/send-update-push.py` taiyaar hai):
+
+```yaml
+      - name: Send update push notification (FCM, optional)
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: python3 scripts/send-update-push.py
+```
+
+Secret na ho to script notice dekar ruk jata hai — release kabhi nahi
+rukta.
