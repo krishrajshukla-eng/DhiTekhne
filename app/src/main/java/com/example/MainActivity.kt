@@ -185,6 +185,12 @@ import com.example.ui.screens.TopicDetailScreen
 import com.example.ui.screens.WandaScreen
 import com.example.ui.screens.WellnessMotivationScreen
 import com.example.ui.theme.DhiTekhneTheme
+import com.example.update.AppUpdate
+import com.example.update.AppUpdateAlert
+import com.example.update.AppUpdateLogic
+import com.example.update.AppUpdateSectionDialog
+import com.example.update.UpdateInfo
+import com.example.update.UpdatePush
 import com.example.viewmodel.DhiTekhneViewModel
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
@@ -496,6 +502,67 @@ private fun DhiTekhneMainShell(
         }
     }
 
+    // App ke andar update (levantine, 2026-12-29): launch par jaanch,
+    // naya version mile to turant alert + phone notification, aur
+    // three-dot/Settings me permanent App Update section. Baad me
+    // dabane par usi version ke liye dobara pareshan nahi karte.
+    var updateInfo by remember { mutableStateOf<UpdateInfo?>(null) }
+    var showUpdateAlert by remember { mutableStateOf(false) }
+    var showUpdateSection by remember { mutableStateOf(false) }
+    var pendingNotifyInfo by remember { mutableStateOf<UpdateInfo?>(null) }
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        val pending = pendingNotifyInfo
+        pendingNotifyInfo = null
+        if (granted && pending != null) {
+            AppUpdate.notifyUpdate(context, pending, L10n.lang)
+        }
+    }
+    val requestNotificationPermission: () -> Unit = {
+        if (android.os.Build.VERSION.SDK_INT >= 33 &&
+            !AppUpdate.hasNotificationPermission(context)
+        ) {
+            notificationPermissionLauncher.launch(
+                android.Manifest.permission.POST_NOTIFICATIONS
+            )
+        }
+    }
+    LaunchedEffect(Unit) {
+        AppUpdate.schedulePeriodicCheck(context)
+        UpdatePush.subscribe(context)
+        val prefs = context.getSharedPreferences(AppUpdate.PREFS, Context.MODE_PRIVATE)
+        val openedFromNotification = (context as? ComponentActivity)
+            ?.intent?.getBooleanExtra(AppUpdate.EXTRA_OPEN_UPDATE, false) == true
+        if (openedFromNotification) showUpdateSection = true
+        val lastCheck = prefs.getLong(AppUpdate.KEY_LAST_CHECK, 0L)
+        val sixHoursMs = 6L * 60L * 60L * 1000L
+        if (!openedFromNotification &&
+            System.currentTimeMillis() - lastCheck < sixHoursMs
+        ) {
+            return@LaunchedEffect
+        }
+        val found = AppUpdate.checkLatest() ?: return@LaunchedEffect
+        prefs.edit()
+            .putLong(AppUpdate.KEY_LAST_CHECK, System.currentTimeMillis())
+            .apply()
+        updateInfo = found
+        if (AppUpdateLogic.isNewer(found.version, AppUpdate.currentVersion())) {
+            if (prefs.getString(AppUpdate.KEY_DISMISSED, "") != found.version &&
+                !openedFromNotification
+            ) {
+                showUpdateAlert = true
+            }
+            if (AppUpdate.hasNotificationPermission(context)) {
+                AppUpdate.notifyUpdate(context, found, L10n.lang)
+            } else if (!prefs.getBoolean(AppUpdate.KEY_NOTIF_ASKED, false)) {
+                prefs.edit().putBoolean(AppUpdate.KEY_NOTIF_ASKED, true).apply()
+                pendingNotifyInfo = found
+                requestNotificationPermission()
+            }
+        }
+    }
+
     var isOwnerMode by rememberSaveable { mutableStateOf(false) }
     // Ensure non-owner accounts can never enter Owner Mode even across state restoration
     val effectiveOwnerMode = isOwnerAccount && isOwnerMode
@@ -787,6 +854,11 @@ private fun DhiTekhneMainShell(
                                     text = { Text(tr("🆘 Help & Feedback")) },
                                     onClick = { showDotsMenu = false; showHelpDialog = true },
                                     modifier = Modifier.testTag("dots_help")
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(tr("⬆️ App Update")) },
+                                    onClick = { showDotsMenu = false; showUpdateSection = true },
+                                    modifier = Modifier.testTag("dots_update")
                                 )
                             }
                         }
@@ -1229,6 +1301,10 @@ private fun DhiTekhneMainShell(
                                 onClick = { settingsSection = null; showHelpDialog = true },
                                 modifier = Modifier.fillMaxWidth()
                             ) { Text(tr("Help & Feedback")) }
+                            OutlinedButton(
+                                onClick = { settingsSection = null; showUpdateSection = true },
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text(tr("App Update")) }
                             OutlinedButton(
                                 onClick = { settingsSection = null; showDeleteDataDialog = true },
                                 modifier = Modifier.fillMaxWidth()
@@ -1853,6 +1929,33 @@ private fun DhiTekhneMainShell(
             dismissButton = {
                 TextButton(onClick = { showHelpDialog = false }) { Text(tr("Close")) }
             }
+        )
+    }
+
+    val alertInfo = updateInfo
+    if (showUpdateAlert && alertInfo != null) {
+        AppUpdateAlert(
+            info = alertInfo,
+            onUpdateNow = {
+                showUpdateAlert = false
+                showUpdateSection = true
+            },
+            onLater = {
+                showUpdateAlert = false
+                context.getSharedPreferences(AppUpdate.PREFS, Context.MODE_PRIVATE)
+                    .edit()
+                    .putString(AppUpdate.KEY_DISMISSED, alertInfo.version)
+                    .apply()
+            }
+        )
+    }
+
+    if (showUpdateSection) {
+        AppUpdateSectionDialog(
+            initialInfo = updateInfo,
+            onInfoFound = { found -> updateInfo = found },
+            onRequestNotificationPermission = requestNotificationPermission,
+            onClose = { showUpdateSection = false }
         )
     }
 
